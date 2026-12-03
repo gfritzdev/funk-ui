@@ -10,6 +10,13 @@ UPDATING
   It fetches the newest version and replaces the skin's files.
   If you installed with git, "git pull" in this folder does the same.
 
+PLACING THE WINDOWS
+  Double-click "Funk UI Layout.bat" in this folder, with the game closed.
+  It asks how many action bars you use (1, 2 or 3) and stands the whole
+  block of windows under your character for your resolution.  Run it again
+  whenever you change the number of bars.  It copies each character file
+  before it changes it.  It needs a game resolution at least 1419 wide.
+
 WHAT IS IN IT
   The skin, the classic icon sheets and a map pack.  The updater replaces
   exactly the files listed in funk-files.txt; anything else you keep in

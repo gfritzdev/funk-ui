@@ -1,8 +1,9 @@
-# Funk UI ac777f4b2602
+# Funk UI 81d08d420c24
 CBT_500.bmp
 CBT_600.bmp
 CBT_700.bmp
 CBT_800.bmp
+Funk UI Layout.bat
 LICENSE.txt
 README.txt
 SKL_1600.bmp
@@ -54,6 +55,7 @@ itm_1500.bmp
 keep_status_window.xml
 keep_upgrade_window.xml
 key_config.xml
+layout.ps1
 lfg_window.xml
 main_menu_window.xml
 map_window.xml
