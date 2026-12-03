@@ -201,8 +201,8 @@ STATUS = {1: ('MEZ', VIOLET), 2: ('DIS', '#c9a15a'), 3: ('PSN', '#5fd35f'), 4: (
 ENUM_FRAMES = 106                                            # frame index == value for small integers
 
 MENU = [  # one row of pads each: colour, [(label, event)].  Only switches for things that sit on the screen.
-    (GOLD, [('VITALS', 'ToggleNewSummary'), ('TARGET', 'ToggleFloatTarget'), ('GROUP', 'ToggleMiniGroup'), ('STATS', 'ToggleCustom3')]),
-    (VIOLET, [('REALM', 'ToggleFloatRealmXP'), ('XP', 'ToggleFloatLevelXP'), ('QUESTS', 'ToggleJournal'), ('PING', 'TogglePerformanceMeter')]),
+    (GOLD, [('SUMMARY', 'ToggleNewSummary'), ('TARGET', 'ToggleFloatTarget'), ('GROUP', 'ToggleMiniGroup'), ('STATS', 'ToggleCustom3')]),
+    (VIOLET, [('XP', 'ToggleFloatLevelXP'), ('RP', 'ToggleFloatRealmXP'), ('QUESTS', 'ToggleJournal'), ('PING', 'TogglePerformanceMeter')]),
     (CYAN, [('COMPASS', 'ToggleCompass'), ('MAP', 'ToggleMap'), ('BUFFS', 'ToggleGroupBuffs'), ('CONC', 'ToggleConcentration')]),
     (GREEN, [('PET', 'ToggleMiniPet'), ('QUIVER', 'ToggleQuiver'), ('BUDDIES', 'ToggleMiniFriends'), ('BAR', 'ToggleMenuBar')]),
 ]
