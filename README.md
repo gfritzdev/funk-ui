@@ -47,16 +47,20 @@ The skin ships the classic icon sheets and a map pack, so a fresh install has bo
 The updater and `git pull` keep them current along with everything else. If you swap in your own icon sheets or
 maps under the same file names, the next update puts the shipped ones back.
 
-## Window positions
+## Window positions and action bars
 
-A skin changes how windows look, not where they are: yours stay where you last left them, and the new windows
-are different sizes, so expect to drag things into place once. The picture above is the intended arrangement,
-designed on a 3440 x 1440 screen: chat on the left, the centre column exactly as wide as the action bar,
-combat log over the stats on the right, group beside it.
+A skin changes how windows look, not where they are, so the skin comes with a tool that places them:
+close the game and double-click **`Funk UI Layout.bat`** inside `ui\custom`. It asks how many action bars you use
+(1, 2 or 3), reads your resolution, and stands the whole block under your character: chat on the left, the centre
+column exactly as wide as the action bar, combat log over the stats on the right, group beside it. Run it again
+whenever you change the number of bars; the column is cut to fit them.
 
-Chat text size is the client's own setting: right-click a chat window and pick a font size (the skin is drawn for 15).
+- It changes window positions in your character files and nothing else, and keeps a copy of each file next to it.
+- It needs a game resolution at least 1419 pixels wide; on anything narrower, place the windows by hand.
+- The pane over the stats is for a chat window named `Combat`. If you have none, make one in game and run the tool again.
+- Chat text size is the client's own setting: right-click a chat window and pick a font size. The tool sets 15 where the size is still the default.
 
-On a Mac with the Blackthorn launcher, `install.py` (see below) places every window for you.
+On a Mac with the Blackthorn launcher, `install.py` (see below) does the same: `python3 install.py --bars 2`.
 
 ## Go back
 
@@ -82,6 +86,7 @@ python3 scripts/validate.py dist/custom       # checks every reference against t
 python3 install.py                            # installs into ~/Games/Blackthorn/ui/custom and places the windows
 python3 install.py --restore                  # puts back what was there before
 python3 publish.py --push                     # builds and commits the skin to the release branch
+python3 scripts/layout_parity.py DIR          # with PowerShell installed: the Windows layout tool against install.py
 ```
 
 `install.py` refuses to run while the game is open and never deletes the folder it replaces.

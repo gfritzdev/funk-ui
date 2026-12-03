@@ -183,9 +183,12 @@ def cluster(sw, sh, bars):
     top = fy - 70 - TARGET[1]
     spots = {f'Quickbar{"" if k == 0 else k + 1}': (cx, q1 + QUICK_PITCH * k if k < bars else top - QUICK_PITCH * (k - bars + 1))
              for k in range(3)}
+    gx, gy = right + PANE + GAP - 3, min(top - 3, sh - GROUP[1])
+    if gx + GROUP[0] > sw:                       # no room beside the cluster: the group stands on the combat pane, flush with its right edge
+        gx, gy = right + PANE - GROUP[0], max(0, top - GAP - GROUP[1])
     spots.update({'NewSummary': (cx - 8, fy - VITALS[1]), 'FloatTarget': (cx, top), 'FloatRealmXP': (cx, fy),
                   'LagMeter': (cx + COLUMN - PING[0], fy), 'Custom3': (right, sh - STATS[1]),
-                  'MiniGroup': (right + PANE + GAP - 3, min(top - 3, sh - GROUP[1])), 'Custom4': (cx, sh - FOOT),
+                  'MiniGroup': (gx, gy), 'Custom4': (cx, sh - FOOT),
                   'MiniPet': (cx, top - PET[1]),
                   'chat': (left, top, PANE, sh - top), 'combat': (right, top, PANE, sh - top - STATS[1] - GAP)})
     return spots
@@ -268,6 +271,42 @@ def place_cluster(lines, sw, sh, bars=None):
         changed += [move_panel(lines, 'Custom4', *spots['Custom4']), set_field(lines, 'Custom4', 2, 100), set_field(lines, 'Custom4', 4, 1)]
     changed.append(place_chat(lines, spots))
     return any(changed)
+
+
+def place_all(lines, sw, sh, bars):
+    """A whole layout from nothing, for `bars` action bars: what "Funk UI Layout.bat" does on Windows
+    (release/layout.ps1).  This is its reference: scripts/layout_parity.py runs both and compares the files.
+    Besides the cluster it shows the pieces the block is made of, draws them at full strength, centres the compass
+    on the top edge, closes the stand-alone clock, and adds the two CustomN lines if the client never wrote them.
+    Returns whether a chat window named Combat was found."""
+    spots = cluster(sw, sh, bars)
+    place_cluster(lines, sw, sh, bars)
+    for key in ('NewSummary', 'FloatTarget', 'LagMeter'):
+        set_field(lines, key, 2, 1)
+    is_open = lambda key: (panel(lines, key) or ['', '', '0'])[2] == '1'
+    if not is_open('FloatLevelXP') and not is_open('FloatRealmXP'):
+        set_field(lines, 'FloatRealmXP', 2, 1)
+    for key in ('NewSummary', 'FloatTarget', 'MiniGroup', 'MiniPet', 'FloatRealmXP', 'FloatLevelXP'):
+        solid(lines, key)
+    move_panel(lines, 'Compass', (sw - COMPASS[0]) // 2, 0)
+    set_field(lines, 'TimeDisplay', 2, 0)
+    for key in ('Custom3', 'Custom4'):
+        f = panel(lines, key)
+        if f and len(f) == 5:
+            set_field(lines, key, 2, 100)
+        elif not f:
+            last, in_panels = -1, False
+            for i, line in enumerate(lines):
+                s = line.strip()
+                if s.startswith('['):
+                    in_panels = s.lower() == '[panels]'
+                elif in_panels and s:
+                    last = i
+            if last >= 0:
+                lines.insert(last + 1, f'{key}={spots[key][0]},{spots[key][1]},100,100,1')
+    names = {m.group(1).strip().lower(): m.group(2).split(',')[:2] for m in (re.match(r'\s*ChatWindow\d+=([^,]*),(.*)$', l) for l in lines) if m}
+    main = next((m.group(1).split(',')[:2] for m in (re.match(r'\s*ChatWindow0=[^,]*,(.*)$', l) for l in lines) if m), None)
+    return 'combat' in names and names['combat'] != main
 
 
 def characters(d):
