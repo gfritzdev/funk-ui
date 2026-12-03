@@ -145,11 +145,11 @@ def grad(col):
     return f'background:{body}'
 
 
-def fill_art(x, y, w, h, col):
-    """A bar fill, inset so the track's outline stays visible around it."""
+def fill_art(x, y, w, h, col, square=False):
+    """A bar fill, inset so the track's outline stays visible around it.  `square` for a fill the client tiles."""
     if LEAN:
         return poly(x + 3, y + 2, w - 6, h - 4, grad(col), lean(h) - 1)
-    return poly(x + 1, y + 1, w - 2, h - 2, grad(col), r=max(0, ROUND - 1))
+    return poly(x + 1, y + 1, w - 2, h - 2, grad(col), r=0 if square else max(0, ROUND - 1))
 
 
 def ring(x, y, w, h, col=None, s=None):
@@ -324,9 +324,9 @@ class Hud:
         el(t, 'Height', h)
         xy(t, 'ForegroundOffset', 0, 0)
 
-    def capped(self, page, name, h, painter):
-        """A three-piece bar image: leaning end caps and a tiled middle, so it can be drawn at any width."""
-        cap = lean(h) + 4
+    def capped(self, page, name, h, painter, cap=None):
+        """A three-piece bar image: end caps and a tiled middle, so it can be drawn at any width."""
+        cap = lean(h) + 4 if cap is None else cap
         t = el(self.templates, 'HorizontalResizeImageTemplate')
         el(t, 'Name', name)
         el(t, 'Height', h)
@@ -340,7 +340,9 @@ class Hud:
                                                                       ('Right', cap + REP, 0, cap, h, nodes[2])], [tn]), painter)
 
     def lean_bar(self, name, h, col, track=TRACK):
-        self.capped('bars', name + '_full', h, lambda b: fill_art(b.x, b.y, b.w, h, col))
+        # The client draws a fill's end caps even at 0%, so anything coloured in them is a sliver of health on a
+        # dead target.  An upright fill's caps are therefore only its 1px clear inset, and its colour all tiled middle.
+        self.capped('bars', name + '_full', h, lambda b: fill_art(b.x, b.y, b.w, h, col, square=not LEAN), cap=None if LEAN else 1)
         self.capped('bars', name + '_back', h, lambda b: track_art(b.x, b.y, b.w, h, track))
         t = el(self.templates, 'StatusBarTemplate')
         el(t, 'Name', name)
