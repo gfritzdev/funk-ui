@@ -1,4 +1,4 @@
-# Funk UI 81d08d420c24
+# Funk UI 5fe9bf14f3e9
 CBT_500.bmp
 CBT_600.bmp
 CBT_700.bmp
@@ -56,6 +56,7 @@ keep_status_window.xml
 keep_upgrade_window.xml
 key_config.xml
 layout.ps1
+layout.py
 lfg_window.xml
 main_menu_window.xml
 map_window.xml
