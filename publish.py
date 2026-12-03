@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Build the skin from this source and commit it to the `release` branch: the branch players clone as their
-ui/custom folder (or get as a zip through "Update Funk UI.bat").
+ui/custom folder (or get as a zip through update.bat).
 
     python3 publish.py                  # build, check, commit to the local release branch
     python3 publish.py --push           # ... and push main and release to GitHub
@@ -54,6 +54,8 @@ def stage(skin, dest):
         if name.lower().endswith(CRLF):
             data = data.replace(b'\r\n', b'\n').replace(b'\n', b'\r\n')
         open(os.path.join(dest, RENAME.get(name, name)), 'wb').write(data)
+        if name.endswith('.sh'):
+            os.chmod(os.path.join(dest, name), 0o755)
     shutil.copy2(os.path.join(HERE, 'LICENSE'), os.path.join(dest, 'LICENSE.txt'))
     layout = os.path.join(dest, 'layout.py')            # the layout tool for Linux and macOS, cut from install.py
     open(layout, 'w', newline='\n').write(make_layout.text())

@@ -274,7 +274,7 @@ def place_cluster(lines, sw, sh, bars=None):
 
 
 def place_all(lines, sw, sh, bars):
-    """A whole layout from nothing, for `bars` action bars: what "Funk UI Layout.bat" does on Windows
+    """A whole layout from nothing, for `bars` action bars: what layout.bat does on Windows
     (release/layout.ps1).  This is its reference: scripts/layout_parity.py runs both and compares the files.
     Besides the cluster it shows the pieces the block is made of, draws them at full strength, centres the compass
     on the top edge, closes the stand-alone clock, and adds the two CustomN lines if the client never wrote them.

@@ -17,7 +17,7 @@ import install  # noqa: E402
 FUNCTIONS = ('panel', 'move_panel', 'solid', 'close_panel', 'set_field', 'open_bars', 'cluster', 'place_chat', 'place_cluster', 'place_all')
 
 HEAD = '''#!/usr/bin/env python3
-"""Funk UI layout, for Linux and macOS (Windows: use "Funk UI Layout.bat" instead).
+"""Funk UI layout, for Linux and macOS (Windows: use layout.bat instead).
 
     python3 layout.py                      # asks how many action bars, finds your character files
     python3 layout.py --bars 2             # 1, 2 or 3
@@ -35,6 +35,7 @@ This file is generated from the installer in https://github.com/gfritzdev/funk-u
 """
 import argparse
 import glob
+import json
 import os
 import re
 import shutil
@@ -56,9 +57,23 @@ PREFIXES = (                      # where a Wine prefix usually is; $WINEPREFIX 
 NEED_W = 2 * PANE + 2 * GAP + COLUMN
 
 
+def launcher_prefixes():
+    """The Wine prefix set in the Blackthorn launcher on Linux, if there is one."""
+    out = []
+    xdg = os.environ.get('XDG_CONFIG_HOME') or os.path.expanduser('~/.config')
+    for name in ('bt-launcher', 'com.blackthorn'):
+        try:
+            p = (json.load(open(os.path.join(xdg, name, 'config.json'), encoding='utf-8')).get('uiOptions') or {}).get('linuxWinePrefix')
+        except (OSError, ValueError, AttributeError):
+            continue
+        if isinstance(p, str) and p.strip():
+            out.append(p.strip())
+    return out
+
+
 def find_settings():
     found, seen = [], set()
-    prefixes = ([os.environ['WINEPREFIX']] if os.environ.get('WINEPREFIX') else []) + list(PREFIXES)
+    prefixes = ([os.environ['WINEPREFIX']] if os.environ.get('WINEPREFIX') else []) + launcher_prefixes() + list(PREFIXES)
     patterns = [os.path.join(os.path.expanduser(p), *TAIL) for p in prefixes]
     if os.environ.get('APPDATA'):
         patterns.append(os.path.join(os.environ['APPDATA'], 'Electronic Arts', 'Dark Age of Camelot', 'Blackthorn'))

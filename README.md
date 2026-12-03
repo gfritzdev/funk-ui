@@ -14,168 +14,97 @@ Flat glass panels, big readable numbers, one compact block under your character,
 - Pet bar, quiver, cast timer, concentration and group buffs in the same style
 - Classic icons and a map pack included
 
-## How it works
+## Install
 
-Setting it up is the same three steps on every system:
+One small file does everything: it downloads the skin, finds your game folder (or lets you select it), puts the
+skin in `ui/custom`, and places the windows for your resolution and your number of action bars.
 
-1. **Install**: put the skin in the game's `ui` folder as a folder called `custom`.
-2. **Place the windows**: run the layout tool once. A skin changes how windows look, not where they are,
-   so the tool stands the whole block under your character for your resolution and your number of action bars.
-3. **Update**: one double-click or one command whenever there is a new version.
+**Close the game first.** The game writes its own window positions when you log out, which would undo the layout;
+the installer checks and stops if the game is still running.
 
-Jump to your system: [Windows](#windows) · [Linux](#linux) · [macOS](#macos)
+Jump to your system: [Windows](#windows) · [Linux](#linux) · [macOS](#macos) · [By hand](#install-by-hand)
 
-Two things to know first:
+### Windows
 
-- **The game folder** is the one that contains `ui/atlantis`. The skin goes next to that, in `ui/custom`.
-- **Close the game** before you place the windows or update. The game writes its own window positions when you
-  log out, which would undo the layout; both tools check and stop if it is still running.
+1. Download **[funk-ui-install.bat](https://github.com/gfritzdev/funk-ui/releases/latest/download/funk-ui-install.bat)**.
+2. Close the game and double-click the file. If Windows asks whether to run it, allow it
+   (on the blue "Windows protected your PC" screen: **More info**, then **Run anyway**).
+3. If it cannot find the game by itself, a window opens: select your game folder (the one that contains `ui`).
+4. Type how many action bars you use (`1`, `2` or `3`) and press Enter, then `y` and Enter.
+5. Start the game.
 
----
-
-## Windows
-
-### 1. Install
-
-1. Download [funk-ui release.zip](https://github.com/gfritzdev/funk-ui/archive/refs/heads/release.zip).
-2. Right-click the zip and choose **Extract All**. You get a folder called `funk-ui-release`.
-3. Open your game folder, then its `ui` folder. If there is already a folder called `custom` in it, rename that
-   one to `custom-old` so you can go back.
-4. Rename `funk-ui-release` to `custom` and move it into `ui`.
-   Check: `ui\custom\assets.xml` exists (not `ui\custom\funk-ui-release\assets.xml`).
-5. Start the game. The new look is there as soon as you log in.
-
-If you use git, this replaces steps 1, 2 and 4 (run it in the game's `ui` folder):
-
-```
-git clone -b release --depth 1 https://github.com/gfritzdev/funk-ui custom
-```
-
-### 2. Place the windows
-
-1. Log in with each character at least once, then **close the game**.
-2. Open `ui\custom` and double-click **`Funk UI Layout.bat`**. If Windows asks whether to run it, choose Run.
-3. Type how many action bars you use (`1`, `2` or `3`) and press Enter, then `y` and Enter to confirm.
-4. Start the game.
-
-Run it again whenever you change the number of action bars; the centre column is cut to fit them.
-It finds your character files in `%APPDATA%\Electronic Arts\Dark Age of Camelot\Blackthorn` and keeps a copy of
-each one next to it (`.before-funk-layout-...`) before it changes anything.
-
-### 3. Update
-
-Close the game and double-click **`Update Funk UI.bat`** in `ui\custom`. It fetches the newest version and
-replaces the skin's files. If you installed with git, `git pull` in `ui\custom` does the same.
+- **Update:** run `funk-ui-install.bat` again, or double-click `update.bat` in `ui\custom`.
+- **Changed the number of action bars?** Close the game and double-click `layout.bat` in `ui\custom`.
+- If your game is under `Program Files`, right-click the file and choose **Run as administrator**.
 
 The Windows tools are new. If one fails, please open an issue with what it printed.
 
----
+### Linux
 
-## Linux
-
-The launcher runs natively and the game runs under Wine, so there are two folders involved: the **game folder**
-(the game path set in the launcher) for the skin, and your **Wine prefix** for the character files the layout
-tool edits. You need `git` and `python3`; nearly every distribution has both.
-
-### 1. Install
+Needs `python3` and `curl`; nearly every distribution has both. Close the game, then in a terminal:
 
 ```bash
-cd "/path/to/your/game/folder/ui"        # the folder that contains atlantis
-[ -d custom ] && mv custom custom-old      # keep what was there
-git clone -b release --depth 1 https://github.com/gfritzdev/funk-ui custom
+bash <(curl -fsSL https://raw.githubusercontent.com/gfritzdev/funk-ui/release/funk-ui-install.sh)
 ```
 
-Without git:
+It takes the game folder from the Blackthorn launcher's settings, or asks you to select it. Then it asks how many
+action bars you use and shows which characters it found before it writes anything.
+
+You can name everything up front. The game folder comes first:
 
 ```bash
-cd "/path/to/your/game/folder/ui"
-[ -d custom ] && mv custom custom-old
-curl -L -o funk-ui.zip https://github.com/gfritzdev/funk-ui/archive/refs/heads/release.zip
-unzip -q funk-ui.zip && mv funk-ui-release custom && rm funk-ui.zip
+bash <(curl -fsSL https://raw.githubusercontent.com/gfritzdev/funk-ui/release/funk-ui-install.sh) "/path/to/game" --bars 2
 ```
 
-Start the game; the new look is there as soon as you log in.
+The window layout edits your character files, which are inside your Wine prefix. They are looked for in
+`$WINEPREFIX`, the prefix set in the launcher, `~/.wine`, and the usual Lutris, Bottles and Steam prefixes.
+If yours is somewhere else, add `--settings "/path/to/prefix/drive_c/users/$USER/AppData/Roaming/Electronic Arts/Dark Age of Camelot/Blackthorn"`.
 
-### 2. Place the windows
+- **Update:** run the same command again. Add `--no-layout` to leave your windows where they are.
+- **Changed the number of action bars?** Close the game and run `python3 layout.py` in `ui/custom`.
 
-Log in with each character at least once, **close the game**, then:
+### macOS
+
+With the Blackthorn launcher for Mac. Quit the game, open Terminal and paste:
 
 ```bash
-python3 custom/layout.py
+bash <(curl -fsSL https://raw.githubusercontent.com/gfritzdev/funk-ui/release/funk-ui-install.sh)
 ```
 
-It asks how many action bars you use (1, 2 or 3), shows which characters it found, and asks before it writes.
-It keeps a copy of each character file next to it (`.before-funk-layout-...`). Run it again whenever you change
-the number of action bars.
+It takes the game folder from the launcher's settings (or opens a window to select it), finds the launcher's own
+Wine prefix, and asks how many action bars you use. The first time, macOS may offer to install Apple's command
+line tools for `python3`; accept and run the command again.
 
-The tool looks for your character files in `$WINEPREFIX`, `~/.wine`, and the usual Lutris, Bottles and Steam
-prefixes. If your prefix is somewhere else, point it at the folder that holds your `<Name>-<number>.ini` files:
+- **Update:** run the same command again. Add `--no-layout` to leave your windows where they are.
+- **Changed the number of action bars?** Quit the game and run `python3 layout.py` in `ui/custom`.
 
-```bash
-python3 custom/layout.py --settings "/path/to/prefix/drive_c/users/$USER/AppData/Roaming/Electronic Arts/Dark Age of Camelot/Blackthorn"
-```
+### What the installer does and does not do
 
-Everything can be given up front, for example `python3 custom/layout.py --bars 2 --yes`.
-If the game's resolution is not in its settings file yet, the tool asks for it, or takes `--width 2560 --height 1440`.
+- An interface folder that is already in `ui/custom` and is not Funk UI is **renamed** to `custom-old`, never deleted.
+- It replaces exactly the files the skin ships (listed in `funk-files.txt`); anything else in the folder stays.
+- The layout changes window positions in your character files and nothing else, and keeps a copy of each file
+  next to it (`.before-funk-layout-...`) before it changes it.
 
-### 3. Update
+### Install by hand
 
-Close the game, then:
+The skin is a plain folder. Put it in the game's `ui` folder under the name `custom`:
 
-```bash
-git -C "/path/to/your/game/folder/ui/custom" pull
-```
+- **Zip:** download [release.zip](https://github.com/gfritzdev/funk-ui/archive/refs/heads/release.zip), unzip it,
+  rename `funk-ui-release` to `custom`, and move it into `ui` (rename an existing `custom` first).
+  Check that `ui/custom/assets.xml` exists.
+- **git:** in the game's `ui` folder, `git clone -b release --depth 1 https://github.com/gfritzdev/funk-ui custom`.
+  Update with `git pull`.
 
-If you installed without git, delete `ui/custom` and install again; your window positions are not in that
-folder and are kept.
-
----
-
-## macOS
-
-With the Blackthorn launcher for Mac. You need `git` and `python3`; both come with Apple's command line tools
-(the first time you run either, macOS offers to install them).
-
-### 1. Install
-
-In Terminal, with the game folder you chose in the launcher:
-
-```bash
-cd ~/Games/Blackthorn/ui                   # your game folder, then ui
-[ -d custom ] && mv custom custom-old      # keep what was there
-git clone -b release --depth 1 https://github.com/gfritzdev/funk-ui custom
-```
-
-Start the game from the launcher; the new look is there as soon as you log in.
-
-### 2. Place the windows
-
-Log in with each character at least once, **quit the game**, then:
-
-```bash
-python3 custom/layout.py
-```
-
-It finds the launcher's own Wine prefix (`~/Library/Application Support/Blackthorn/macos-runtime/prefix`) by
-itself, asks how many action bars you use, and keeps a copy of each character file before it changes it.
-The options are the same as on Linux: `--bars 2 --yes`, `--settings DIR`, `--width`, `--height`.
-
-### 3. Update
-
-Quit the game, then:
-
-```bash
-git -C ~/Games/Blackthorn/ui/custom pull
-```
-
----
+Then place the windows, with the game closed: `layout.bat` on Windows, `python3 layout.py` on Linux and macOS.
+Both ask for the number of action bars. On Linux and macOS, `python3 layout.py --help` lists the options
+(`--bars`, `--settings`, `--width`, `--height`, `--yes`).
 
 ## After the first start
 
 - **Nothing changed?** Check that `ui/custom/assets.xml` exists (the skin must not be one folder too deep), and
   that the game's interface options are set to the custom skin.
-- **Windows are in odd places.** That is what step 2 is for: until you run the layout tool, every window stays
-  where your old interface had it.
+- **Windows are in odd places.** The layout did not run (the installer says why). Until it has, every window
+  stays where your old interface had it.
 - **The layout tool needs a game resolution at least 1419 pixels wide.** The skin works at any resolution; on a
   narrower one, drag the windows where you want them.
 - **Combat log.** The pane over the stats is for a chat window named `Combat`. If you have none, make one in

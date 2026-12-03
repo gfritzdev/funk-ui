@@ -1,11 +1,17 @@
-# Funk UI updater.  Started by "Update Funk UI.bat" from the skin's own folder (<game>\ui\custom).
+# Funk UI updater.  Started by update.bat from the skin's own folder (<game>\ui\custom).
 # A git clone is updated with "git pull"; anything else by downloading the newest copy of the skin and
-# replacing only the files the skin itself ships.  Maps, icon sheets and any other file of yours stay.
+# replacing only the files the skin itself ships.  Any other file of yours in the folder stays.
+# The installer (install.ps1) uses it too: it names the folder to fill and the copy it already downloaded.
+param(
+    [string]$Target = '',      # the folder to update (default: the folder this script is in)
+    [string]$Source = ''       # an unpacked copy of the skin to take the files from (default: downloaded)
+)
 $ErrorActionPreference = 'Stop'
 $ProgressPreference = 'SilentlyContinue'
 $repo = 'gfritzdev/funk-ui'
 $listName = 'funk-files.txt'
 $here = Split-Path -Parent $MyInvocation.MyCommand.Path
+if ($Target -ne '') { $here = $Target }
 
 function Read-List($path) {
     # the skin's file list: one path per line with forward slashes; lines starting with # are notes
@@ -26,11 +32,11 @@ function Read-Version($path) {
     return "$first".Trim()
 }
 
-Write-Host 'Funk UI updater'
+if ($Source -eq '') { Write-Host 'Funk UI updater' }
 Write-Host "Folder: $here"
 Write-Host ''
 
-if (-not (Test-Path -LiteralPath (Join-Path $here 'funk'))) {
+if ($Source -eq '' -and -not (Test-Path -LiteralPath (Join-Path $here 'funk'))) {
     Write-Host 'This is not a Funk UI folder (no "funk" folder next to this script). Nothing was changed.'
     exit 1
 }
@@ -53,16 +59,21 @@ if (Test-Path -LiteralPath (Join-Path $here '.git')) {
 $work = Join-Path ([IO.Path]::GetTempPath()) ('funk-ui-' + [Guid]::NewGuid().ToString('N'))
 $code = 0
 try {
-    New-Item -ItemType Directory -Path $work | Out-Null
-    [Net.ServicePointManager]::SecurityProtocol = [Net.ServicePointManager]::SecurityProtocol -bor [Net.SecurityProtocolType]::Tls12
-    $zip = Join-Path $work 'release.zip'
-    Write-Host 'Downloading the newest version...'
-    Invoke-WebRequest -UseBasicParsing -Uri "https://github.com/$repo/archive/refs/heads/release.zip" -OutFile $zip
-    $unpacked = Join-Path $work 'unpacked'
-    Expand-Archive -LiteralPath $zip -DestinationPath $unpacked
-    $new = (Get-ChildItem -LiteralPath $unpacked -Directory | Select-Object -First 1).FullName
+    if ($Source -ne '') {
+        $new = $Source
+    }
+    else {
+        New-Item -ItemType Directory -Path $work | Out-Null
+        [Net.ServicePointManager]::SecurityProtocol = [Net.ServicePointManager]::SecurityProtocol -bor [Net.SecurityProtocolType]::Tls12
+        $zip = Join-Path $work 'release.zip'
+        Write-Host 'Downloading the newest version...'
+        Invoke-WebRequest -UseBasicParsing -Uri "https://github.com/$repo/archive/refs/heads/release.zip" -OutFile $zip
+        $unpacked = Join-Path $work 'unpacked'
+        Expand-Archive -LiteralPath $zip -DestinationPath $unpacked
+        $new = (Get-ChildItem -LiteralPath $unpacked -Directory | Select-Object -First 1).FullName
+    }
     $newList = Join-Path $new $listName
-    if (-not (Test-Path -LiteralPath $newList)) { throw 'The download is not a copy of Funk UI.' }
+    if (-not (Test-Path -LiteralPath $newList -PathType Leaf)) { throw 'The download is not a copy of Funk UI.' }
 
     $oldList = Join-Path $here $listName
     $newVersion = Read-Version $newList
@@ -102,13 +113,13 @@ try {
             if (-not (Test-Path -LiteralPath $dir)) { New-Item -ItemType Directory -Path $dir -Force | Out-Null }
             Copy-Item -LiteralPath (Join-Path $new $rel) -Destination $dst -Force
         }
-        Write-Host "Updated $($files.Count) files; removed $removed that the skin no longer uses."
+        Write-Host "Copied $($files.Count) files; removed $removed that the skin no longer uses."
         Write-Host 'Done. The new look shows the next time you start the game.'
     }
 }
 catch {
     Write-Host ''
-    Write-Host "The update did not finish: $($_.Exception.Message)"
+    Write-Host "It did not finish: $($_.Exception.Message)"
     Write-Host 'If files were already being copied, run it again to complete it.'
     $code = 1
 }
