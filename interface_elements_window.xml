@@ -122,7 +122,7 @@
     </ButtonDef>
     <ButtonDef>
       <TemplateName>funk_pad_1_0</TemplateName>
-      <OnClickEvent>ToggleFloatRealmXP</OnClickEvent>
+      <OnClickEvent>ToggleFloatLevelXP</OnClickEvent>
       <ControlId></ControlId>
       <Label></Label>
       <Alignment>
@@ -135,7 +135,7 @@
     </ButtonDef>
     <ButtonDef>
       <TemplateName>funk_pad_1_1</TemplateName>
-      <OnClickEvent>ToggleFloatLevelXP</OnClickEvent>
+      <OnClickEvent>ToggleFloatRealmXP</OnClickEvent>
       <ControlId></ControlId>
       <Label></Label>
       <Alignment>
