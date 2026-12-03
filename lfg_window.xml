@@ -24,11 +24,11 @@
       <TextureName>funk</TextureName>
       <Normal>
         <X>3</X>
-        <Y>446</Y>
+        <Y>448</Y>
       </Normal>
       <Highlit>
         <X>126</X>
-        <Y>446</Y>
+        <Y>448</Y>
       </Highlit>
     </Texture>
   </MenuTemplate>

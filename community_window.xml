@@ -118,15 +118,15 @@
       <TextureName>funk</TextureName>
       <Left>
         <X>980</X>
-        <Y>465</Y>
+        <Y>467</Y>
       </Left>
       <Repeat>
         <X>980</X>
-        <Y>465</Y>
+        <Y>467</Y>
       </Repeat>
       <Right>
         <X>1000</X>
-        <Y>465</Y>
+        <Y>467</Y>
       </Right>
     </Texture>
   </HorizontalResizeImageTemplate>
@@ -141,15 +141,15 @@
       <TextureName>funk</TextureName>
       <Left>
         <X>1003</X>
-        <Y>465</Y>
+        <Y>467</Y>
       </Left>
       <Repeat>
         <X>1003</X>
-        <Y>465</Y>
+        <Y>467</Y>
       </Repeat>
       <Right>
         <X>1018</X>
-        <Y>465</Y>
+        <Y>467</Y>
       </Right>
     </Texture>
   </HorizontalResizeImageTemplate>

@@ -77,8 +77,8 @@
       <TemplateName>chat</TemplateName>
       <LinePadding>1</LinePadding>
       <TextOffset>
-        <X>10</X>
-        <Y>14</Y>
+        <X>12</X>
+        <Y>17</Y>
       </TextOffset>
       <BufferName>chat</BufferName>
     </ChatControlDef>

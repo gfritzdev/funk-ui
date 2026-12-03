@@ -42,23 +42,23 @@
       <TextureName>funk</TextureName>
       <Normal>
         <X>631</X>
-        <Y>484</Y>
+        <Y>486</Y>
       </Normal>
       <Pressed>
         <X>646</X>
-        <Y>484</Y>
+        <Y>486</Y>
       </Pressed>
       <NormalHighlit>
         <X>661</X>
-        <Y>484</Y>
+        <Y>486</Y>
       </NormalHighlit>
       <PressedHighlit>
         <X>676</X>
-        <Y>484</Y>
+        <Y>486</Y>
       </PressedHighlit>
       <Disabled>
         <X>691</X>
-        <Y>484</Y>
+        <Y>486</Y>
       </Disabled>
     </Texture>
   </CheckBoxTemplate>

@@ -8,7 +8,7 @@
     </Size>
     <TopLeft>
       <X>312</X>
-      <Y>517</Y>
+      <Y>519</Y>
     </TopLeft>
     <TextureName>funk</TextureName>
   </ImageAreaTemplate>
@@ -23,15 +23,15 @@
       <TextureName>funk</TextureName>
       <Left>
         <X>390</X>
-        <Y>503</Y>
+        <Y>505</Y>
       </Left>
       <Repeat>
         <X>390</X>
-        <Y>503</Y>
+        <Y>505</Y>
       </Repeat>
       <Right>
         <X>399</X>
-        <Y>503</Y>
+        <Y>505</Y>
       </Right>
     </Texture>
   </HorizontalResizeImageTemplate>
@@ -46,15 +46,15 @@
       <TextureName>funk</TextureName>
       <Left>
         <X>402</X>
-        <Y>503</Y>
+        <Y>505</Y>
       </Left>
       <Repeat>
         <X>402</X>
-        <Y>503</Y>
+        <Y>505</Y>
       </Repeat>
       <Right>
         <X>411</X>
-        <Y>503</Y>
+        <Y>505</Y>
       </Right>
     </Texture>
   </HorizontalResizeImageTemplate>

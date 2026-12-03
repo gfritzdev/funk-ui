@@ -68,23 +68,23 @@
       <TextureName>funk</TextureName>
       <Normal>
         <X>3</X>
-        <Y>389</Y>
+        <Y>391</Y>
       </Normal>
       <Pressed>
         <X>106</X>
-        <Y>389</Y>
+        <Y>391</Y>
       </Pressed>
       <NormalHighlit>
         <X>209</X>
-        <Y>389</Y>
+        <Y>391</Y>
       </NormalHighlit>
       <PressedHighlit>
         <X>312</X>
-        <Y>389</Y>
+        <Y>391</Y>
       </PressedHighlit>
       <Disabled>
         <X>415</X>
-        <Y>389</Y>
+        <Y>391</Y>
       </Disabled>
     </Texture>
   </ButtonTemplate>
@@ -126,23 +126,23 @@
       <TextureName>funk</TextureName>
       <Normal>
         <X>3</X>
-        <Y>370</Y>
+        <Y>372</Y>
       </Normal>
       <Pressed>
         <X>106</X>
-        <Y>370</Y>
+        <Y>372</Y>
       </Pressed>
       <NormalHighlit>
         <X>209</X>
-        <Y>370</Y>
+        <Y>372</Y>
       </NormalHighlit>
       <PressedHighlit>
         <X>312</X>
-        <Y>370</Y>
+        <Y>372</Y>
       </PressedHighlit>
       <Disabled>
         <X>415</X>
-        <Y>370</Y>
+        <Y>372</Y>
       </Disabled>
     </Texture>
   </ButtonTemplate>
