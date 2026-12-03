@@ -24,9 +24,11 @@ INK = '#0d0b14'
 TEXT = (244, 241, 234, 255)
 MUTED = (244, 241, 234, 168)
 GOLD, CORAL, GREEN, VIOLET, CYAN, TEAL = '#ffc83d', '#ff5d5d', '#3ddc84', '#b07cff', '#3fc8ff', '#2fd6b5'
-# resources keep the game's own colours: health red, endurance green, power yellow.  (highlight, body, shade)
-HP, END, POW = ('#ff7566', '#e3342f', '#a51d24'), ('#7be895', '#33bd5c', '#1c8440'), ('#ffe680', '#f2c21a', '#bd8c00')
-RP, XP, CL = ('#d3b0ff', '#9d6cff', '#6740cc'), ('#ffe08a', '#ffc83d', '#c48f12'), ('#7ff0d6', '#2fd6b5', '#17907a')
+# resources keep the game's own colours: health red, endurance green, power yellow.  Every fill is one flat colour:
+# the middle of each triple (the outer two are a lighter and a darker step, kept for accents)
+HP, END, POW = ('#ff7566', '#ee3a34', '#a51d24'), ('#7be895', '#2fc85c', '#1c8440'), ('#ffe680', '#f8c81c', '#bd8c00')
+THP = ('#e0575c', '#b3272c', '#7d1519')                      # the target's health: a deeper red, so a name in any con colour reads on it
+RP, XP, CL = ('#ffb970', '#ff8a1f', '#c25f00'), ('#cfa8ff', '#a45cff', '#6e33c9'), ('#7ff0d6', '#2fd6b5', '#17907a')   # realm orange, experience purple
 TRACK = 'rgba(9,9,14,.66)'
 OUTLINE = 'rgba(0,0,0,.82)'
 T_RP = (217, 194, 255, 255)
@@ -131,9 +133,15 @@ def poly(x, y, w, h, style, s=None, r=ROUND):
     return f'<div style="left:{x}px;top:{y}px;width:{w}px;height:{h}px;{shape};{style}"></div>'
 
 
+def bands(cols):
+    """Flat colours side by side, hard-edged, as a CSS background (the Funk stripe)."""
+    n = len(cols)
+    return 'linear-gradient(to right,' + ','.join(f'{c} {100 * i / n:.2f}% {100 * (i + 1) / n:.2f}%' for i, c in enumerate(cols)) + ')'
+
+
 def grad(col):
     hi, body, shade = col
-    return f'background:linear-gradient(to bottom,{hi} 0%,{hi} 7%,{body} 38%,{body} 58%,{shade} 100%)'
+    return f'background:{body}'
 
 
 def fill_art(x, y, w, h, col):
@@ -143,32 +151,15 @@ def fill_art(x, y, w, h, col):
     return poly(x + 1, y + 1, w - 2, h - 2, grad(col), r=max(0, ROUND - 1))
 
 
-_ring_ids = iter(range(10 ** 6))
-
-
 def ring(x, y, w, h, col=None, s=None):
-    """A 1px outline of the bar shape.  Without a colour it is the Funk edge: gold and coral along the top, violet and
-    cyan along the bottom, the same on every bar (it only changes down the bar, so a tiled middle stays seamless)."""
+    """A 1px outline of the bar shape: dark unless a colour is given."""
     s = max(0, lean(h) if s is None else s) if LEAN else 0
-    defs = ''
-    if col is None:
-        gid = f'fe{next(_ring_ids)}'
-        defs = (f'<defs><linearGradient id="{gid}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="{GOLD}"/>'
-                f'<stop offset=".38" stop-color="{CORAL}"/><stop offset=".62" stop-color="{VIOLET}"/><stop offset="1" stop-color="{CYAN}"/>'
-                '</linearGradient></defs>')
-        col = f'url(#{gid})'
-    under, soft = '', ' stroke-opacity=".78"' if defs else ''
+    col = col or OUTLINE
     if s:
-        pts = f'{s + .5},.5 {w - .5},.5 {w - s - .5},{h - .5} .5,{h - .5}'
-        if defs:
-            under = f'<polygon points="{pts}" fill="none" stroke="{OUTLINE}" stroke-width="1"/>'
-        shape = f'<polygon points="{pts}" fill="none" stroke="{col}" stroke-width="1"{soft}/>'
+        shape = f'<polygon points="{s + .5},.5 {w - .5},.5 {w - s - .5},{h - .5} .5,{h - .5}" fill="none" stroke="{col}" stroke-width="1"/>'
     else:
-        box_ = f'x=".5" y=".5" width="{w - 1}" height="{h - 1}" rx="{ROUND}" fill="none"'
-        if defs:
-            under = f'<rect {box_} stroke="{OUTLINE}" stroke-width="1"/>'
-        shape = f'<rect {box_} stroke="{col}" stroke-width="1"{soft}/>'
-    return f'<svg style="left:{x}px;top:{y}px" width="{w}" height="{h}" viewBox="0 0 {w} {h}">{defs}{under}{shape}</svg>'
+        shape = f'<rect x=".5" y=".5" width="{w - 1}" height="{h - 1}" rx="{ROUND}" fill="none" stroke="{col}" stroke-width="1"/>'
+    return f'<svg style="left:{x}px;top:{y}px" width="{w}" height="{h}" viewBox="0 0 {w} {h}">{shape}</svg>'
 
 
 def track_art(x, y, w, h, track=TRACK):
@@ -248,18 +239,18 @@ def cell_art(state, x, y, w, h, label, col, ends=(False, False), ink=None):
 
 def pad_art(state, x, y, w, label, col):
     """A console pad with its label: resting, hovered, pressed; "On" and "OnHighlit" are a switch that is lit."""
-    face = 'linear-gradient(to bottom,#231f31,#16131f)'
+    face = '#1d1a28'
     led_w, text, shift, glow = 24, '#e9e5dc', 0, ''
     if state == 'NormalHighlit':
-        face = f'linear-gradient(to bottom,{col}55,{col}2e),linear-gradient(to bottom,#231f31,#16131f)'
-        led_w, text, glow = w - 14, '#ffffff', f'box-shadow:0 0 0 1px {col}aa,0 0 5px {col}88;'
+        face = f'linear-gradient({col}47,{col}47),#1d1a28'      # one flat tint of the pad's colour over its face
+        led_w, text, glow = w - 14, '#ffffff', f'box-shadow:0 0 0 1px {col};'
     elif state == 'Pressed':
         face, text, shift, led_w = col, '#0d0b14', 1, 0
     elif state in ('On', 'OnHighlit'):
-        face, text, led_w = f'linear-gradient(to bottom,{col},{col}d8)', '#0d0b14', 0
-        glow = f'box-shadow:0 0 0 1px #ffffffaa,0 0 6px {col};' if state == 'OnHighlit' else f'box-shadow:0 0 5px {col}66;'
+        face, text, led_w = col, '#0d0b14', 0
+        glow = 'box-shadow:0 0 0 1px #ffffff;' if state == 'OnHighlit' else ''
     o = div(x + 1, y + 1 + shift, w - 2, PAD_H - 2 - shift,
-            f'background:{face};border-radius:6px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.08);{glow}')
+            f'background:{face};border-radius:6px;' + (glow or 'box-shadow:inset 0 0 0 1px rgba(255,255,255,.08);'))
     if led_w:
         o += div(x + (w - led_w) // 2, y + 1 + shift, led_w, 2, f'background:{col};border-radius:0 0 2px 2px')
     return o + label_art(x, y + shift + 1, w, PAD_H, label, 13, text, 'letter-spacing:.02em;')
@@ -435,6 +426,7 @@ class Hud:
 
     def _art(self):
         self.lean_bar('funk_hp', HP_H, HP)
+        self.lean_bar('funk_thp', HP_H, THP)
         self.lean_bar('funk_end', SUB_H, END)
         self.lean_bar('funk_pow', SUB_H, POW)
         for name, col in (('funk_xp', XP), ('funk_rp', RP), ('funk_cl', CL)):
@@ -449,21 +441,15 @@ class Hud:
         def halo(k, x, y):
             if k > 3:
                 return ''
-            col, blur = ('rgba(255,58,48,.95)', 5) if k < 3 else ('rgba(245,165,36,.85)', 4)
-            glow = poly(7, 7, BAR_W + 10, HP_H + 10, f'background:{col}', lean(HP_H) + 2, r=4)
-            return (f'<div style="left:{x}px;top:{y}px;width:{hw}px;height:{hh}px;filter:blur({blur}px)">{glow}</div>'
-                    + (poly(x + 9, y + 10, BAR_W + 6, HP_H + 4, f'background:{col}', lean(HP_H) + 1) if LEAN else
-                       poly(x + 10, y + 10, BAR_W + 4, HP_H + 4, f'background:{col}', r=3)))
+            col = 'rgba(255,58,48,.95)' if k < 3 else 'rgba(245,165,36,.9)'
+            return (poly(x + 9, y + 10, BAR_W + 6, HP_H + 4, f'background:{col}', lean(HP_H) + 1) if LEAN else
+                    poly(x + 10, y + 10, BAR_W + 4, HP_H + 4, f'background:{col}', r=3))
         self.frames('bars', 'funk_halo', hw, hh, 9, halo)
 
         # attack marker: frame 0 empty, every other frame the gold line (value may arrive as 1 or as 100)
         self.frames('bars', 'funk_attack', BAR_W, 4, ENUM_FRAMES,
                     lambda k, x, y: poly(x, y, BAR_W - lean(HP_H) + (1 if LEAN else 0), 3, f'background:{GOLD}', 1, r=1) if k else '', drawn=ENUM_FRAMES + 1)
 
-        # the dark name plate that fades into the target's health bar
-        self.image('bars', 'funk_plate', 300, HP_H - 2 * INSET, lambda x, y: poly(
-            x, y, 300, HP_H - 2 * INSET, 'background:linear-gradient(to right,rgba(9,9,14,.84) 0%,rgba(9,9,14,.66) 55%,rgba(9,9,14,0) 100%)',
-            lean(HP_H) - 1, r=1))
         # heading tape: one finished picture per 3.6 degrees, cut into 20px strips that sit side by side on their own page
         nav = self.pages['nav']
         nav.fixed = True
@@ -472,8 +458,8 @@ class Hud:
                             lambda k, x, y, i=i: f'<div style="left:{x}px;top:{y - i * NAV_STRIP}px;width:{NAV_W}px;height:{NAV_H}px">{nav_frame(k)}</div>',
                             drawn=NAV_STEPS + 1)
             b.x, b.y = i * NAV_W, 0
-        stripe = f'linear-gradient(to right,{GOLD},{CORAL},{VIOLET},{CYAN})'
-        glass = 'background:linear-gradient(to bottom,rgba(9,9,14,.70),rgba(20,17,30,.84))'
+        stripe = bands((GOLD, CORAL, VIOLET, CYAN))
+        glass = 'background:rgba(13,11,20,.78)'
         # the clock pod that hangs under the tape, and the same pod standing alone
         self.image('menu', 'funk_nav_pod', POD_W, POD_H, lambda x, y: (
             div(x, y, POD_W, POD_H, f'border-radius:0 0 11px 11px;{glass}')
@@ -533,29 +519,18 @@ class Hud:
         # square corners: combat is stacked on chat with their edges shared, and the pair has to read as one window
         self.nine('bars', 'funk_chat_bg', 28, 16, lambda x, y, w, h: (
             f'<div style="left:{x}px;top:{y}px;width:{w}px;height:{h}px;background:rgba(11,10,17,.62);border-radius:2px;overflow:hidden">'
-            + div(0, 0, w, 24, 'background:linear-gradient(to bottom,rgba(176,124,255,.16),rgba(63,200,255,0))') + '</div>'
+            + div(0, 0, w, 24, 'background:rgba(176,124,255,.09)') + '</div>'
             + iris(x, y, w, h, 2, .62)))
         # performance, connection and frame-rate lights: frame 0 poor, 1 fair, 2 good (the stock icons run red, amber, green)
         self.image('bars', 'funk_led_bg', LED_W, LED + 8, lambda x, y: div(
             x, y, LED_W, LED + 8, f'background:rgba(9,9,14,.62);border-radius:{(LED + 8) // 2}px') + iris(x, y, LED_W, LED + 8, (LED + 8) // 2, .6))
         self.frames('bars', 'funk_led', LED, LED, 3, lambda k, x, y: div(
             x, y, LED, LED, f'border-radius:50%;background:{("#f23a30", "#f2c21a", "#3fd16c")[k]};box-shadow:inset 0 0 0 1px rgba(0,0,0,.45)'))
-        spectrum = ','.join(SPECTRUM)
-
         def wash(x, y):
-            w, h = MENU_W - 2, MENU_H - 2
-            kx, ky = w / 838.0, h / 256.0             # the colour clouds were laid out for the larger console
-            blobs = [(round(bx * kx), round(by * ky), round(bw * kx), round(bh * ky), c, a) for bx, by, bw, bh, c, a in (
-                (-40, -70, 360, 240, SPECTRUM[0], .36), (210, -110, 330, 250, SPECTRUM[2], .28), (470, -60, 400, 260, SPECTRUM[3], .30),
-                (600, 90, 380, 260, SPECTRUM[4], .28), (140, 120, 420, 240, SPECTRUM[5], .20), (-80, 110, 300, 220, SPECTRUM[1], .25))]
-            body = ''.join(f'<div style="left:{bx}px;top:{by}px;width:{bw}px;height:{bh}px;border-radius:50%;opacity:{a};'
-                           f'background:radial-gradient(closest-side,{c},transparent);filter:blur(18px)"></div>' for bx, by, bw, bh, c, a in blobs)
-            return (f'<div style="left:{x}px;top:{y}px;width:{w}px;height:{h}px;border-radius:9px;overflow:hidden">{body}</div>'
-                    + div(x + 11, y, w - 22, 3, f'border-radius:0 0 2px 2px;background:linear-gradient(to right,{spectrum})'))
+            w = MENU_W - 2                              # no colour clouds any more: the card is flat, its top edge carries the six Funk colours
+            return div(x + 11, y, w - 22, 3, f'border-radius:0 0 2px 2px;background:{bands(SPECTRUM)}')
         self.image('menu', 'funk_menu_wash', MENU_W - 2, MENU_H - 2, wash)
-        dots = 'background-image:radial-gradient(rgba(255,255,255,.075) 1px,transparent 1.3px);background-size:8px 8px;'
-        self.image('bars', 'funk_menu_tile', TILE_W, TILE_H, lambda x, y: (
-            div(x, y + TILE_HEAD, TILE_W, TILE_H - TILE_HEAD, dots) + div(x, y + TILE_HEAD - 4, TILE_W, 1, 'background:rgba(255,255,255,.12)')))
+        self.image('bars', 'funk_menu_tile', TILE_W, TILE_H, lambda x, y: div(x, y + TILE_HEAD - 4, TILE_W, 1, 'background:rgba(255,255,255,.12)'))
 
         def wordmark(x, y):
             face = 'font:46px D;line-height:46px;white-space:nowrap;letter-spacing:-.02em;transform:skewX(-11deg);transform-origin:left bottom'
@@ -563,15 +538,15 @@ class Hud:
             o = ''.join(f'<div style="left:{x + 6 + 2 * k}px;top:{y + 3 + k}px;{face};color:{c}">FUNK UI</div>'
                         for k, c in reversed(list(enumerate(trail, 1))))
             o += f'<div style="left:{x + 6}px;top:{y + 3}px;{face};color:#14101e;-webkit-text-stroke:2px #14101e">FUNK UI</div>'
-            return o + (f'<div style="left:{x + 6}px;top:{y + 3}px;{face};color:transparent;-webkit-background-clip:text;background-clip:text;'
-                        f'background-image:linear-gradient(100deg,#fff6c9 0%,{GOLD} 22%,#ff8a5c 44%,#ff6bd6 66%,#c9a3ff 84%,#9be8ff 100%)">FUNK UI</div>')
+            letters = ''.join(f'<span style="color:{c}">{ch}</span>' for ch, c in zip('FUNK UI', (GOLD, '#ff8a3d', CORAL, SPECTRUM[2], None, VIOLET, CYAN)))
+            return o + f'<div style="left:{x + 6}px;top:{y + 3}px;{face}">{letters}</div>'    # one flat colour a letter
         self.image('bars', 'funk_menu_wordmark', 190, MENU_HEAD, wordmark)
 
         def cross(state, x, y):
             hot = state in ('NormalHighlit', 'Pressed')
             ink = '#0d0b14' if state == 'Pressed' else ('#ffffff' if hot else 'rgba(233,229,220,.78)')
             face = CORAL if state == 'Pressed' else (f'{CORAL}44' if hot else 'rgba(255,255,255,.06)')
-            edge = f'box-shadow:inset 0 0 0 1px {CORAL}aa,0 0 5px {CORAL}77;' if hot else 'box-shadow:inset 0 0 0 1px rgba(255,255,255,.10);'
+            edge = f'box-shadow:inset 0 0 0 1px {CORAL};' if hot else 'box-shadow:inset 0 0 0 1px rgba(255,255,255,.10);'
             o = div(x + 1, y + 1, CLOSE - 2, CLOSE - 2, f'background:{face};border-radius:6px;{edge}')
             for turn in (45, -45):
                 o += div(x + CLOSE // 2 - 7, y + CLOSE // 2 - 1, 14, 2, f'background:{ink};border-radius:1px;transform:rotate({turn}deg)')
@@ -866,8 +841,7 @@ class Hud:
         m20, d26 = 'funk_m20', 'funk_d26'
         X, Y = PAD, 2                                # the column's top piece: its plate carries the top hairline
         self.plate(win, 0, 0, COLUMN, HP_H + 8, 'funk_col_top')
-        self.bar(win, X, Y, BAR_W, 'funk_hp', 'summary_target_hits')
-        self.picture(win, X + (3 if LEAN else 1), Y + INSET, 'funk_plate')
+        self.bar(win, X, Y, BAR_W, 'funk_thp', 'summary_target_hits')
         self.label(win, X + (3 if LEAN else 1), Y + INSET, CON_W + 2, 'funk_con', (190, 190, 196, 255), 'A', colour_adapter='summary_target_color', chars=1)
         self.label(win, X + CON_W + 10, self.top_for_box(m20, Y, HP_H), BAR_W - CON_W - 10 - 62, m20, TEXT, '', 'summary_target', 'summary_target_color', chars=30)
         self.scalar(win, X + BAR_W - lean(HP_H) - 56, self.top_for_box(d26, Y, HP_H), 52, d26, 'summary_target_hits', centred=True, hide_neg=True)
@@ -1173,10 +1147,9 @@ def nav_frame(k):
     cx, R, span = NAV_W / 2.0, 266.0, 72.0
     top, bh = NAV_TOP, NAV_BAND
     fade = '-webkit-mask-image:linear-gradient(to right,transparent 0%,#000 21%,#000 79%,transparent 100%)'
-    o = div(14, top, NAV_W - 28, bh, f'border-radius:7px;background:linear-gradient(to bottom,rgba(24,20,36,.84),rgba(9,9,14,.68));{fade}')
-    o += div(cx - 90, top, 180, bh, 'background:radial-gradient(ellipse at center,rgba(255,255,255,.09),rgba(255,255,255,0) 70%)')
+    o = div(14, top, NAV_W - 28, bh, f'border-radius:7px;background:rgba(13,11,20,.78);{fade}')
     edge = '-webkit-mask-image:linear-gradient(to right,transparent 5%,#000 27%,#000 73%,transparent 95%)'
-    o += div(14, top, NAV_W - 28, 2, f'background:linear-gradient(to right,{GOLD} 8%,{CORAL} 36%,{VIOLET} 64%,{CYAN} 92%);{edge}')
+    o += div(14, top, NAV_W - 28, 2, f'background:{bands((GOLD, CORAL, VIOLET, CYAN))};{edge}')
     o += div(14, top + 2, NAV_W - 28, 1, f'background:rgba(255,255,255,.10);{edge}')
     o += div(14, top + bh - 1, NAV_W - 28, 1, f'background:rgba(0,0,0,.75);{edge}')
     rel = lambda t: (t - deg + 180.0) % 360.0 - 180.0
@@ -1197,12 +1170,9 @@ def nav_frame(k):
         c = math.cos(math.radians(r))
         x = cx + R * math.sin(math.radians(r))
         size, col = (30, CARDINAL[d]) if len(d) == 1 else (18, 'rgba(244,241,234,.80)')
-        near = max(0.0, 1.0 - abs(r) / 14.0)            # a heading under the pointer lights up
-        glow = (f'filter:drop-shadow(0 0 {4 + 3 * near:.1f}px {col});' if len(d) == 1 else
-                'filter:drop-shadow(0 0 3px rgba(255,255,255,.40));') if near > 0.05 else ''
         o += (f'<div style="left:{x - 40:.1f}px;top:{top + 1}px;width:80px;height:{bh - 2}px;display:flex;align-items:center;justify-content:center;'
               f'font:{size}px D;letter-spacing:0;color:{col};opacity:{min(1.0, c ** 1.4 + .06):.3f};'
-              f'transform:scaleX({max(.42, c):.3f});{glow}{ring}">{d}</div>')
+              f'transform:scaleX({max(.42, c):.3f});{ring}">{d}</div>')
     # no bearing number: the band is the top of the window, so the compass sits flush on the screen's top edge.
     # A small pointer hangs from that edge to mark the heading.
     o += f'<div style="left:{cx - 8}px;top:0;width:16px;height:9px;clip-path:polygon(0 0,100% 0,50% 100%);background:rgba(0,0,0,.9)"></div>'

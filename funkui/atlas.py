@@ -28,11 +28,11 @@ FAINT = 'rgba(255,255,255,.2)'
 TRACK = 'rgba(0,0,0,.6)'
 BAR = {'red': '#e3342f', 'green': '#33bd5c', 'yellow': '#f2c21a', 'blue': '#3d8bff'}
 ECHO = ('#ffc83d', '#ff5d5d', '#b07cff', '#3fc8ff')          # the wordmark's four echoes: the mark in every window's corner
-BTN = {  # fill, edge, glyph colour: the same raised pad as the Funk menu's buttons
-    'Normal': ('linear-gradient(to bottom,#2a2639,#1a1724)', 'rgba(255,255,255,.13)', MUTED),
-    'NormalHighlit': ('linear-gradient(to bottom,#3a3550,#262235)', 'rgba(255,255,255,.34)', '#fff'),
-    'Pressed': ('linear-gradient(to bottom,rgba(255,200,61,.34),rgba(255,200,61,.20)),#1a1724', 'rgba(255,200,61,.85)', ACCENT),
-    'PressedHighlit': ('linear-gradient(to bottom,rgba(255,200,61,.46),rgba(255,200,61,.28)),#1a1724', ACCENT, ACCENT),
+BTN = {  # fill, edge, glyph colour: the same flat pad as the Funk menu's buttons
+    'Normal': ('#221e2f', 'rgba(255,255,255,.13)', MUTED),
+    'NormalHighlit': ('#332e47', 'rgba(255,255,255,.34)', '#fff'),
+    'Pressed': ('#57471f', 'rgba(255,200,61,.85)', ACCENT),
+    'PressedHighlit': ('#6e5820', ACCENT, ACCENT),
     'Disabled': ('rgba(255,255,255,.03)', 'rgba(255,255,255,.07)', 'rgba(255,255,255,.22)'),
 }
 ROUND = 'border-radius:3px;'
@@ -40,12 +40,10 @@ SPECTRUM = ('#ffc83d', '#ff5d5d', '#ff4fd8', '#b07cff', '#3fc8ff', '#2fd6b5')
 
 
 def iris(x, y, w, h, r=0, alpha=.6, t=1, start=215):
-    """An iridescent hairline round a box: the Funk colours run round the border, so each side of a window takes a
-    different hue and the corners blend between them."""
-    stops = ','.join(SPECTRUM + (SPECTRUM[0],))
-    return (f'<div style="left:{x}px;top:{y}px;width:{w}px;height:{h}px;border-radius:{r}px;padding:{t}px;opacity:{alpha};'
-            f'background:conic-gradient(from {start}deg,{stops});-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);'
-            '-webkit-mask-composite:xor;mask-composite:exclude"></div>')
+    """The Funk edge round a box: one flat violet hairline.  (It used to run through the whole spectrum; every colour
+    in the skin is flat now.)"""
+    return (f'<div style="left:{x}px;top:{y}px;width:{w}px;height:{h}px;border-radius:{r}px;'
+            f'box-shadow:inset 0 0 0 {t}px rgba(176,124,255,{alpha * .8:.2f})"></div>')
 
 
 def _ci(node, tag):
@@ -247,7 +245,7 @@ def paint(b):
         inner = ''
         if th >= 18 and 'notitle' not in n and n != 'normal_bg':                 # a quiet header band behind the title
             band = min(24, th - 2)
-            inner += box(0, 0, W, band, 'linear-gradient(to bottom,rgba(176,124,255,.26),rgba(63,200,255,.05))')   # violet falling to cyan: it only changes downwards, so a tiled title stays seamless
+            inner += box(0, 0, W, band, 'rgba(176,124,255,.16)')   # one flat violet tint, so a tiled title stays seamless
             inner += box(0, band, W, 1, 'rgba(255,255,255,.07)')
         if th >= 5 and cw >= 8:                                                   # the four-colour Funk tab in the corner
             seg = max(3, min(9, (corner[3] - 4) // 4))
@@ -275,7 +273,7 @@ def paint(b):
             return (box(X + 1, Y, W - 2, H - 3, 'rgba(255,255,255,.07)', None, 'border-radius:0 0 4px 4px;')
                     + box(X + 5, Y, W - 10, 2, 'rgba(176,124,255,.65)', None, 'border-radius:0 0 2px 2px;'))
         if n == 'tab_button_highlit':
-            return box(X + 1, Y, W - 2, H - 3, 'linear-gradient(to bottom,#c2a0ff,#9a72f2)', None, 'border-radius:0 0 4px 4px;')
+            return box(X + 1, Y, W - 2, H - 3, '#b07cff', None, 'border-radius:0 0 4px 4px;')
         if n == 'context_hr_image_highlit':
             return box(X - 1, Y, W + 2, H, 'rgba(255,200,61,.22)')
         if n == 'context_hr_image_divider':
