@@ -269,11 +269,10 @@ def paint(b):
             return box(X, Y, W, H, f, e, ROUND)
         if n == 'listbox_header':
             return box(X, Y, W, H, 'rgba(255,255,255,.06)') + box(X, Y + H - 1, W, 1, 'rgba(255,255,255,.12)')
-        if n == 'tab_button_normal':                                              # chat tabs: pads hanging from the panel's top edge
-            return (box(X + 1, Y, W - 2, H - 3, 'rgba(255,255,255,.07)', None, 'border-radius:0 0 4px 4px;')
-                    + box(X + 5, Y, W - 10, 2, 'rgba(176,124,255,.65)', None, 'border-radius:0 0 2px 2px;'))
-        if n == 'tab_button_highlit':
-            return box(X + 1, Y, W - 2, H - 3, '#b07cff', None, 'border-radius:0 0 4px 4px;')
+        if n == 'tab_button_normal':                                              # chat tabs: plain lettering on the header strip...
+            return box(X, Y, W, H, 'transparent')
+        if n == 'tab_button_highlit':                                             # ...and the one in front (or under the pointer) a solid gold block
+            return box(X, Y + 2, W, H - 2, ACCENT, None, 'border-radius:3px 3px 0 0;')
         if n == 'context_hr_image_highlit':
             return box(X - 1, Y, W + 2, H, 'rgba(255,200,61,.22)')
         if n == 'context_hr_image_divider':
@@ -345,11 +344,24 @@ def paint(b):
             each_state(arrow_btn)
             return ''.join(out)
         if b.kind == 'CheckBox' and n.endswith('_tab') and b.pieces[0][3] == 28:
-            labels = {'stats_tab': 'STAT', 'inventory_tab': 'INV', 'abilities_tab': 'ABIL', 'styles_tab': 'STYL', 'spells_tab': 'SPEL', 'group_tab': 'GRP'}
+            # the character window's six pages: one small line drawing each, on a 16px grid
+            icons = {
+                'stats_tab': '<path d="M3.5 13V8.5M8 13V3M12.5 13V6"/>',                                                       # bars
+                'inventory_tab': '<path d="M3 6.5h10v6.5a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1zM5.8 6.5V5a2.2 2.2 0 0 1 4.4 0v1.5"/>',   # bag
+                'abilities_tab': '<path d="M8 2l1.8 4 4.2.4-3.2 2.8 1 4.2L8 11.2 4.2 13.4l1-4.2L2 6.4l4.2-.4z"/>',             # star
+                'styles_tab': '<path d="M13.6 2.4L6.3 8.3l1.4 1.4zM4.3 8.2l3.5 3.5M5.6 10.4l-3 3"/>',                             # sword
+                'spells_tab': '<path d="M8 1.8c.4 3.4 1.6 4.6 5 5-3.4.4-4.6 1.6-5 5-.4-3.4-1.6-4.6-5-5 3.4-.4 4.6-1.6 5-5zM12.5 11.5v3M11 13h3"/>',   # spark
+                'group_tab': '<circle cx="5.6" cy="5.4" r="2.1"/><circle cx="11" cy="6.2" r="1.7"/><path d="M1.8 13.2c.3-2.4 1.8-3.6 3.8-3.6s3.5 1.2 3.8 3.6M10.4 9.9c2 0 3.4 1 3.8 3.3"/>',
+            }
             def tab(p, x, y, w, h):
-                on = p.startswith('Pressed')
-                return (box(x, y, w, h, 'rgba(255,200,61,.18)' if on else 'rgba(255,255,255,.05)', 'rgba(255,200,61,.8)' if on else 'rgba(255,255,255,.12)')
-                        + text(x, y, w, h, labels.get(n, n[:4].upper()), 8.5, ACCENT if on else TEXT, 600, '.04em'))
+                on, hot = p.startswith('Pressed'), 'Highlit' in p
+                o = box(x, y, w, h, ACCENT if on else ('rgba(255,255,255,.12)' if hot else 'rgba(255,255,255,.05)'), None, ROUND)
+                body = icons.get(n)
+                if not body:
+                    return o + text(x, y, w, h, n[:4].upper(), 8.5, '#14101e' if on else TEXT, 600, '.04em')
+                ink = '#14101e' if on else ('#ffffff' if hot else 'rgba(232,234,238,.78)')
+                return o + (f'<svg style="left:{x + (w - 16) // 2}px;top:{y + (h - 16) // 2}px" width="16" height="16" viewBox="0 0 16 16" fill="none" '
+                            f'stroke="{ink}" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">{body}</svg>')
             each_state(tab)
             return ''.join(out)
         if b.kind == 'CheckBox' or n == 'button_checkbox':

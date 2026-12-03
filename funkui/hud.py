@@ -30,6 +30,7 @@ HP, END, POW = ('#ff7566', '#ee3a34', '#a51d24'), ('#7be895', '#2fc85c', '#1c844
 THP = ('#e0575c', '#b3272c', '#7d1519')                      # the target's health: a deeper red, so a name in any con colour reads on it
 RP, XP, CL = ('#ffb970', '#ff8a1f', '#c25f00'), ('#cfa8ff', '#a45cff', '#6e33c9'), ('#7ff0d6', '#2fd6b5', '#17907a')   # realm orange, experience purple
 TRACK = 'rgba(9,9,14,.66)'
+PLATE = 'rgba(11,10,17,.74)'                                 # the one glass every panel of the cluster is cut from: they tile into one block
 OUTLINE = 'rgba(0,0,0,.82)'
 T_RP = (217, 194, 255, 255)
 LEAN = 0                                                     # bars are plain rectangles (a value such as 1/3 leans every bar right)
@@ -60,7 +61,7 @@ def font_specs():
                    'slab': {'w': CON_W, 'h': CON_H, 'lean': round(CON_H * LEAN)}}, 'din'))
     # chat tabs: the client makes a tab about 7.7px wide per letter of its name whatever the font, and centres the
     # label in it, so the lettering has to be small and flat (no outline) to leave air between tabs
-    specs.append(({'name': 'funk_tab', 'px': 12, 'cell_h': 16, 'baseline': 11, 'size': 256, 'track': -0.1, 'upper': True}, 'din'))
+    specs.append(({'name': 'funk_tab', 'px': 14, 'cell_h': 18, 'baseline': 13, 'size': 256, 'track': -0.4, 'upper': True}, 'din'))
     return specs
 
 
@@ -177,8 +178,9 @@ COLUMN = 375                                                 # the client's own 
 PAD = 4                                                      # a bar stands this far inside the column's plate
 ROW_H = 24                                                   # the row under endurance and power: realm bar and connection lights
 FOOT = 8                                                     # the client keeps 8px under a quickbar's picture on screen: the column's foot fills it
+CHAT_TAB_H = 24                                              # chat tabs, and the header strip they sit on
 ROW_Y = 3                                                    # where the bar and the lights sit in that row
-PANE = 430                                                   # the chat pane on one side of the column, combat over stats on the other
+PANE = 520                                                   # the chat pane on one side of the column, combat over stats on the other
 GAP = 2                                                      # between the column and a pane
 BAR_W, HP_H, SUB_H, FLOAT_H = COLUMN - 2 * PAD, 38, 24, 16
 REP = 24                                                     # the tiled middle of a capped bar
@@ -191,7 +193,7 @@ def tone(hexcol):
     return mix(255, .34), hexcol, mix(0, .30)
 
 
-GRP_FRAMES, GRP_W, GRP_H, GRP_M = 28, (PANE - 4) // 2, 30, 3  # frames, bar size (two to a pane), glow margin
+GRP_FRAMES, GRP_W, GRP_H, GRP_M = 28, 213, 30, 3             # frames, bar size, glow margin
 GRP_PITCH, GRP_ROW = GRP_W + 4, 46                           # one member's cell
 GRP_STRIP = GRP_W - round(GRP_H * LEAN)                                              # the slab's bottom edge: power and endurance strips sit under it
 STATS_SIZE, STAT_ROW = (PANE, 100), 22                        # the mini stats block: five columns of four
@@ -507,19 +509,19 @@ class Hud:
             x, y, w, h, 'background:rgba(13,11,20,.95);border-radius:10px') + iris(x, y, w, h, 10, .75))
         # the plate behind the mini stats, and the hairline between attributes and resists
         self.nine('bars', 'funk_stat_bg', 8, 8, lambda x, y, w, h: div(
-            x, y, w, h, 'background:rgba(9,9,14,.60);border-radius:4px') + iris(x, y, w, h, 4, .6))
+            x, y, w, h, f'background:{PLATE};border-radius:2px') + iris(x, y, w, h, 2, .62))
         self.image('bars', 'funk_stat_rule', 1, 84, lambda x, y: div(x, y, 1, 84, 'background:rgba(255,255,255,.13)'))
         # the chat windows' own glass: the tabs hang from its top edge, the entry field sits inside its foot.  Nearly
         # the centre column's plate: flat, no edge, so target, vitals and the client's quickbars tile into one panel
-        self.nine('bars', 'funk_col_bg', 4, 8, lambda x, y, w, h: div(x, y, w, h, 'background:rgba(11,10,17,.62)'))
-        self.nine('bars', 'funk_col_top', 4, 8, lambda x, y, w, h: div(x, y, w, h, 'background:rgba(11,10,17,.62)')
+        self.nine('bars', 'funk_col_bg', 4, 8, lambda x, y, w, h: div(x, y, w, h, f'background:{PLATE}'))
+        self.nine('bars', 'funk_col_top', 4, 8, lambda x, y, w, h: div(x, y, w, h, f'background:{PLATE}')
                   + div(x, y, w, 1, 'background:rgba(176,124,255,.55)'))
-        self.nine('bars', 'funk_col_foot', 3, 2, lambda x, y, w, h: div(x, y, w, h, 'background:rgba(11,10,17,.62)')
+        self.nine('bars', 'funk_col_foot', 3, 2, lambda x, y, w, h: div(x, y, w, h, f'background:{PLATE}')
                   + div(x, y + h - 1, w, 1, 'background:rgba(176,124,255,.55)'))
         # square corners: combat is stacked on chat with their edges shared, and the pair has to read as one window
         self.nine('bars', 'funk_chat_bg', 28, 16, lambda x, y, w, h: (
-            f'<div style="left:{x}px;top:{y}px;width:{w}px;height:{h}px;background:rgba(11,10,17,.62);border-radius:2px;overflow:hidden">'
-            + div(0, 0, w, 24, 'background:rgba(176,124,255,.09)') + '</div>'
+            f'<div style="left:{x}px;top:{y}px;width:{w}px;height:{h}px;background:{PLATE};border-radius:2px;overflow:hidden">'
+            + div(0, 0, w, CHAT_TAB_H, 'background:rgba(6,5,10,.62)') + div(0, CHAT_TAB_H, w, 1, 'background:rgba(255,255,255,.10)') + '</div>'
             + iris(x, y, w, h, 2, .62)))
         # performance, connection and frame-rate lights: frame 0 poor, 1 fair, 2 good (the stock icons run red, amber, green)
         self.image('bars', 'funk_led_bg', LED_W, LED + 8, lambda x, y: div(
@@ -703,12 +705,13 @@ class Hud:
     def stats(self):
         """Attributes and resists as one compact block: quiet captions, large values, on a faint plate."""
         d15, d19 = 'funk_d15', 'funk_d19'
+        k = lambda v: round(v * STATS_SIZE[0] / 430)        # laid out for a 430px pane, spread across this one
         cols = [
-            (10, [('STR', 'stats_strength', 0), ('CON', 'stats_constitution', 0), ('DEX', 'stats_dexterity', 0), ('QUI', 'stats_quickness', 0)]),
-            (94, [('INT', 'stats_intelligence', 0), ('PIE', 'stats_piety', 0), ('EMP', 'stats_empathy', 0), ('CHA', 'stats_charisma', 0)]),
-            (184, [('CRU', 'stats_crush', 1), ('SLA', 'stats_slash', 1), ('THR', 'stats_thrust', 1), ('AF', 'stats_armor_factor', 2)]),
-            (266, [('HEA', 'stats_heat', 1), ('COL', 'stats_cold', 1), ('MAT', 'stats_matter', 1), ('HP', 'stats_hitpoints', 2)]),
-            (348, [('BOD', 'stats_body', 1), ('SPI', 'stats_spirit', 1), ('ENE', 'stats_energy', 1)]),
+            (k(10), [('STR', 'stats_strength', 0), ('CON', 'stats_constitution', 0), ('DEX', 'stats_dexterity', 0), ('QUI', 'stats_quickness', 0)]),
+            (k(94), [('INT', 'stats_intelligence', 0), ('PIE', 'stats_piety', 0), ('EMP', 'stats_empathy', 0), ('CHA', 'stats_charisma', 0)]),
+            (k(184), [('CRU', 'stats_crush', 1), ('SLA', 'stats_slash', 1), ('THR', 'stats_thrust', 1), ('AF', 'stats_armor_factor', 2)]),
+            (k(266), [('HEA', 'stats_heat', 1), ('COL', 'stats_cold', 1), ('MAT', 'stats_matter', 1), ('HP', 'stats_hitpoints', 2)]),
+            (k(348), [('BOD', 'stats_body', 1), ('SPI', 'stats_spirit', 1), ('ENE', 'stats_energy', 1)]),
         ]
         W, H = STATS_SIZE
         root, win = self.window('custom3_window', 'custom3_window', W, H)
@@ -719,7 +722,7 @@ class Hud:
         el(d, 'TemplateName', 'funk_stat_bg')
         el(d, 'Width', W)
         el(d, 'Height', H)
-        self.picture(win, 175, (H - 84) // 2, 'funk_stat_rule')
+        self.picture(win, k(175), (H - 84) // 2, 'funk_stat_rule')
         for x, rows in cols:
             for r, (caption, adapter, kind) in enumerate(rows):
                 base = 7 + STAT_ROW * r + 16
@@ -964,11 +967,8 @@ class Hud:
     INCLUDED = ('custom3_window.xml', 'custom4_window.xml')    # not in uimain.xml: assets.xml has to include them
 
 
-CHAT_TAB_H = 22
-
-
 def restyle_chat_styles(styles):
-    """Before the atlas is collected: the chat tabs grow to 22px and take the HUD's condensed capitals (the art
+    """Before the atlas is collected: the chat tabs grow to CHAT_TAB_H and take the HUD's condensed capitals (the art
     for them is painted in atlas.paint).  Returns how many templates were changed: three."""
     n = 0
     for t in styles:
@@ -980,7 +980,7 @@ def restyle_chat_styles(styles):
             t.find('Height').text = str(CHAT_TAB_H)
             f = t.find('Font')
             f.find('Name').text = 'funk_tab'
-            for key, rgb in (('ColorNormal', (206, 202, 220)), ('ColorPressed', (20, 16, 30)), ('ColorHighlit', (20, 16, 30))):
+            for key, rgb in (('ColorNormal', (222, 218, 232)), ('ColorPressed', (20, 16, 30)), ('ColorHighlit', (20, 16, 30))):
                 for ch, v in zip('RGB', rgb):
                     f.find(f'{key}/{ch}').text = str(v)
             n += 1
@@ -1003,7 +1003,7 @@ def restyle_chat_window(root):
                 el(d, 'TemplateName', 'funk_chat_bg')
                 done += 1
             elif d.tag == 'ChatControlDef':
-                d.find('TextOffset/X').text, d.find('TextOffset/Y').text = '10', '14'
+                d.find('TextOffset/X').text, d.find('TextOffset/Y').text = '12', '17'
                 done += 1
         return done
     return 0

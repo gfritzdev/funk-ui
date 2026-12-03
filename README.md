@@ -54,6 +54,8 @@ are different sizes, so expect to drag things into place once. The picture above
 designed on a 3440 x 1440 screen: chat on the left, the centre column exactly as wide as the action bar,
 combat log over the stats on the right, group beside it.
 
+Chat text size is the client's own setting: right-click a chat window and pick a font size (the skin is drawn for 15).
+
 On a Mac with the Blackthorn launcher, `install.py` (see below) places every window for you.
 
 ## Go back

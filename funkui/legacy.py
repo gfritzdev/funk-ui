@@ -73,7 +73,7 @@ def hbar_horz():
     # 375x42 is a size the client is known to accept; icons sit at (31+34i, 10).  The whole
     # picture is one flat plate, the same glass as the HUD's centre column, so bars stacked 42px apart and the
     # vitals above them close up into a single panel; each slot is a well with its key number over it.
-    o = box(0, 0, 375, 42, 'rgba(11,10,17,.62)') + _bar_block()
+    o = box(0, 0, 375, 42, 'rgba(11,10,17,.74)') + _bar_block()
     for i in range(10):
         x = 31 + 34 * i
         o += box(x, 10, 32, 32, 'rgba(255,255,255,.05)', 'rgba(255,255,255,.11)')

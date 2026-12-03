@@ -64,8 +64,8 @@ def panel(lines, key):
     return None
 
 
-LAYOUT = 14                         # bump when window sizes change enough that saved positions no longer fit
-COLUMN, PANE, GAP = 375, 430, 2     # the centre column (as wide as the client's quickbar), a side pane, the space between
+LAYOUT = 15                         # bump when window sizes change enough that saved positions no longer fit
+COLUMN, PANE, GAP = 375, 520, 2     # the centre column (as wide as the client's quickbar), a side pane, the space between
 BAR_W = COLUMN - 8
 VITALS, VITALS_BAR_X = (BAR_W + 24, 82), 12          # its plate starts 8px in and 12px down, and is 70px tall
 PING = (52, 24)
@@ -74,6 +74,7 @@ TARGET, MENU, FLOAT, COMPASS = (COLUMN, 46), (292, 200), (COLUMN - PING[0], 24),
 GROUP = (3 + 2 * 217, 3 + 4 * 46)        # two across, four down; its bars start 3px in
 STATS = (PANE, 100)                 # the mini stats block lives in the client's Custom3 slot; Custom4 is no longer used
 QUICKBAR_W, QUICK_PITCH = 375, 42   # the quickbar picture; bars stack flush
+CHAT_FONT = (13, 15)                # chat text: the client's default size, and the size the cluster's windows are given instead
 FOOT = 8                            # a quickbar's window is 50 tall and the client keeps all of it on screen: its picture ends this far up
 SHARED = ('panels', 'chat')         # the sections of a character file that make up the layout
 SOURCE_NOTE = 'funk-layout-source.txt'   # in the settings folder: the character whose layout the others take
@@ -213,6 +214,31 @@ def set_field(lines, key, index, value):
     return False
 
 
+def place_chat(lines, spots):
+    """The chat windows that share Main's place take the chat pane, the one named Combat the pane over the stats;
+    a window the player made for something else is left alone.  Text still at the client's default size grows."""
+    rows, changed = {}, False
+    for i, line in enumerate(lines):
+        m = re.match(r'\s*ChatWindow(\d+)=(.*)$', line)
+        if m:
+            f = m.group(2).split(',')
+            if len(f) >= 5 and all(v.lstrip('-').isdigit() for v in f[1:5]):
+                rows[int(m.group(1))] = (i, f)
+    if 0 in rows:
+        main = list(rows[0][1][1:5])
+        for n, (i, f) in sorted(rows.items()):
+            is_combat = f[0].strip().lower() == 'combat' and f[1:5] != main
+            if f[1:5] != main and not is_combat:
+                continue
+            new = f[:1] + [str(v) for v in spots['combat' if is_combat else 'chat']] + f[5:]
+            if len(new) >= 8 and new[7] == str(CHAT_FONT[0]):
+                new[7] = str(CHAT_FONT[1])
+            if new != f:
+                lines[i] = f'ChatWindow{n}=' + ','.join(new)
+                changed = True
+    return changed
+
+
 def place_cluster(lines, sw, sh, bars=None):
     """Stand every window of the cluster in its place.  `bars` also opens that many action bars and closes the
     rest; without it the bars that are open now decide.  Bars are counted from the first: one open bar is bar 1."""
@@ -235,24 +261,7 @@ def place_cluster(lines, sw, sh, bars=None):
     ft = panel(lines, 'Custom4')
     if ft and len(ft) == 5:                        # CustomN=x,y,alpha,scale,open
         changed += [move_panel(lines, 'Custom4', *spots['Custom4']), set_field(lines, 'Custom4', 2, 100), set_field(lines, 'Custom4', 4, 1)]
-    rows = {}
-    for i, line in enumerate(lines):
-        m = re.match(r'\s*ChatWindow(\d+)=(.*)$', line)
-        if m:
-            f = m.group(2).split(',')
-            if len(f) >= 5 and all(v.lstrip('-').isdigit() for v in f[1:5]):
-                rows[int(m.group(1))] = (i, f)
-    if 0 in rows:
-        main = list(rows[0][1][1:5])
-        for n, (i, f) in sorted(rows.items()):
-            is_combat = f[0].strip().lower() == 'combat' and f[1:5] != main
-            if f[1:5] != main and not is_combat:
-                continue                           # a window the player made for something else: left alone
-            new = [str(v) for v in spots['combat' if is_combat else 'chat']]
-            if f[1:5] != new:
-                f[1:5] = new
-                lines[i] = f'ChatWindow{n}=' + ','.join(f)
-                changed.append(True)
+    changed.append(place_chat(lines, spots))
     return any(changed)
 
 
@@ -420,6 +429,14 @@ def layout(settings_dirs, dry, have=0, bars=None):
                 if have < 14 and rp and len(rp) >= 2:   # the level bar goes wherever the realm bar is now; no champion bar
                     changed += [move_panel(lines, 'FloatLevelXP', rp[0], rp[1]), move_panel(lines, 'FloatChampXP', rp[0], rp[1]),
                                 close_panel(lines, 'FloatChampXP')]
+                if have < 15:                      # wider side panes, larger chat text; a group block in the way steps aside
+                    spots = cluster(sw, sh, max(1, open_bars(lines)))
+                    changed.append(place_chat(lines, spots))
+                    g = panel(lines, 'MiniGroup')
+                    if g and len(g) >= 2 and g[0].lstrip('-').isdigit() and g[1].lstrip('-').isdigit():
+                        gx, gy = int(g[0]), int(g[1])
+                        if spots['combat'][0] <= gx < spots['MiniGroup'][0] and gy + GROUP[1] > spots['combat'][1]:
+                            changed.append(move_panel(lines, 'MiniGroup', spots['MiniGroup'][0], gy))
             if have < 11:                          # the tape lost its bearing number: centred, flush on the top edge
                 changed.append(move_panel(lines, 'Compass', (sw - COMPASS[0]) // 2, 0))
             if not any(changed):
