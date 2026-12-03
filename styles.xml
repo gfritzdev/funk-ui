@@ -5704,21 +5704,21 @@
   <HorizontalResizeImageTemplate>
     <Name>funk_hp_full</Name>
     <Height>38</Height>
-    <LeftWidth>4</LeftWidth>
+    <LeftWidth>1</LeftWidth>
     <RepeatWidth>24</RepeatWidth>
-    <RightWidth>4</RightWidth>
+    <RightWidth>1</RightWidth>
     <Texture>
       <TextureName>funk_hud</TextureName>
       <Left>
-        <X>675</X>
+        <X>711</X>
         <Y>566</Y>
       </Left>
       <Repeat>
-        <X>679</X>
+        <X>712</X>
         <Y>566</Y>
       </Repeat>
       <Right>
-        <X>703</X>
+        <X>736</X>
         <Y>566</Y>
       </Right>
     </Texture>
@@ -5758,21 +5758,21 @@
   <HorizontalResizeImageTemplate>
     <Name>funk_thp_full</Name>
     <Height>38</Height>
-    <LeftWidth>4</LeftWidth>
+    <LeftWidth>1</LeftWidth>
     <RepeatWidth>24</RepeatWidth>
-    <RightWidth>4</RightWidth>
+    <RightWidth>1</RightWidth>
     <Texture>
       <TextureName>funk_hud</TextureName>
       <Left>
-        <X>747</X>
+        <X>741</X>
         <Y>566</Y>
       </Left>
       <Repeat>
-        <X>751</X>
+        <X>742</X>
         <Y>566</Y>
       </Repeat>
       <Right>
-        <X>775</X>
+        <X>766</X>
         <Y>566</Y>
       </Right>
     </Texture>
@@ -5786,15 +5786,15 @@
     <Texture>
       <TextureName>funk_hud</TextureName>
       <Left>
-        <X>711</X>
+        <X>675</X>
         <Y>566</Y>
       </Left>
       <Repeat>
-        <X>715</X>
+        <X>679</X>
         <Y>566</Y>
       </Repeat>
       <Right>
-        <X>739</X>
+        <X>703</X>
         <Y>566</Y>
       </Right>
     </Texture>
@@ -5812,21 +5812,21 @@
   <HorizontalResizeImageTemplate>
     <Name>funk_end_full</Name>
     <Height>24</Height>
-    <LeftWidth>4</LeftWidth>
+    <LeftWidth>1</LeftWidth>
     <RepeatWidth>24</RepeatWidth>
-    <RightWidth>4</RightWidth>
+    <RightWidth>1</RightWidth>
     <Texture>
       <TextureName>funk_hud</TextureName>
       <Left>
-        <X>819</X>
+        <X>915</X>
         <Y>566</Y>
       </Left>
       <Repeat>
-        <X>823</X>
+        <X>916</X>
         <Y>566</Y>
       </Repeat>
       <Right>
-        <X>847</X>
+        <X>940</X>
         <Y>566</Y>
       </Right>
     </Texture>
@@ -5840,15 +5840,15 @@
     <Texture>
       <TextureName>funk_hud</TextureName>
       <Left>
-        <X>783</X>
+        <X>771</X>
         <Y>566</Y>
       </Left>
       <Repeat>
-        <X>787</X>
+        <X>775</X>
         <Y>566</Y>
       </Repeat>
       <Right>
-        <X>811</X>
+        <X>799</X>
         <Y>566</Y>
       </Right>
     </Texture>
@@ -5866,21 +5866,21 @@
   <HorizontalResizeImageTemplate>
     <Name>funk_pow_full</Name>
     <Height>24</Height>
-    <LeftWidth>4</LeftWidth>
+    <LeftWidth>1</LeftWidth>
     <RepeatWidth>24</RepeatWidth>
-    <RightWidth>4</RightWidth>
+    <RightWidth>1</RightWidth>
     <Texture>
       <TextureName>funk_hud</TextureName>
       <Left>
-        <X>963</X>
+        <X>975</X>
         <Y>566</Y>
       </Left>
       <Repeat>
-        <X>967</X>
+        <X>976</X>
         <Y>566</Y>
       </Repeat>
       <Right>
-        <X>991</X>
+        <X>1000</X>
         <Y>566</Y>
       </Right>
     </Texture>
@@ -5894,15 +5894,15 @@
     <Texture>
       <TextureName>funk_hud</TextureName>
       <Left>
-        <X>927</X>
+        <X>843</X>
         <Y>566</Y>
       </Left>
       <Repeat>
-        <X>931</X>
+        <X>847</X>
         <Y>566</Y>
       </Repeat>
       <Right>
-        <X>955</X>
+        <X>871</X>
         <Y>566</Y>
       </Right>
     </Texture>
@@ -5920,21 +5920,21 @@
   <HorizontalResizeImageTemplate>
     <Name>funk_xp_full</Name>
     <Height>16</Height>
-    <LeftWidth>4</LeftWidth>
+    <LeftWidth>1</LeftWidth>
     <RepeatWidth>24</RepeatWidth>
-    <RightWidth>4</RightWidth>
+    <RightWidth>1</RightWidth>
     <Texture>
       <TextureName>funk_hud</TextureName>
       <Left>
-        <X>372</X>
+        <X>318</X>
         <Y>696</Y>
       </Left>
       <Repeat>
-        <X>376</X>
+        <X>319</X>
         <Y>696</Y>
       </Repeat>
       <Right>
-        <X>400</X>
+        <X>343</X>
         <Y>696</Y>
       </Right>
     </Texture>
@@ -5948,15 +5948,15 @@
     <Texture>
       <TextureName>funk_hud</TextureName>
       <Left>
-        <X>336</X>
+        <X>222</X>
         <Y>696</Y>
       </Left>
       <Repeat>
-        <X>340</X>
+        <X>226</X>
         <Y>696</Y>
       </Repeat>
       <Right>
-        <X>364</X>
+        <X>250</X>
         <Y>696</Y>
       </Right>
     </Texture>
@@ -5974,21 +5974,21 @@
   <HorizontalResizeImageTemplate>
     <Name>funk_rp_full</Name>
     <Height>16</Height>
-    <LeftWidth>4</LeftWidth>
+    <LeftWidth>1</LeftWidth>
     <RepeatWidth>24</RepeatWidth>
-    <RightWidth>4</RightWidth>
+    <RightWidth>1</RightWidth>
     <Texture>
       <TextureName>funk_hud</TextureName>
       <Left>
-        <X>300</X>
+        <X>288</X>
         <Y>696</Y>
       </Left>
       <Repeat>
-        <X>304</X>
+        <X>289</X>
         <Y>696</Y>
       </Repeat>
       <Right>
-        <X>328</X>
+        <X>313</X>
         <Y>696</Y>
       </Right>
     </Texture>
@@ -6002,15 +6002,15 @@
     <Texture>
       <TextureName>funk_hud</TextureName>
       <Left>
-        <X>264</X>
+        <X>186</X>
         <Y>696</Y>
       </Left>
       <Repeat>
-        <X>268</X>
+        <X>190</X>
         <Y>696</Y>
       </Repeat>
       <Right>
-        <X>292</X>
+        <X>214</X>
         <Y>696</Y>
       </Right>
     </Texture>
@@ -6028,21 +6028,21 @@
   <HorizontalResizeImageTemplate>
     <Name>funk_cl_full</Name>
     <Height>16</Height>
-    <LeftWidth>4</LeftWidth>
+    <LeftWidth>1</LeftWidth>
     <RepeatWidth>24</RepeatWidth>
-    <RightWidth>4</RightWidth>
+    <RightWidth>1</RightWidth>
     <Texture>
       <TextureName>funk_hud</TextureName>
       <Left>
-        <X>228</X>
+        <X>258</X>
         <Y>696</Y>
       </Left>
       <Repeat>
-        <X>232</X>
+        <X>259</X>
         <Y>696</Y>
       </Repeat>
       <Right>
-        <X>256</X>
+        <X>283</X>
         <Y>696</Y>
       </Right>
     </Texture>
@@ -6056,15 +6056,15 @@
     <Texture>
       <TextureName>funk_hud</TextureName>
       <Left>
-        <X>192</X>
+        <X>150</X>
         <Y>696</Y>
       </Left>
       <Repeat>
-        <X>196</X>
+        <X>154</X>
         <Y>696</Y>
       </Repeat>
       <Right>
-        <X>220</X>
+        <X>178</X>
         <Y>696</Y>
       </Right>
     </Texture>
@@ -6088,15 +6088,15 @@
     <Texture>
       <TextureName>funk_hud</TextureName>
       <Left>
-        <X>749</X>
+        <X>683</X>
         <Y>696</Y>
       </Left>
       <Repeat>
-        <X>749</X>
+        <X>683</X>
         <Y>696</Y>
       </Repeat>
       <Right>
-        <X>749</X>
+        <X>683</X>
         <Y>696</Y>
       </Right>
     </Texture>
@@ -6110,15 +6110,15 @@
     <Texture>
       <TextureName>funk_hud</TextureName>
       <Left>
-        <X>532</X>
+        <X>466</X>
         <Y>696</Y>
       </Left>
       <Repeat>
-        <X>532</X>
+        <X>466</X>
         <Y>696</Y>
       </Repeat>
       <Right>
-        <X>532</X>
+        <X>466</X>
         <Y>696</Y>
       </Right>
     </Texture>
@@ -6342,39 +6342,39 @@
     <Texture>
       <TextureName>funk_hud</TextureName>
       <TopLeft>
-        <X>76</X>
+        <X>34</X>
         <Y>696</Y>
       </TopLeft>
       <TopMiddle>
-        <X>84</X>
+        <X>42</X>
         <Y>696</Y>
       </TopMiddle>
       <TopRight>
-        <X>92</X>
+        <X>50</X>
         <Y>696</Y>
       </TopRight>
       <MiddleLeft>
-        <X>76</X>
+        <X>34</X>
         <Y>704</Y>
       </MiddleLeft>
       <MiddleMiddle>
-        <X>84</X>
+        <X>42</X>
         <Y>704</Y>
       </MiddleMiddle>
       <MiddleRight>
-        <X>92</X>
+        <X>50</X>
         <Y>704</Y>
       </MiddleRight>
       <BottomLeft>
-        <X>76</X>
+        <X>34</X>
         <Y>712</Y>
       </BottomLeft>
       <BottomMiddle>
-        <X>84</X>
+        <X>42</X>
         <Y>712</Y>
       </BottomMiddle>
       <BottomRight>
-        <X>92</X>
+        <X>50</X>
         <Y>712</Y>
       </BottomRight>
     </Texture>
@@ -6402,39 +6402,39 @@
     <Texture>
       <TextureName>funk_hud</TextureName>
       <TopLeft>
-        <X>408</X>
+        <X>348</X>
         <Y>696</Y>
       </TopLeft>
       <TopMiddle>
-        <X>412</X>
+        <X>352</X>
         <Y>696</Y>
       </TopMiddle>
       <TopRight>
-        <X>420</X>
+        <X>360</X>
         <Y>696</Y>
       </TopRight>
       <MiddleLeft>
-        <X>408</X>
+        <X>348</X>
         <Y>700</Y>
       </MiddleLeft>
       <MiddleMiddle>
-        <X>412</X>
+        <X>352</X>
         <Y>700</Y>
       </MiddleMiddle>
       <MiddleRight>
-        <X>420</X>
+        <X>360</X>
         <Y>700</Y>
       </MiddleRight>
       <BottomLeft>
-        <X>408</X>
+        <X>348</X>
         <Y>708</Y>
       </BottomLeft>
       <BottomMiddle>
-        <X>412</X>
+        <X>352</X>
         <Y>708</Y>
       </BottomMiddle>
       <BottomRight>
-        <X>420</X>
+        <X>360</X>
         <Y>708</Y>
       </BottomRight>
     </Texture>
@@ -6450,39 +6450,39 @@
     <Texture>
       <TextureName>funk_hud</TextureName>
       <TopLeft>
-        <X>428</X>
+        <X>368</X>
         <Y>696</Y>
       </TopLeft>
       <TopMiddle>
-        <X>432</X>
+        <X>372</X>
         <Y>696</Y>
       </TopMiddle>
       <TopRight>
-        <X>440</X>
+        <X>380</X>
         <Y>696</Y>
       </TopRight>
       <MiddleLeft>
-        <X>428</X>
+        <X>368</X>
         <Y>700</Y>
       </MiddleLeft>
       <MiddleMiddle>
-        <X>432</X>
+        <X>372</X>
         <Y>700</Y>
       </MiddleMiddle>
       <MiddleRight>
-        <X>440</X>
+        <X>380</X>
         <Y>700</Y>
       </MiddleRight>
       <BottomLeft>
-        <X>428</X>
+        <X>368</X>
         <Y>708</Y>
       </BottomLeft>
       <BottomMiddle>
-        <X>432</X>
+        <X>372</X>
         <Y>708</Y>
       </BottomMiddle>
       <BottomRight>
-        <X>440</X>
+        <X>380</X>
         <Y>708</Y>
       </BottomRight>
     </Texture>
@@ -6498,39 +6498,39 @@
     <Texture>
       <TextureName>funk_hud</TextureName>
       <TopLeft>
-        <X>520</X>
+        <X>454</X>
         <Y>696</Y>
       </TopLeft>
       <TopMiddle>
-        <X>523</X>
+        <X>457</X>
         <Y>696</Y>
       </TopMiddle>
       <TopRight>
-        <X>525</X>
+        <X>459</X>
         <Y>696</Y>
       </TopRight>
       <MiddleLeft>
-        <X>520</X>
+        <X>454</X>
         <Y>699</Y>
       </MiddleLeft>
       <MiddleMiddle>
-        <X>523</X>
+        <X>457</X>
         <Y>699</Y>
       </MiddleMiddle>
       <MiddleRight>
-        <X>525</X>
+        <X>459</X>
         <Y>699</Y>
       </MiddleRight>
       <BottomLeft>
-        <X>520</X>
+        <X>454</X>
         <Y>701</Y>
       </BottomLeft>
       <BottomMiddle>
-        <X>523</X>
+        <X>457</X>
         <Y>701</Y>
       </BottomMiddle>
       <BottomRight>
-        <X>525</X>
+        <X>459</X>
         <Y>701</Y>
       </BottomRight>
     </Texture>
@@ -6591,7 +6591,7 @@
       <Y>16</Y>
     </Size>
     <TopLeft>
-      <X>140</X>
+      <X>98</X>
       <Y>696</Y>
     </TopLeft>
   </ImageAreaTemplate>
@@ -6599,7 +6599,7 @@
     <Name>funk_led</Name>
     <TextureName>funk_hud</TextureName>
     <TextureStart>
-      <X>104</X>
+      <X>62</X>
       <Y>696</Y>
     </TextureStart>
     <Width>8</Width>
@@ -6703,21 +6703,21 @@
   <HorizontalResizeImageTemplate>
     <Name>funk_timer_full</Name>
     <Height>24</Height>
-    <LeftWidth>4</LeftWidth>
+    <LeftWidth>1</LeftWidth>
     <RepeatWidth>24</RepeatWidth>
-    <RightWidth>4</RightWidth>
+    <RightWidth>1</RightWidth>
     <Texture>
       <TextureName>funk_hud</TextureName>
       <Left>
-        <X>40</X>
+        <X>4</X>
         <Y>696</Y>
       </Left>
       <Repeat>
-        <X>44</X>
+        <X>5</X>
         <Y>696</Y>
       </Repeat>
       <Right>
-        <X>68</X>
+        <X>29</X>
         <Y>696</Y>
       </Right>
     </Texture>
@@ -6731,16 +6731,16 @@
     <Texture>
       <TextureName>funk_hud</TextureName>
       <Left>
-        <X>4</X>
-        <Y>696</Y>
+        <X>879</X>
+        <Y>566</Y>
       </Left>
       <Repeat>
-        <X>8</X>
-        <Y>696</Y>
+        <X>883</X>
+        <Y>566</Y>
       </Repeat>
       <Right>
-        <X>32</X>
-        <Y>696</Y>
+        <X>907</X>
+        <Y>566</Y>
       </Right>
     </Texture>
   </HorizontalResizeImageTemplate>
@@ -6757,21 +6757,21 @@
   <HorizontalResizeImageTemplate>
     <Name>funk_conc_full</Name>
     <Height>12</Height>
-    <LeftWidth>4</LeftWidth>
+    <LeftWidth>1</LeftWidth>
     <RepeatWidth>24</RepeatWidth>
-    <RightWidth>4</RightWidth>
+    <RightWidth>1</RightWidth>
     <Texture>
       <TextureName>funk_hud</TextureName>
       <Left>
-        <X>484</X>
+        <X>424</X>
         <Y>696</Y>
       </Left>
       <Repeat>
-        <X>488</X>
+        <X>425</X>
         <Y>696</Y>
       </Repeat>
       <Right>
-        <X>512</X>
+        <X>449</X>
         <Y>696</Y>
       </Right>
     </Texture>
@@ -6785,15 +6785,15 @@
     <Texture>
       <TextureName>funk_hud</TextureName>
       <Left>
-        <X>448</X>
+        <X>388</X>
         <Y>696</Y>
       </Left>
       <Repeat>
-        <X>452</X>
+        <X>392</X>
         <Y>696</Y>
       </Repeat>
       <Right>
-        <X>476</X>
+        <X>416</X>
         <Y>696</Y>
       </Right>
     </Texture>
@@ -6811,21 +6811,21 @@
   <HorizontalResizeImageTemplate>
     <Name>funk_pet_full</Name>
     <Height>24</Height>
-    <LeftWidth>4</LeftWidth>
+    <LeftWidth>1</LeftWidth>
     <RepeatWidth>24</RepeatWidth>
-    <RightWidth>4</RightWidth>
+    <RightWidth>1</RightWidth>
     <Texture>
       <TextureName>funk_hud</TextureName>
       <Left>
-        <X>891</X>
+        <X>945</X>
         <Y>566</Y>
       </Left>
       <Repeat>
-        <X>895</X>
+        <X>946</X>
         <Y>566</Y>
       </Repeat>
       <Right>
-        <X>919</X>
+        <X>970</X>
         <Y>566</Y>
       </Right>
     </Texture>
@@ -6839,15 +6839,15 @@
     <Texture>
       <TextureName>funk_hud</TextureName>
       <Left>
-        <X>855</X>
+        <X>807</X>
         <Y>566</Y>
       </Left>
       <Repeat>
-        <X>859</X>
+        <X>811</X>
         <Y>566</Y>
       </Repeat>
       <Right>
-        <X>883</X>
+        <X>835</X>
         <Y>566</Y>
       </Right>
     </Texture>
@@ -7454,39 +7454,39 @@
     <Texture>
       <TextureName>funk_hud</TextureName>
       <TopLeft>
-        <X>116</X>
+        <X>74</X>
         <Y>696</Y>
       </TopLeft>
       <TopMiddle>
-        <X>122</X>
+        <X>80</X>
         <Y>696</Y>
       </TopMiddle>
       <TopRight>
-        <X>130</X>
+        <X>88</X>
         <Y>696</Y>
       </TopRight>
       <MiddleLeft>
-        <X>116</X>
+        <X>74</X>
         <Y>702</Y>
       </MiddleLeft>
       <MiddleMiddle>
-        <X>122</X>
+        <X>80</X>
         <Y>702</Y>
       </MiddleMiddle>
       <MiddleRight>
-        <X>130</X>
+        <X>88</X>
         <Y>702</Y>
       </MiddleRight>
       <BottomLeft>
-        <X>116</X>
+        <X>74</X>
         <Y>710</Y>
       </BottomLeft>
       <BottomMiddle>
-        <X>122</X>
+        <X>80</X>
         <Y>710</Y>
       </BottomMiddle>
       <BottomRight>
-        <X>130</X>
+        <X>88</X>
         <Y>710</Y>
       </BottomRight>
     </Texture>
