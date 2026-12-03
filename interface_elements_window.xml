@@ -148,7 +148,7 @@
     </ButtonDef>
     <ButtonDef>
       <TemplateName>funk_pad_1_2</TemplateName>
-      <OnClickEvent>ToggleFloatChampXP</OnClickEvent>
+      <OnClickEvent>ToggleJournal</OnClickEvent>
       <ControlId></ControlId>
       <Label></Label>
       <Alignment>

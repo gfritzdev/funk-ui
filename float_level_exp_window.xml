@@ -96,54 +96,5 @@
       <TextCentered>false</TextCentered>
       <DontDrawWhenZero>false</DontDrawWhenZero>
     </ScalarLabelDef>
-    <LabelDef>
-      <ControlId></ControlId>
-      <Position>
-        <X>54</X>
-        <Y>1</Y>
-      </Position>
-      <Alignment>
-        <TopLeft>true</TopLeft>
-      </Alignment>
-      <Color>
-        <R>255</R>
-        <G>255</G>
-        <B>255</B>
-        <A>215</A>
-      </Color>
-      <FontName>funk_d15</FontName>
-      <Width>18</Width>
-      <Height>21</Height>
-      <MaxCharacters>32</MaxCharacters>
-      <Data>ML</Data>
-      <EndAligned>false</EndAligned>
-      <TextCentered>false</TextCentered>
-    </LabelDef>
-    <ScalarLabelDef>
-      <ControlId></ControlId>
-      <Position>
-        <X>75</X>
-        <Y>1</Y>
-      </Position>
-      <Alignment>
-        <TopLeft>true</TopLeft>
-      </Alignment>
-      <FontName>funk_d15</FontName>
-      <Adapter>master_rank</Adapter>
-      <ColorAdapter></ColorAdapter>
-      <Width>22</Width>
-      <Height>21</Height>
-      <MaxCharacters>999</MaxCharacters>
-      <Color>
-        <R>244</R>
-        <G>241</G>
-        <B>234</B>
-        <A>255</A>
-      </Color>
-      <Data></Data>
-      <EndAligned>false</EndAligned>
-      <TextCentered>false</TextCentered>
-      <DontDrawWhenZero>false</DontDrawWhenZero>
-    </ScalarLabelDef>
   </WindowTemplate>
 </Root_Element>
