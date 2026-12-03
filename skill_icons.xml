@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="ISO-8859-1"?>
+<XML ID="DAOCUi">
+  <Canvas>
+    <Name>skill1_s</Name>
+    <File>icons/skill1_s.bmp</File>
+  </Canvas>
+  <Canvas>
+    <Name>skill1_b</Name>
+    <File>icons/skill1_b.bmp</File>
+  </Canvas>
+</XML>
