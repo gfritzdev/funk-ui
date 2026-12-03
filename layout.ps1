@@ -1,4 +1,4 @@
-# Funk UI layout.  Started by "Funk UI Layout.bat" from the skin's folder (<game>\ui\custom), with the game closed.
+# Funk UI layout.  Started by layout.bat from the skin's folder (<game>\ui\custom), with the game closed.
 # Stands the windows of the centre cluster in their places for 1, 2 or 3 action bars: chat on the left, the
 # column (pet, target, vitals, realm bar, action bars) in the middle, combat log over the stats on the right,
 # the group beside it.  It changes window positions in your character files and nothing else; every file it

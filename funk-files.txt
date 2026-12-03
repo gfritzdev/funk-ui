@@ -1,9 +1,8 @@
-# Funk UI 15295c424c3f
+# Funk UI bf297d504c39
 CBT_500.bmp
 CBT_600.bmp
 CBT_700.bmp
 CBT_800.bmp
-Funk UI Layout.bat
 LICENSE.txt
 README.txt
 SKL_1600.bmp
@@ -12,7 +11,6 @@ SPL_100.bmp
 SPL_200.bmp
 SPL_300.bmp
 SPL_400.bmp
-Update Funk UI.bat
 WPN_1700.bmp
 assets.xml
 base.xml
@@ -39,12 +37,15 @@ float_champ_exp_window.xml
 float_level_exp_window.xml
 float_realm_exp_window.xml
 float_target_window.xml
+funk-ui-install.bat
+funk-ui-install.sh
 group_buffs.xml
 group_options_window.xml
 group_results_window.xml
 help_window.xml
 hookpoint_merchant_window.xml
 info_window.xml
+install.ps1
 interact_window.xml
 interface_elements_window.xml
 item_icons.xml
@@ -55,6 +56,7 @@ itm_1500.bmp
 keep_status_window.xml
 keep_upgrade_window.xml
 key_config.xml
+layout.bat
 layout.ps1
 layout.py
 lfg_window.xml
@@ -103,6 +105,7 @@ timer_window.xml
 title_window.xml
 train.xml
 training_window.xml
+update.bat
 update.ps1
 value_chooser.xml
 vault_window.xml
