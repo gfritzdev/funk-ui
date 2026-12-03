@@ -43,17 +43,10 @@
       <Alignment>
         <TopLeft>true</TopLeft>
       </Alignment>
-      <TemplateName>funk_hp</TemplateName>
+      <TemplateName>funk_thp</TemplateName>
       <AdapterName>summary_target_hits</AdapterName>
       <Width>367</Width>
     </StatusBarDef>
-    <ImageAreaDef>
-      <TemplateName>funk_plate</TemplateName>
-      <Position>
-        <X>5</X>
-        <Y>3</Y>
-      </Position>
-    </ImageAreaDef>
     <LabelDef>
       <ControlId></ControlId>
       <Position>
