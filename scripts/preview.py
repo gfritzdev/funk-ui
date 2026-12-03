@@ -32,7 +32,7 @@ SAMPLE.update({'master_rank': 4, 'realm_rank': 5, 'realm_level': 3, 'summary_cha
 SAMPLE.update({'mini_pet_title': 'Spirit Warrior', 'mini_pet_life': 76, 'mini_pet_combat1': 1, 'mini_pet_movement0': 1, 'mini_pet_effect0': 1,
                'mini_pet_effect1': 1, 'quiver_icon0': 1, 'quiver_icon1': 1, 'quiver_icon3': 1, 'quiver_count_string0': '87',
                'quiver_count_string1': '40', 'quiver_count_string3': '12'})
-SAMPLE.update({'timer_text': 'Crafting: fine alloy broadsword', '': 58, 'concentration': 64, 'mount_name': 'Silver'})   # '' = a bar the client drives by id
+SAMPLE.update({'timer_text': 'Crafting: fine alloy broadsword', 'timer_time': 58, '': 58, 'concentration': 64, 'mount_name': 'Silver'})   # '' = a bar the client drives by id
 COLOURS = {'summary_target_color': (241, 210, 74, 255)}
 STATE = {'funk_pad_1_2': 'NormalHighlit', 'funk_pad_2_0': 'Pressed'}   # show one hovered and one pressed pad
 

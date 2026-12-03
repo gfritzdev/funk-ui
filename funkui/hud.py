@@ -580,7 +580,7 @@ class Hud:
 
         pad = pad_art
 
-        self.lean_bar('funk_timer', TIMER[1], tone(CYAN))          # casting, crafting, any countdown the client shows
+        self.lean_bar('funk_timer', TIMER[1], END)          # casting, crafting, any countdown the client shows
         self.lean_bar('funk_conc', 12, tone(VIOLET))
         # the pet widget: stance and movement switches, two commands
         self.lean_bar('funk_pet', PET_ROW, HP)
@@ -812,7 +812,7 @@ class Hud:
 
     def timer(self):
         """The countdown the client shows while casting or crafting: one bar with what is being done written on it.
-        The client drives the bar by its control id, as in the stock window."""
+        The bar fills from the client's `timer_time`, as in the stock window."""
         W, H = TIMER
         root, win = self.window('timer', 'Timer', W, H)
         d = el(win, 'StatusBarDef')
@@ -820,6 +820,7 @@ class Hud:
         xy(d, 'Position', 0, 0)
         el(el(d, 'Alignment'), 'TopLeft', 'true')
         el(d, 'TemplateName', 'funk_timer')
+        el(d, 'AdapterName', 'timer_time')
         el(d, 'Width', W)
         self.label(win, 10, self.top_for_box('funk_m16', 0, H), W - 20, 'funk_m16', TEXT, '', 'timer_text', centred=True, chars=64)
         return root
