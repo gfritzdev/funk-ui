@@ -64,7 +64,7 @@ def panel(lines, key):
     return None
 
 
-LAYOUT = 15                         # bump when window sizes change enough that saved positions no longer fit
+LAYOUT = 16                         # bump when window sizes change enough that saved positions no longer fit
 COLUMN, PANE, GAP = 375, 520, 2     # the centre column (as wide as the client's quickbar), a side pane, the space between
 BAR_W = COLUMN - 8
 VITALS, VITALS_BAR_X = (BAR_W + 24, 82), 12          # its plate starts 8px in and 12px down, and is 70px tall
@@ -215,8 +215,8 @@ def set_field(lines, key, index, value):
 
 
 def place_chat(lines, spots):
-    """The chat windows that share Main's place take the chat pane, the one named Combat the pane over the stats;
-    a window the player made for something else is left alone.  Text still at the client's default size grows."""
+    """Main and its tabs take the chat pane; Combat and whatever is tabbed in with it take the pane over the stats.
+    A window the player keeps somewhere else is left alone.  Text still at the client's default size grows."""
     rows, changed = {}, False
     for i, line in enumerate(lines):
         m = re.match(r'\s*ChatWindow(\d+)=(.*)$', line)
@@ -225,12 +225,17 @@ def place_chat(lines, spots):
             if len(f) >= 5 and all(v.lstrip('-').isdigit() for v in f[1:5]):
                 rows[int(m.group(1))] = (i, f)
     if 0 in rows:
-        main = list(rows[0][1][1:5])
+        # tabs of one window share its corner: Main's tabs, and whatever is tabbed in with Combat
+        main = list(rows[0][1][1:3])
+        combat = next((list(f[1:3]) for _, (_, f) in sorted(rows.items()) if f[0].strip().lower() == 'combat' and f[1:3] != main), None)
         for n, (i, f) in sorted(rows.items()):
-            is_combat = f[0].strip().lower() == 'combat' and f[1:5] != main
-            if f[1:5] != main and not is_combat:
+            if f[1:3] == main:
+                rect = spots['chat']
+            elif combat and f[1:3] == combat:
+                rect = spots['combat']
+            else:
                 continue
-            new = f[:1] + [str(v) for v in spots['combat' if is_combat else 'chat']] + f[5:]
+            new = f[:1] + [str(v) for v in rect] + f[5:]
             if len(new) >= 8 and new[7] == str(CHAT_FONT[0]):
                 new[7] = str(CHAT_FONT[1])
             if new != f:
@@ -429,7 +434,7 @@ def layout(settings_dirs, dry, have=0, bars=None):
                 if have < 14 and rp and len(rp) >= 2:   # the level bar goes wherever the realm bar is now; no champion bar
                     changed += [move_panel(lines, 'FloatLevelXP', rp[0], rp[1]), move_panel(lines, 'FloatChampXP', rp[0], rp[1]),
                                 close_panel(lines, 'FloatChampXP')]
-                if have < 15:                      # wider side panes, larger chat text; a group block in the way steps aside
+                if have < 16:                      # wider side panes, larger chat text (15 missed tabs sharing the combat pane); a group block in the way steps aside
                     spots = cluster(sw, sh, max(1, open_bars(lines)))
                     changed.append(place_chat(lines, spots))
                     g = panel(lines, 'MiniGroup')
