@@ -19,6 +19,9 @@ import sys
 import tempfile
 
 HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, os.path.join(HERE, 'scripts'))
+import make_layout  # noqa: E402
+
 EXTRAS = os.path.join(HERE, 'release')          # shipped with the skin as they are; these two get their dot back
 RENAME = {'gitignore': '.gitignore', 'gitattributes': '.gitattributes'}
 CRLF = ('.bat', '.ps1', '.txt')                 # files a Windows user opens or runs
@@ -52,6 +55,9 @@ def stage(skin, dest):
             data = data.replace(b'\r\n', b'\n').replace(b'\n', b'\r\n')
         open(os.path.join(dest, RENAME.get(name, name)), 'wb').write(data)
     shutil.copy2(os.path.join(HERE, 'LICENSE'), os.path.join(dest, 'LICENSE.txt'))
+    layout = os.path.join(dest, 'layout.py')            # the layout tool for Linux and macOS, cut from install.py
+    open(layout, 'w', newline='\n').write(make_layout.text())
+    os.chmod(layout, 0o755)
     files = []
     for root, dirs, names in os.walk(dest):
         dirs.sort()
