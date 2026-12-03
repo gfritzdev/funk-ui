@@ -64,7 +64,7 @@ def panel(lines, key):
     return None
 
 
-LAYOUT = 13                         # bump when window sizes change enough that saved positions no longer fit
+LAYOUT = 14                         # bump when window sizes change enough that saved positions no longer fit
 COLUMN, PANE, GAP = 375, 430, 2     # the centre column (as wide as the client's quickbar), a side pane, the space between
 BAR_W = COLUMN - 8
 VITALS, VITALS_BAR_X = (BAR_W + 24, 82), 12          # its plate starts 8px in and 12px down, and is 70px tall
@@ -225,12 +225,10 @@ def place_cluster(lines, sw, sh, bars=None):
     for key in ('NewSummary', 'FloatTarget', 'FloatRealmXP', 'LagMeter', 'MiniGroup'):
         changed.append(move_panel(lines, key, *spots[key]))
     changed += [move_panel(lines, 'MiniPet', *spots['MiniPet']), solid(lines, 'MiniPet')]
-    extra = 0
-    for key in ('FloatLevelXP', 'FloatChampXP'):   # if shown, they stack on the realm bar
-        f = panel(lines, key)
-        if f and len(f) >= 3 and f[2] == '1':
-            extra += 1
-            changed.append(move_panel(lines, key, spots['FloatTarget'][0], spots['FloatTarget'][1] - FLOAT[1] * extra))
+    # the level bar stands exactly where the realm bar does: switch one off and the other on and nothing moves.
+    # This server has no champion levels, so that bar is closed.
+    changed += [move_panel(lines, 'FloatLevelXP', *spots['FloatRealmXP']), move_panel(lines, 'FloatChampXP', *spots['FloatRealmXP']),
+                close_panel(lines, 'FloatChampXP')]
     st = panel(lines, 'Custom3')
     if st and len(st) == 5:
         changed += [move_panel(lines, 'Custom3', *spots['Custom3']), set_field(lines, 'Custom3', 4, 1)]
@@ -414,9 +412,14 @@ def layout(settings_dirs, dry, have=0, bars=None):
                 changed.append(close_panel(lines, 'TimeDisplay'))
             if have < 12 or bars:                   # one symmetric block under the character, cut to the quickbar
                 changed.append(place_cluster(lines, sw, sh, bars))
-            elif have < 13:                        # the pet became a bar as wide as the column: it stands on top of it
-                spot = cluster(sw, sh, max(1, open_bars(lines)))['MiniPet']
-                changed += [move_panel(lines, 'MiniPet', *spot), solid(lines, 'MiniPet')]
+            else:
+                if have < 13:                      # the pet became a bar as wide as the column: it stands on top of it
+                    spot = cluster(sw, sh, max(1, open_bars(lines)))['MiniPet']
+                    changed += [move_panel(lines, 'MiniPet', *spot), solid(lines, 'MiniPet')]
+                rp = panel(lines, 'FloatRealmXP')
+                if have < 14 and rp and len(rp) >= 2:   # the level bar goes wherever the realm bar is now; no champion bar
+                    changed += [move_panel(lines, 'FloatLevelXP', rp[0], rp[1]), move_panel(lines, 'FloatChampXP', rp[0], rp[1]),
+                                close_panel(lines, 'FloatChampXP')]
             if have < 11:                          # the tape lost its bearing number: centred, flush on the top edge
                 changed.append(move_panel(lines, 'Compass', (sw - COMPASS[0]) // 2, 0))
             if not any(changed):

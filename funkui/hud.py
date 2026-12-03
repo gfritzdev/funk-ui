@@ -209,7 +209,7 @@ ENUM_FRAMES = 106                                            # frame index == va
 
 MENU = [  # one row of pads each: colour, [(label, event)].  Only switches for things that sit on the screen.
     (GOLD, [('VITALS', 'ToggleNewSummary'), ('TARGET', 'ToggleFloatTarget'), ('GROUP', 'ToggleMiniGroup'), ('STATS', 'ToggleCustom3')]),
-    (VIOLET, [('REALM', 'ToggleFloatRealmXP'), ('XP', 'ToggleFloatLevelXP'), ('CL', 'ToggleFloatChampXP'), ('PING', 'TogglePerformanceMeter')]),
+    (VIOLET, [('REALM', 'ToggleFloatRealmXP'), ('XP', 'ToggleFloatLevelXP'), ('QUESTS', 'ToggleJournal'), ('PING', 'TogglePerformanceMeter')]),
     (CYAN, [('COMPASS', 'ToggleCompass'), ('MAP', 'ToggleMap'), ('BUFFS', 'ToggleGroupBuffs'), ('CONC', 'ToggleConcentration')]),
     (GREEN, [('PET', 'ToggleMiniPet'), ('QUIVER', 'ToggleQuiver'), ('BUDDIES', 'ToggleMiniFriends'), ('BAR', 'ToggleMenuBar')]),
 ]
@@ -904,7 +904,7 @@ class Hud:
         self.plate(win, 0, 0, COLUMN - LED_W - PAD, ROW_H)
         d15 = 'funk_d15'
         tpl, coarse, parts = {
-            'xp': ('funk_xp', 'summary_exp_coarse', (('LV', 'stats_level'), ('ML', 'master_rank'))),
+            'xp': ('funk_xp', 'summary_exp_coarse', (('LV', 'stats_level'),)),
             'rp': ('funk_rp', 'realm_exp_coarse', (('RR', 'realm_rank'), ('L', 'realm_level'))),
             'cl': ('funk_cl', 'summary_champ_exp_coarse', (('CL', 'summary_champ_level'),)),
         }[kind]
