@@ -137,6 +137,10 @@
     <File>custom/funk/fonts/funk_d15.tga</File>
   </Font>
   <Font>
+    <Name>funk_d15t</Name>
+    <File>custom/funk/fonts/funk_d15t.tga</File>
+  </Font>
+  <Font>
     <Name>funk_d15u</Name>
     <File>custom/funk/fonts/funk_d15u.tga</File>
   </Font>

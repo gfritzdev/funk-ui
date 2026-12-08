@@ -1,4 +1,4 @@
-# Funk UI d4ab6a82d7f2
+# Funk UI 30b903b0420a
 CBT_500.bmp
 CBT_600.bmp
 CBT_700.bmp
@@ -713,6 +713,7 @@ funk/fonts/chat-font-licence.txt
 funk/fonts/chat.ttf
 funk/fonts/funk_con.tga
 funk/fonts/funk_d15.tga
+funk/fonts/funk_d15t.tga
 funk/fonts/funk_d15u.tga
 funk/fonts/funk_d19.tga
 funk/fonts/funk_d19u.tga
