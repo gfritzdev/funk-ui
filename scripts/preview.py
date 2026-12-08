@@ -28,6 +28,8 @@ GROUP = [('Funk', 'Warrior', 100, 0, 74, 0), ('Mirelle', 'Spiritmaster', 86, 81,
 for i, (n, c, hp, pw, en, st) in enumerate(GROUP):
     SAMPLE.update({f'group_name{i}': n, f'group_class{i}': c, f'group_health{i}': hp, f'group_power{i}': pw, f'group_endurance{i}': en, f'group_status{i}': st})
 SAMPLE.update({'performance_meter': 100, 'lag_meter': 100, 'framerate_meter': 60, 'compass_heading': 9, 'time_of_day': 'Dec 3 8:01:48 AM'})    # the heading arrives as 0-100 of a full turn
+SAMPLE.update({'summary_exp_total': 713})
+FULL = {'summary_exp_total': 1000}                  # what a full bar is, where the client does not count to 100
 SAMPLE.update({'master_rank': 4, 'realm_rank': 5, 'realm_level': 3, 'summary_champ_level': 7, 'summary_exp_fine': 40, 'realm_exp_fine': 65, 'summary_champ_exp_fine': 20})
 SAMPLE.update({'mini_pet_title': 'Spirit Warrior', 'mini_pet_life': 76, 'mini_pet_combat1': 1, 'mini_pet_movement0': 1, 'mini_pet_effect0': 1,
                'mini_pet_effect1': 1, 'quiver_icon0': 1, 'quiver_icon1': 1, 'quiver_icon3': 1, 'quiver_count_string0': '87',
@@ -142,11 +144,13 @@ def nine(skin, dst, tpl, x, y, w, h):
                 yy += hs[ri]
 
 
-def text(skin, dst, font, s, x, y, w, rgba, centred):
+def text(skin, dst, font, s, x, y, w, rgba, centred, end=False):
     img, cells = skin.font(font)
     s = str(s)
     total = sum(cells[ord(c) - 33][2] if 33 <= ord(c) <= 255 else 4 for c in s)
-    if centred:
+    if end:
+        x += w - total
+    elif centred:
         x += (w - total) // 2
     for c in s:
         if 33 <= ord(c) <= 255:
@@ -178,7 +182,7 @@ def draw(skin, dst, name, ox, oy):
                 hstrip(skin, dst, bg, x, y, w)
             v = SAMPLE.get(adapter, 0)
             if v and fg.lower() in skin.templates:
-                hstrip(skin, dst, fg, x + num(t, 'ForegroundOffset/X'), y + num(t, 'ForegroundOffset/Y'), w * v // 100)
+                hstrip(skin, dst, fg, x + num(t, 'ForegroundOffset/X'), y + num(t, 'ForegroundOffset/Y'), w * v // FULL.get(adapter, 100))
         elif d.tag == 'StatusIconDef' and tpl.lower() in skin.templates:
             t = skin.templates[tpl.lower()]
             levels = num(t, 'MaxLevels', 1)
@@ -198,7 +202,8 @@ def draw(skin, dst, name, ox, oy):
             rgba = COLOURS.get((d.findtext('ColorAdapter') or '').strip(), colour(d))
             font = (d.findtext('FontName') or '').strip()
             if s != '' and font in skin.font_files:
-                text(skin, dst, font, s, x, y, num(d, 'Width'), rgba, (d.findtext('TextCentered') or '').strip().lower() == 'true')
+                text(skin, dst, font, s, x, y, num(d, 'Width'), rgba, (d.findtext('TextCentered') or '').strip().lower() == 'true',
+                     (d.findtext('EndAligned') or '').strip().lower() == 'true')
         elif d.tag == 'HorizontalResizeButtonDef' and tpl.lower() in skin.templates:
             t = skin.templates[tpl.lower()]
             w = num(d, 'Width')

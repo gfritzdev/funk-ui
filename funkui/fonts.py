@@ -73,11 +73,13 @@ document.fonts.load(spec.px+'px F').then(()=>{
   let adv=ch?g.measureText(ch).width:spec.px*0.3;
   let w=Math.max(1,Math.round(adv+spec.track))+spec.pad;
   if(spec.slab){ch='#';w=spec.slab.w}
+  let dx=0;
+  if(spec.digits&&code>=48&&code<=57){dx=spec.digits.lead+Math.floor((spec.digits.w-w)/2);w=spec.digits.lead+spec.digits.w}
   if(x+w+spec.gap>spec.size){rows.push(row);row=[];x=1+spec.lead;y+=spec.cell_h+1}
-  row.push({ch,x,y,w});x+=w+spec.gap;
+  row.push({ch,x,y,w,dx});x+=w+spec.gap;
  }
  rows.push(row);
- const draw=(dx,dy,style)=>{g.fillStyle=style;for(const r of rows)for(const k of r)if(k.ch){g.save();g.beginPath();g.rect(k.x,k.y,k.w,spec.cell_h);g.clip();g.fillText(k.ch,k.x+spec.ox+dx,k.y+spec.baseline+1+dy);g.restore()}};
+ const draw=(dx,dy,style)=>{g.fillStyle=style;for(const r of rows)for(const k of r)if(k.ch){g.save();g.beginPath();g.rect(k.x,k.y,k.w,spec.cell_h);g.clip();g.fillText(k.ch,k.x+spec.ox+k.dx+dx,k.y+spec.baseline+1+dy);g.restore()}};
  if(spec.slab){g.fillStyle='#fff';const L=spec.slab.lean,S=spec.slab.h;for(const r of rows)for(const k of r){g.beginPath();g.moveTo(k.x+L,k.y);g.lineTo(k.x+k.w,k.y);g.lineTo(k.x+k.w-L,k.y+S);g.lineTo(k.x,k.y+S);g.closePath();g.fill()}}
  else{for(const s of spec.shadow)draw(s[0],s[1],s[2]);
  draw(0,0,'#fff');if(spec.bold2)draw(0,0,'#fff');}
@@ -90,8 +92,10 @@ document.fonts.load(spec.px+'px F').then(()=>{
 
 def build(spec, font_path, out_tga, work_dir, write_tga):
     """Render one bitmap font. spec keys: name, px, cell_h, baseline, size, and optional
-    weight, track, pad, ox, gap, lead, shadow=[[dx,dy,css colour],...], bold2."""
-    full = {'weight': 'normal', 'track': 0, 'pad': 0, 'ox': 0, 'gap': 3, 'lead': 4, 'shadow': [], 'bold2': False, 'upper': False, 'slab': None}
+    weight, track, pad, ox, gap, lead, shadow=[[dx,dy,css colour],...], bold2, and
+    digits={'w': W, 'lead': L}: every figure gets a cell L + W wide and is centred in the W, so a number set
+    flush right has each figure, and the L of air before it, in a known place."""
+    full = {'weight': 'normal', 'track': 0, 'pad': 0, 'ox': 0, 'gap': 3, 'lead': 4, 'shadow': [], 'bold2': False, 'upper': False, 'slab': None, 'digits': None}
     full.update(spec)
     html = os.path.join(work_dir, f"font_{spec['name']}.html")
     open(html, 'w').write(PAGE % {'font_url': 'file://' + os.path.abspath(font_path), 'size': full['size'],

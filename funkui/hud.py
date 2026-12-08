@@ -43,18 +43,24 @@ RING = ([[dx, dy, 'rgba(0,0,0,.85)'] for dx, dy in ((-1, 0), (1, 0), (0, -1), (0
 FONTS = {   # tracking is net of the 2px every cell gains for the outline
     'funk_d15': ('din', 15, 21, 14, -1.2, False),
     'funk_d15u': ('din', 15, 21, 14, -1.1, True),
+    'funk_d15t': ('din', 15, 21, 14, -1.2, False),
     'funk_d19': ('din', 19, 26, 18, -2.0, False),
     'funk_d19u': ('din', 19, 26, 18, -1.2, True),
     'funk_d26': ('din', 26, 34, 25, -2.0, False),
     'funk_m16': ('myriad', 16, 24, 16, -1.5, False),
     'funk_m20': ('myriad', 20, 29, 20, -1.5, False),
 }
+# figures in fixed cells with air before each: a number set flush right then has room, in a known place, for a
+# decimal point the client cannot write itself (see Hud.exp)
+DIGIT_W, DIGIT_LEAD = 7, 3                 # the widest figures (0 and 4) are 8 and take one pixel of the air
+DIGITS = {'funk_d15t': {'w': DIGIT_W, 'lead': DIGIT_LEAD}}
 CON_W, CON_H = (16 if LEAN else 6), (26 if LEAN else 36)                                        # the con-colour slab at the head of the target bar
 
 
 def font_specs():
     specs = [({'name': n, 'px': px, 'cell_h': ch, 'baseline': bl, 'size': 512, 'track': tr, 'pad': 2, 'ox': 1, 'gap': 3,
-               'shadow': RING, 'upper': up, 'weight': 'normal'}, face) for n, (face, px, ch, bl, tr, up) in FONTS.items()]
+               'shadow': RING, 'upper': up, 'weight': 'normal', 'digits': DIGITS.get(n)}, face)
+             for n, (face, px, ch, bl, tr, up) in FONTS.items()]
     # a "font" whose every glyph is a leaning slab: a label drawn with it takes the label's colour adapter, so the
     # client's own con colour (grey to purple) can tint a piece of art
     specs.append(({'name': 'funk_con', 'px': 12, 'cell_h': CON_H, 'baseline': CON_H - 1, 'size': 512, 'gap': 3,
@@ -660,7 +666,7 @@ class Hud:
         el(d, 'EndAligned', 'false')
         el(d, 'TextCentered', 'true' if centred else 'false')
 
-    def scalar(self, win, x, y, w, font, adapter, rgba=TEXT, centred=False, hide_zero=False, hide_neg=False, colour_adapter=''):
+    def scalar(self, win, x, y, w, font, adapter, rgba=TEXT, centred=False, hide_zero=False, hide_neg=False, colour_adapter='', end=False):
         d = el(win, 'ScalarLabelDef')
         el(d, 'ControlId', '')
         xy(d, 'Position', x, y)
@@ -673,7 +679,7 @@ class Hud:
         el(d, 'MaxCharacters', 999)
         colour(d, rgba)
         el(d, 'Data', '')
-        el(d, 'EndAligned', 'false')
+        el(d, 'EndAligned', 'true' if end else 'false')
         el(d, 'TextCentered', 'true' if centred else 'false')
         el(d, 'DontDrawWhenZero', 'true' if hide_zero else 'false')
         if hide_zero or hide_neg:
@@ -878,17 +884,24 @@ class Hud:
         return root
 
     def exp(self, name, window_id, kind):
-        """A floating progress bar with its rank written on it."""
+        """A floating progress bar with its rank written on it and, at its right end, how far through the level.
+
+        The client reports level progress three ways: `summary_exp_coarse` in whole bubbles (0-10), `..._fine`
+        within the bubble (0-100) and `summary_exp_total` in thousandths of the level (0-1000).  The bar follows the
+        total, so it moves with every kill and not once a bubble.  The total is also the percentage, but for a
+        missing decimal point, and a label can only print the number as it is.  So it is set flush right in the
+        figures-only font, where every figure brings DIGIT_LEAD of air before it, and a point is drawn in the air
+        before the last one: 437 reads 43.7%.  The realm bar has no total; its coarse value runs 0-100."""
         root, win = self.window(name, window_id, COLUMN - LED_W - PAD, ROW_H)
         by = ROW_Y
         self.plate(win, 0, 0, COLUMN - LED_W - PAD, ROW_H)
-        d15 = 'funk_d15'
-        tpl, coarse, parts = {
-            'xp': ('funk_xp', 'summary_exp_coarse', (('LV', 'stats_level'),)),
-            'rp': ('funk_rp', 'realm_exp_coarse', (('RR', 'realm_rank'), ('L', 'realm_level'))),
-            'cl': ('funk_cl', 'summary_champ_exp_coarse', (('CL', 'summary_champ_level'),)),
+        d15, d15t = 'funk_d15', 'funk_d15t'
+        tpl, track, parts, share = {
+            'xp': ('funk_xp', 'summary_exp_total', (('LV', 'stats_level'),), ('summary_exp_total', True)),
+            'rp': ('funk_rp', 'realm_exp_coarse', (('RR', 'realm_rank'), ('L', 'realm_level')), ('realm_exp_coarse', False)),
+            'cl': ('funk_cl', 'summary_champ_exp_coarse', (('CL', 'summary_champ_level'),), None),
         }[kind]
-        self.bar(win, PAD, by, FLOAT_W, tpl, coarse)
+        self.bar(win, PAD, by, FLOAT_W, tpl, track)
         ty = self.top_for_box(d15, by, FLOAT_H)
         x = PAD + lean(FLOAT_H) + 6
         for caption, adapter in parts:
@@ -896,6 +909,18 @@ class Hud:
             self.label(win, x, ty, w + 2, d15, (255, 255, 255, 215), caption)
             self.scalar(win, x + w + 5, ty, 22, d15, adapter)
             x += w + 5 + 24
+        if share:
+            adapter, thousandths = share
+            sign = self.width(d15, '%')
+            right = PAD + FLOAT_W - lean(FLOAT_H) - 5 - sign        # where the figures end and the sign starts
+            self.label(win, right, ty, sign + 2, d15, (255, 255, 255, 215), '%')
+            if thousandths:
+                cell = DIGIT_LEAD + DIGIT_W
+                self.scalar(win, right - 4 * cell, ty, 4 * cell, d15t, adapter, end=True)
+                point = self.width(d15, '.')
+                self.label(win, right - cell - 1, ty, point, d15, TEXT, '.')      # its dot hugs the figure before it, as in print
+            else:
+                self.scalar(win, right - 40, ty, 40, d15, adapter, end=True)
         return root
 
     def compass(self):
