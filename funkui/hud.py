@@ -484,8 +484,12 @@ class Hud:
 
         def health(k, x, y):
             bx, by = x + GRP_M, y + GRP_M
-            if k == 0:                       # empty slot or dead: a quiet ghost slab
-                return poly(bx, by, GRP_W, GRP_H, 'background:rgba(0,0,0,.24)')
+            if k == 0:
+                # Dead.  Empty slots are hidden by the client, so frame 0 only ever shows a dead member.  The client
+                # already reds the name ("=Name="); a solid dark slab with a red edge and DEAD where the health number
+                # sits (the number is hidden at 0) makes it read at a glance instead of fading into the world.
+                return (poly(bx, by, GRP_W, GRP_H, 'background:rgba(22,5,8,.92)') + ring(bx, by, GRP_W, GRP_H, '#e0453a')
+                        + label_art(bx + GRP_W - 52, by, 48, GRP_H, 'DEAD', 17, '#ff5a4e', 'letter-spacing:.08em;'))
             mid = (k + 0.5) * 100.0 / GRP_FRAMES
             col = next(c for bound, c in BANDS if mid < bound) if k < GRP_FRAMES - 1 else BANDS[-1][1]
             frac = 1.0 if k == GRP_FRAMES - 1 else min(1.0, (k + 0.5) / GRP_FRAMES)

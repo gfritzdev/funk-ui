@@ -6,6 +6,8 @@
     python3 install.py --dry-run    # say what would happen
     python3 install.py --share-layout [--from NAME]   # only: every character takes one character's window layout
     python3 install.py --bars 3     # only: show that many action bars (1-3) and close the cluster up around them
+    python3 install.py --local      # install into the local test copy (~/Games/Blackthorn-Local, tools/local-server)
+    python3 install.py --game-dir DIR [--prefix WINEPREFIX]   # any other copy of the game
 
 The existing ui/custom is renamed, never deleted. Maps and the icon sheets that
 were in it are copied across so the map window and icons stay exactly as they
@@ -23,7 +25,26 @@ import time
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ICON_SHEET = re.compile(r'^((cbt|itm|skl|spl|wpn|wglg|wgsm)_\d+|brdr_0)\.bmp$', re.I)
-SETTINGS_GLOB = '~/Library/Application Support/Blackthorn/macos-runtime/prefix/drive_c/users/*/AppData/Roaming/Electronic Arts/Dark Age of Camelot/*'
+LIVE_GAME = os.path.expanduser('~/Games/Blackthorn')
+LIVE_PREFIX = os.path.expanduser('~/Library/Application Support/Blackthorn/macos-runtime/prefix')
+LOCAL_GAME = os.path.expanduser('~/Games/Blackthorn-Local')   # tools/local-server/play-local.sh
+SETTINGS_SUBDIR = 'drive_c/users/*/AppData/Roaming/Electronic Arts/Dark Age of Camelot/*'
+
+
+def wine_prefix(game, given):
+    """The Wine prefix whose character settings belong to this game folder.
+
+    The live folder uses the launcher's prefix. Any other copy uses its own
+    `<folder>-wine` prefix (as play-local.sh sets up), never the launcher's, so
+    installing into a test copy cannot touch the live characters' layouts."""
+    if given:
+        return os.path.abspath(os.path.expanduser(given))
+    if os.path.realpath(game) == os.path.realpath(LIVE_GAME):
+        return LIVE_PREFIX
+    own = game.rstrip('/') + '-wine'
+    if os.path.isdir(own):
+        return own
+    sys.exit(f'No Wine prefix found for {game} (looked for {own}). Pass --prefix, --settings or --no-layout; nothing was changed.')
 MARK = '.funk-ui'
 
 
@@ -495,7 +516,9 @@ def layout(settings_dirs, dry, have=0, bars=None):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument('--game', default=os.path.expanduser('~/Games/Blackthorn'))
+    ap.add_argument('--game', '--game-dir', dest='game', default=LIVE_GAME, help='game folder to install into (default: the live one)')
+    ap.add_argument('--local', action='store_true', help=f'install into the local test copy, {LOCAL_GAME}')
+    ap.add_argument('--prefix', help='Wine prefix holding that folder\'s character settings (default: the launcher\'s for the live folder, else <game folder>-wine)')
     ap.add_argument('--dist', default=os.path.join(HERE, 'dist', 'custom'))
     ap.add_argument('--settings', action='append', help='character settings folder (default: found in the launcher runtime)')
     ap.add_argument('--no-layout', action='store_true', help='leave saved window positions alone')
@@ -506,10 +529,21 @@ def main():
     ap.add_argument('--dry-run', action='store_true')
     args = ap.parse_args()
     dry = args.dry_run
-    game = os.path.abspath(os.path.expanduser(args.game))
+    game = os.path.abspath(os.path.expanduser(LOCAL_GAME if args.local else args.game))
+    if not os.path.isdir(game):
+        sys.exit(f'{game} does not exist; nothing was changed.')
     ui = os.path.join(game, 'ui')
     custom = os.path.join(ui, 'custom')
-    settings = args.settings or [d for d in glob.glob(os.path.expanduser(SETTINGS_GLOB)) if os.path.isdir(d)]
+    if args.settings:
+        settings = args.settings
+    elif args.no_layout and not (args.share_layout or args.bars or args.restore):
+        settings = []
+    else:
+        prefix = wine_prefix(game, args.prefix)
+        settings = [d for d in glob.glob(os.path.join(glob.escape(prefix), SETTINGS_SUBDIR)) if os.path.isdir(d)]
+    if game != os.path.realpath(LIVE_GAME):
+        print(f'Game folder: {game}')
+        print('Character settings: ' + (', '.join(settings) or 'none yet (no character has logged in there)'))
     if game_running(game):
         sys.exit('The game is running from this folder. Close it first; nothing was changed.')
     stamp = time.strftime('%Y%m%d-%H%M%S')
@@ -585,7 +619,12 @@ def main():
         layout(settings, dry, have)
     if not args.no_layout:
         share_layout(settings, dry, stamp)
-    print('Dry run only; nothing was changed.' if dry else 'Installed. Start the game from the launcher as usual.')
+    if dry:
+        print('Dry run only; nothing was changed.')
+    elif os.path.realpath(game) == os.path.realpath(LOCAL_GAME):
+        print('Installed. Start it with tools/local-server/play-local.sh (or log out to character select and back in).')
+    else:
+        print('Installed. Start the game from the launcher as usual.')
 
 
 if __name__ == '__main__':
