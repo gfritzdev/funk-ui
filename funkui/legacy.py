@@ -12,7 +12,13 @@ from .atlas import (ACCENT, ACCENT_SOFT, BTN, faces, INSET, INSET_EDGE, MUTED, P
 WELL = 'rgba(255,255,255,.045)'
 WELL_EDGE = 'rgba(255,255,255,.17)'
 HAIR = 'rgba(255,255,255,.08)'
-SHADOW = 'text-shadow:1px 1px 0 rgba(0,0,0,.95),0 0 2px rgba(0,0,0,.8);'
+# the HUD's outline (hud.RING): one dark pixel round every figure, so a key number stays sharp over any icon or world
+RING = 'text-shadow:-1px 0 0 rgba(0,0,0,.9),1px 0 0 rgba(0,0,0,.9),0 -1px 0 rgba(0,0,0,.9),0 1px 0 rgba(0,0,0,.9),0 2px 0 rgba(0,0,0,.6);'
+
+
+def key(x, y, w, h, s):
+    """A quickbar key number: the vitals' face, white, outlined."""
+    return text(x, y, w, h, s, 12, '#f4f1ea', 600, '0', face='D').replace('white-space', RING + 'white-space')
 
 
 def well(x, y, s):
@@ -76,7 +82,7 @@ def hbar_horz():
     for i in range(10):
         x = 31 + 34 * i
         o += box(x, 10, 32, 32, 'rgba(255,255,255,.05)', 'rgba(255,255,255,.11)')
-        o += text(x, 0, 32, 10, str((i + 1) % 10), 8.5, 'rgba(255,255,255,.7)', 600, '0').replace('white-space', SHADOW + 'white-space')
+        o += key(x, 0, 32, 10, str((i + 1) % 10))
     return 375, 42, o
 
 
@@ -84,7 +90,7 @@ def hbar_vert():
     # stock width: the icon column lies outside this picture, so only the numbers are drawn
     o = _bar_block()
     for i in range(10):
-        o += text(0, 31 + 34 * i, 10, 32, str((i + 1) % 10), 9, 'rgba(255,255,255,.85)', 600, '0').replace('white-space', SHADOW + 'white-space')
+        o += key(0, 31 + 34 * i, 10, 32, str((i + 1) % 10))
     return 32, 372, o
 
 
