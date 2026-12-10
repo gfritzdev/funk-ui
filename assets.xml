@@ -128,6 +128,10 @@
     <Name>funk_nav</Name>
     <File>custom/funk/nav.tga</File>
   </Texture>
+  <Texture>
+    <Name>funk_map</Name>
+    <File>custom/funk/map.tga</File>
+  </Texture>
   <Font>
     <Name>funk_con</Name>
     <File>custom/funk/fonts/funk_con.tga</File>

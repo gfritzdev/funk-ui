@@ -12,8 +12,8 @@
     <ResizeButtonOffsetY>0</ResizeButtonOffsetY>
     <TitleWidth>0</TitleWidth>
     <TitleHeight>0</TitleHeight>
-    <Width>520</Width>
-    <Height>100</Height>
+    <Width>375</Width>
+    <Height>80</Height>
     <ResizeableWidth>0</ResizeableWidth>
     <ResizeableHeight>0</ResizeableHeight>
     <ResizeableTwoWayWidth>0</ResizeableTwoWayWidth>
@@ -30,22 +30,22 @@
       <Alignment>
         <TopLeft>true</TopLeft>
       </Alignment>
-      <TemplateName>funk_stat_bg</TemplateName>
-      <Width>520</Width>
-      <Height>100</Height>
+      <TemplateName>funk_col_bg</TemplateName>
+      <Width>375</Width>
+      <Height>80</Height>
     </FullResizeImageDef>
     <ImageAreaDef>
       <TemplateName>funk_stat_rule</TemplateName>
       <Position>
-        <X>212</X>
-        <Y>8</Y>
+        <X>150</X>
+        <Y>7</Y>
       </Position>
     </ImageAreaDef>
     <LabelDef>
       <ControlId></ControlId>
       <Position>
-        <X>12</X>
-        <Y>9</Y>
+        <X>8</X>
+        <Y>4</Y>
       </Position>
       <Alignment>
         <TopLeft>true</TopLeft>
@@ -57,7 +57,7 @@
         <A>150</A>
       </Color>
       <FontName>funk_d15</FontName>
-      <Width>32</Width>
+      <Width>28</Width>
       <Height>21</Height>
       <MaxCharacters>32</MaxCharacters>
       <Data>STR</Data>
@@ -67,17 +67,17 @@
     <ScalarLabelDef>
       <ControlId></ControlId>
       <Position>
-        <X>46</X>
-        <Y>5</Y>
+        <X>36</X>
+        <Y>4</Y>
       </Position>
       <Alignment>
         <TopLeft>true</TopLeft>
       </Alignment>
-      <FontName>funk_d19</FontName>
+      <FontName>funk_d15</FontName>
       <Adapter>stats_strength</Adapter>
       <ColorAdapter>stats_strength_color</ColorAdapter>
-      <Width>50</Width>
-      <Height>26</Height>
+      <Width>44</Width>
+      <Height>21</Height>
       <MaxCharacters>999</MaxCharacters>
       <Color>
         <R>244</R>
@@ -93,8 +93,8 @@
     <LabelDef>
       <ControlId></ControlId>
       <Position>
-        <X>12</X>
-        <Y>31</Y>
+        <X>8</X>
+        <Y>22</Y>
       </Position>
       <Alignment>
         <TopLeft>true</TopLeft>
@@ -106,7 +106,7 @@
         <A>150</A>
       </Color>
       <FontName>funk_d15</FontName>
-      <Width>32</Width>
+      <Width>28</Width>
       <Height>21</Height>
       <MaxCharacters>32</MaxCharacters>
       <Data>CON</Data>
@@ -116,17 +116,17 @@
     <ScalarLabelDef>
       <ControlId></ControlId>
       <Position>
-        <X>46</X>
-        <Y>27</Y>
+        <X>36</X>
+        <Y>22</Y>
       </Position>
       <Alignment>
         <TopLeft>true</TopLeft>
       </Alignment>
-      <FontName>funk_d19</FontName>
+      <FontName>funk_d15</FontName>
       <Adapter>stats_constitution</Adapter>
       <ColorAdapter>stats_constitution_color</ColorAdapter>
-      <Width>50</Width>
-      <Height>26</Height>
+      <Width>44</Width>
+      <Height>21</Height>
       <MaxCharacters>999</MaxCharacters>
       <Color>
         <R>244</R>
@@ -142,8 +142,8 @@
     <LabelDef>
       <ControlId></ControlId>
       <Position>
-        <X>12</X>
-        <Y>53</Y>
+        <X>8</X>
+        <Y>40</Y>
       </Position>
       <Alignment>
         <TopLeft>true</TopLeft>
@@ -155,7 +155,7 @@
         <A>150</A>
       </Color>
       <FontName>funk_d15</FontName>
-      <Width>32</Width>
+      <Width>28</Width>
       <Height>21</Height>
       <MaxCharacters>32</MaxCharacters>
       <Data>DEX</Data>
@@ -165,17 +165,17 @@
     <ScalarLabelDef>
       <ControlId></ControlId>
       <Position>
-        <X>46</X>
-        <Y>49</Y>
+        <X>36</X>
+        <Y>40</Y>
       </Position>
       <Alignment>
         <TopLeft>true</TopLeft>
       </Alignment>
-      <FontName>funk_d19</FontName>
+      <FontName>funk_d15</FontName>
       <Adapter>stats_dexterity</Adapter>
       <ColorAdapter>stats_dexterity_color</ColorAdapter>
-      <Width>50</Width>
-      <Height>26</Height>
+      <Width>44</Width>
+      <Height>21</Height>
       <MaxCharacters>999</MaxCharacters>
       <Color>
         <R>244</R>
@@ -191,8 +191,8 @@
     <LabelDef>
       <ControlId></ControlId>
       <Position>
-        <X>12</X>
-        <Y>75</Y>
+        <X>8</X>
+        <Y>58</Y>
       </Position>
       <Alignment>
         <TopLeft>true</TopLeft>
@@ -204,7 +204,7 @@
         <A>150</A>
       </Color>
       <FontName>funk_d15</FontName>
-      <Width>32</Width>
+      <Width>28</Width>
       <Height>21</Height>
       <MaxCharacters>32</MaxCharacters>
       <Data>QUI</Data>
@@ -214,17 +214,17 @@
     <ScalarLabelDef>
       <ControlId></ControlId>
       <Position>
-        <X>46</X>
-        <Y>71</Y>
+        <X>36</X>
+        <Y>58</Y>
       </Position>
       <Alignment>
         <TopLeft>true</TopLeft>
       </Alignment>
-      <FontName>funk_d19</FontName>
+      <FontName>funk_d15</FontName>
       <Adapter>stats_quickness</Adapter>
       <ColorAdapter>stats_quickness_color</ColorAdapter>
-      <Width>50</Width>
-      <Height>26</Height>
+      <Width>44</Width>
+      <Height>21</Height>
       <MaxCharacters>999</MaxCharacters>
       <Color>
         <R>244</R>
@@ -240,8 +240,8 @@
     <LabelDef>
       <ControlId></ControlId>
       <Position>
-        <X>114</X>
-        <Y>9</Y>
+        <X>80</X>
+        <Y>4</Y>
       </Position>
       <Alignment>
         <TopLeft>true</TopLeft>
@@ -253,7 +253,7 @@
         <A>150</A>
       </Color>
       <FontName>funk_d15</FontName>
-      <Width>32</Width>
+      <Width>28</Width>
       <Height>21</Height>
       <MaxCharacters>32</MaxCharacters>
       <Data>INT</Data>
@@ -263,17 +263,17 @@
     <ScalarLabelDef>
       <ControlId></ControlId>
       <Position>
-        <X>148</X>
-        <Y>5</Y>
+        <X>108</X>
+        <Y>4</Y>
       </Position>
       <Alignment>
         <TopLeft>true</TopLeft>
       </Alignment>
-      <FontName>funk_d19</FontName>
+      <FontName>funk_d15</FontName>
       <Adapter>stats_intelligence</Adapter>
       <ColorAdapter>stats_intelligence_color</ColorAdapter>
-      <Width>50</Width>
-      <Height>26</Height>
+      <Width>44</Width>
+      <Height>21</Height>
       <MaxCharacters>999</MaxCharacters>
       <Color>
         <R>244</R>
@@ -289,8 +289,8 @@
     <LabelDef>
       <ControlId></ControlId>
       <Position>
-        <X>114</X>
-        <Y>31</Y>
+        <X>80</X>
+        <Y>22</Y>
       </Position>
       <Alignment>
         <TopLeft>true</TopLeft>
@@ -302,7 +302,7 @@
         <A>150</A>
       </Color>
       <FontName>funk_d15</FontName>
-      <Width>32</Width>
+      <Width>28</Width>
       <Height>21</Height>
       <MaxCharacters>32</MaxCharacters>
       <Data>PIE</Data>
@@ -312,17 +312,17 @@
     <ScalarLabelDef>
       <ControlId></ControlId>
       <Position>
-        <X>148</X>
-        <Y>27</Y>
+        <X>108</X>
+        <Y>22</Y>
       </Position>
       <Alignment>
         <TopLeft>true</TopLeft>
       </Alignment>
-      <FontName>funk_d19</FontName>
+      <FontName>funk_d15</FontName>
       <Adapter>stats_piety</Adapter>
       <ColorAdapter>stats_piety_color</ColorAdapter>
-      <Width>50</Width>
-      <Height>26</Height>
+      <Width>44</Width>
+      <Height>21</Height>
       <MaxCharacters>999</MaxCharacters>
       <Color>
         <R>244</R>
@@ -338,8 +338,8 @@
     <LabelDef>
       <ControlId></ControlId>
       <Position>
-        <X>114</X>
-        <Y>53</Y>
+        <X>80</X>
+        <Y>40</Y>
       </Position>
       <Alignment>
         <TopLeft>true</TopLeft>
@@ -351,7 +351,7 @@
         <A>150</A>
       </Color>
       <FontName>funk_d15</FontName>
-      <Width>32</Width>
+      <Width>28</Width>
       <Height>21</Height>
       <MaxCharacters>32</MaxCharacters>
       <Data>EMP</Data>
@@ -361,17 +361,17 @@
     <ScalarLabelDef>
       <ControlId></ControlId>
       <Position>
-        <X>148</X>
-        <Y>49</Y>
+        <X>108</X>
+        <Y>40</Y>
       </Position>
       <Alignment>
         <TopLeft>true</TopLeft>
       </Alignment>
-      <FontName>funk_d19</FontName>
+      <FontName>funk_d15</FontName>
       <Adapter>stats_empathy</Adapter>
       <ColorAdapter>stats_empathy_color</ColorAdapter>
-      <Width>50</Width>
-      <Height>26</Height>
+      <Width>44</Width>
+      <Height>21</Height>
       <MaxCharacters>999</MaxCharacters>
       <Color>
         <R>244</R>
@@ -387,8 +387,8 @@
     <LabelDef>
       <ControlId></ControlId>
       <Position>
-        <X>114</X>
-        <Y>75</Y>
+        <X>80</X>
+        <Y>58</Y>
       </Position>
       <Alignment>
         <TopLeft>true</TopLeft>
@@ -400,7 +400,7 @@
         <A>150</A>
       </Color>
       <FontName>funk_d15</FontName>
-      <Width>32</Width>
+      <Width>28</Width>
       <Height>21</Height>
       <MaxCharacters>32</MaxCharacters>
       <Data>CHA</Data>
@@ -410,17 +410,17 @@
     <ScalarLabelDef>
       <ControlId></ControlId>
       <Position>
-        <X>148</X>
-        <Y>71</Y>
+        <X>108</X>
+        <Y>58</Y>
       </Position>
       <Alignment>
         <TopLeft>true</TopLeft>
       </Alignment>
-      <FontName>funk_d19</FontName>
+      <FontName>funk_d15</FontName>
       <Adapter>stats_charisma</Adapter>
       <ColorAdapter>stats_charisma_color</ColorAdapter>
-      <Width>50</Width>
-      <Height>26</Height>
+      <Width>44</Width>
+      <Height>21</Height>
       <MaxCharacters>999</MaxCharacters>
       <Color>
         <R>244</R>
@@ -436,8 +436,8 @@
     <LabelDef>
       <ControlId></ControlId>
       <Position>
-        <X>223</X>
-        <Y>9</Y>
+        <X>156</X>
+        <Y>4</Y>
       </Position>
       <Alignment>
         <TopLeft>true</TopLeft>
@@ -449,7 +449,7 @@
         <A>150</A>
       </Color>
       <FontName>funk_d15</FontName>
-      <Width>32</Width>
+      <Width>28</Width>
       <Height>21</Height>
       <MaxCharacters>32</MaxCharacters>
       <Data>CRU</Data>
@@ -459,8 +459,8 @@
     <LabelDef>
       <ControlId></ControlId>
       <Position>
-        <X>257</X>
-        <Y>5</Y>
+        <X>184</X>
+        <Y>4</Y>
       </Position>
       <Alignment>
         <TopLeft>true</TopLeft>
@@ -471,9 +471,9 @@
         <B>234</B>
         <A>255</A>
       </Color>
-      <FontName>funk_d19</FontName>
-      <Width>52</Width>
-      <Height>26</Height>
+      <FontName>funk_d15</FontName>
+      <Width>44</Width>
+      <Height>21</Height>
       <ColorAdapter>stats_crush_color</ColorAdapter>
       <MaxCharacters>32</MaxCharacters>
       <Adapter>stats_crush</Adapter>
@@ -484,8 +484,8 @@
     <LabelDef>
       <ControlId></ControlId>
       <Position>
-        <X>223</X>
-        <Y>31</Y>
+        <X>156</X>
+        <Y>22</Y>
       </Position>
       <Alignment>
         <TopLeft>true</TopLeft>
@@ -497,7 +497,7 @@
         <A>150</A>
       </Color>
       <FontName>funk_d15</FontName>
-      <Width>32</Width>
+      <Width>28</Width>
       <Height>21</Height>
       <MaxCharacters>32</MaxCharacters>
       <Data>SLA</Data>
@@ -507,8 +507,8 @@
     <LabelDef>
       <ControlId></ControlId>
       <Position>
-        <X>257</X>
-        <Y>27</Y>
+        <X>184</X>
+        <Y>22</Y>
       </Position>
       <Alignment>
         <TopLeft>true</TopLeft>
@@ -519,9 +519,9 @@
         <B>234</B>
         <A>255</A>
       </Color>
-      <FontName>funk_d19</FontName>
-      <Width>52</Width>
-      <Height>26</Height>
+      <FontName>funk_d15</FontName>
+      <Width>44</Width>
+      <Height>21</Height>
       <ColorAdapter>stats_slash_color</ColorAdapter>
       <MaxCharacters>32</MaxCharacters>
       <Adapter>stats_slash</Adapter>
@@ -532,8 +532,8 @@
     <LabelDef>
       <ControlId></ControlId>
       <Position>
-        <X>223</X>
-        <Y>53</Y>
+        <X>156</X>
+        <Y>40</Y>
       </Position>
       <Alignment>
         <TopLeft>true</TopLeft>
@@ -545,7 +545,7 @@
         <A>150</A>
       </Color>
       <FontName>funk_d15</FontName>
-      <Width>32</Width>
+      <Width>28</Width>
       <Height>21</Height>
       <MaxCharacters>32</MaxCharacters>
       <Data>THR</Data>
@@ -555,8 +555,8 @@
     <LabelDef>
       <ControlId></ControlId>
       <Position>
-        <X>257</X>
-        <Y>49</Y>
+        <X>184</X>
+        <Y>40</Y>
       </Position>
       <Alignment>
         <TopLeft>true</TopLeft>
@@ -567,9 +567,9 @@
         <B>234</B>
         <A>255</A>
       </Color>
-      <FontName>funk_d19</FontName>
-      <Width>52</Width>
-      <Height>26</Height>
+      <FontName>funk_d15</FontName>
+      <Width>44</Width>
+      <Height>21</Height>
       <ColorAdapter>stats_thrust_color</ColorAdapter>
       <MaxCharacters>32</MaxCharacters>
       <Adapter>stats_thrust</Adapter>
@@ -580,8 +580,8 @@
     <LabelDef>
       <ControlId></ControlId>
       <Position>
-        <X>223</X>
-        <Y>75</Y>
+        <X>156</X>
+        <Y>58</Y>
       </Position>
       <Alignment>
         <TopLeft>true</TopLeft>
@@ -593,7 +593,7 @@
         <A>150</A>
       </Color>
       <FontName>funk_d15</FontName>
-      <Width>32</Width>
+      <Width>28</Width>
       <Height>21</Height>
       <MaxCharacters>32</MaxCharacters>
       <Data>AF</Data>
@@ -603,17 +603,17 @@
     <ScalarLabelDef>
       <ControlId></ControlId>
       <Position>
-        <X>257</X>
-        <Y>71</Y>
+        <X>184</X>
+        <Y>58</Y>
       </Position>
       <Alignment>
         <TopLeft>true</TopLeft>
       </Alignment>
-      <FontName>funk_d19</FontName>
+      <FontName>funk_d15</FontName>
       <Adapter>stats_armor_factor</Adapter>
       <ColorAdapter></ColorAdapter>
-      <Width>50</Width>
-      <Height>26</Height>
+      <Width>44</Width>
+      <Height>21</Height>
       <MaxCharacters>999</MaxCharacters>
       <Color>
         <R>244</R>
@@ -629,8 +629,8 @@
     <LabelDef>
       <ControlId></ControlId>
       <Position>
-        <X>322</X>
-        <Y>9</Y>
+        <X>228</X>
+        <Y>4</Y>
       </Position>
       <Alignment>
         <TopLeft>true</TopLeft>
@@ -642,7 +642,7 @@
         <A>150</A>
       </Color>
       <FontName>funk_d15</FontName>
-      <Width>32</Width>
+      <Width>28</Width>
       <Height>21</Height>
       <MaxCharacters>32</MaxCharacters>
       <Data>HEA</Data>
@@ -652,8 +652,8 @@
     <LabelDef>
       <ControlId></ControlId>
       <Position>
-        <X>356</X>
-        <Y>5</Y>
+        <X>256</X>
+        <Y>4</Y>
       </Position>
       <Alignment>
         <TopLeft>true</TopLeft>
@@ -664,9 +664,9 @@
         <B>234</B>
         <A>255</A>
       </Color>
-      <FontName>funk_d19</FontName>
-      <Width>52</Width>
-      <Height>26</Height>
+      <FontName>funk_d15</FontName>
+      <Width>44</Width>
+      <Height>21</Height>
       <ColorAdapter>stats_heat_color</ColorAdapter>
       <MaxCharacters>32</MaxCharacters>
       <Adapter>stats_heat</Adapter>
@@ -677,8 +677,8 @@
     <LabelDef>
       <ControlId></ControlId>
       <Position>
-        <X>322</X>
-        <Y>31</Y>
+        <X>228</X>
+        <Y>22</Y>
       </Position>
       <Alignment>
         <TopLeft>true</TopLeft>
@@ -690,7 +690,7 @@
         <A>150</A>
       </Color>
       <FontName>funk_d15</FontName>
-      <Width>32</Width>
+      <Width>28</Width>
       <Height>21</Height>
       <MaxCharacters>32</MaxCharacters>
       <Data>COL</Data>
@@ -700,8 +700,8 @@
     <LabelDef>
       <ControlId></ControlId>
       <Position>
-        <X>356</X>
-        <Y>27</Y>
+        <X>256</X>
+        <Y>22</Y>
       </Position>
       <Alignment>
         <TopLeft>true</TopLeft>
@@ -712,9 +712,9 @@
         <B>234</B>
         <A>255</A>
       </Color>
-      <FontName>funk_d19</FontName>
-      <Width>52</Width>
-      <Height>26</Height>
+      <FontName>funk_d15</FontName>
+      <Width>44</Width>
+      <Height>21</Height>
       <ColorAdapter>stats_cold_color</ColorAdapter>
       <MaxCharacters>32</MaxCharacters>
       <Adapter>stats_cold</Adapter>
@@ -725,8 +725,8 @@
     <LabelDef>
       <ControlId></ControlId>
       <Position>
-        <X>322</X>
-        <Y>53</Y>
+        <X>228</X>
+        <Y>40</Y>
       </Position>
       <Alignment>
         <TopLeft>true</TopLeft>
@@ -738,7 +738,7 @@
         <A>150</A>
       </Color>
       <FontName>funk_d15</FontName>
-      <Width>32</Width>
+      <Width>28</Width>
       <Height>21</Height>
       <MaxCharacters>32</MaxCharacters>
       <Data>MAT</Data>
@@ -748,8 +748,8 @@
     <LabelDef>
       <ControlId></ControlId>
       <Position>
-        <X>356</X>
-        <Y>49</Y>
+        <X>256</X>
+        <Y>40</Y>
       </Position>
       <Alignment>
         <TopLeft>true</TopLeft>
@@ -760,9 +760,9 @@
         <B>234</B>
         <A>255</A>
       </Color>
-      <FontName>funk_d19</FontName>
-      <Width>52</Width>
-      <Height>26</Height>
+      <FontName>funk_d15</FontName>
+      <Width>44</Width>
+      <Height>21</Height>
       <ColorAdapter>stats_matter_color</ColorAdapter>
       <MaxCharacters>32</MaxCharacters>
       <Adapter>stats_matter</Adapter>
@@ -773,8 +773,8 @@
     <LabelDef>
       <ControlId></ControlId>
       <Position>
-        <X>322</X>
-        <Y>75</Y>
+        <X>228</X>
+        <Y>58</Y>
       </Position>
       <Alignment>
         <TopLeft>true</TopLeft>
@@ -786,7 +786,7 @@
         <A>150</A>
       </Color>
       <FontName>funk_d15</FontName>
-      <Width>32</Width>
+      <Width>28</Width>
       <Height>21</Height>
       <MaxCharacters>32</MaxCharacters>
       <Data>HP</Data>
@@ -796,17 +796,17 @@
     <ScalarLabelDef>
       <ControlId></ControlId>
       <Position>
-        <X>356</X>
-        <Y>71</Y>
+        <X>256</X>
+        <Y>58</Y>
       </Position>
       <Alignment>
         <TopLeft>true</TopLeft>
       </Alignment>
-      <FontName>funk_d19</FontName>
+      <FontName>funk_d15</FontName>
       <Adapter>stats_hitpoints</Adapter>
       <ColorAdapter></ColorAdapter>
-      <Width>50</Width>
-      <Height>26</Height>
+      <Width>44</Width>
+      <Height>21</Height>
       <MaxCharacters>999</MaxCharacters>
       <Color>
         <R>244</R>
@@ -822,8 +822,8 @@
     <LabelDef>
       <ControlId></ControlId>
       <Position>
-        <X>421</X>
-        <Y>9</Y>
+        <X>300</X>
+        <Y>4</Y>
       </Position>
       <Alignment>
         <TopLeft>true</TopLeft>
@@ -835,7 +835,7 @@
         <A>150</A>
       </Color>
       <FontName>funk_d15</FontName>
-      <Width>32</Width>
+      <Width>28</Width>
       <Height>21</Height>
       <MaxCharacters>32</MaxCharacters>
       <Data>BOD</Data>
@@ -845,8 +845,8 @@
     <LabelDef>
       <ControlId></ControlId>
       <Position>
-        <X>455</X>
-        <Y>5</Y>
+        <X>328</X>
+        <Y>4</Y>
       </Position>
       <Alignment>
         <TopLeft>true</TopLeft>
@@ -857,9 +857,9 @@
         <B>234</B>
         <A>255</A>
       </Color>
-      <FontName>funk_d19</FontName>
-      <Width>52</Width>
-      <Height>26</Height>
+      <FontName>funk_d15</FontName>
+      <Width>44</Width>
+      <Height>21</Height>
       <ColorAdapter>stats_body_color</ColorAdapter>
       <MaxCharacters>32</MaxCharacters>
       <Adapter>stats_body</Adapter>
@@ -870,8 +870,8 @@
     <LabelDef>
       <ControlId></ControlId>
       <Position>
-        <X>421</X>
-        <Y>31</Y>
+        <X>300</X>
+        <Y>22</Y>
       </Position>
       <Alignment>
         <TopLeft>true</TopLeft>
@@ -883,7 +883,7 @@
         <A>150</A>
       </Color>
       <FontName>funk_d15</FontName>
-      <Width>32</Width>
+      <Width>28</Width>
       <Height>21</Height>
       <MaxCharacters>32</MaxCharacters>
       <Data>SPI</Data>
@@ -893,8 +893,8 @@
     <LabelDef>
       <ControlId></ControlId>
       <Position>
-        <X>455</X>
-        <Y>27</Y>
+        <X>328</X>
+        <Y>22</Y>
       </Position>
       <Alignment>
         <TopLeft>true</TopLeft>
@@ -905,9 +905,9 @@
         <B>234</B>
         <A>255</A>
       </Color>
-      <FontName>funk_d19</FontName>
-      <Width>52</Width>
-      <Height>26</Height>
+      <FontName>funk_d15</FontName>
+      <Width>44</Width>
+      <Height>21</Height>
       <ColorAdapter>stats_spirit_color</ColorAdapter>
       <MaxCharacters>32</MaxCharacters>
       <Adapter>stats_spirit</Adapter>
@@ -918,8 +918,8 @@
     <LabelDef>
       <ControlId></ControlId>
       <Position>
-        <X>421</X>
-        <Y>53</Y>
+        <X>300</X>
+        <Y>40</Y>
       </Position>
       <Alignment>
         <TopLeft>true</TopLeft>
@@ -931,7 +931,7 @@
         <A>150</A>
       </Color>
       <FontName>funk_d15</FontName>
-      <Width>32</Width>
+      <Width>28</Width>
       <Height>21</Height>
       <MaxCharacters>32</MaxCharacters>
       <Data>ENE</Data>
@@ -941,8 +941,8 @@
     <LabelDef>
       <ControlId></ControlId>
       <Position>
-        <X>455</X>
-        <Y>49</Y>
+        <X>328</X>
+        <Y>40</Y>
       </Position>
       <Alignment>
         <TopLeft>true</TopLeft>
@@ -953,9 +953,9 @@
         <B>234</B>
         <A>255</A>
       </Color>
-      <FontName>funk_d19</FontName>
-      <Width>52</Width>
-      <Height>26</Height>
+      <FontName>funk_d15</FontName>
+      <Width>44</Width>
+      <Height>21</Height>
       <ColorAdapter>stats_energy_color</ColorAdapter>
       <MaxCharacters>32</MaxCharacters>
       <Adapter>stats_energy</Adapter>

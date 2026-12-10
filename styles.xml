@@ -37,23 +37,23 @@
       <TextureName>funk</TextureName>
       <Normal>
         <X>213</X>
-        <Y>505</Y>
+        <Y>503</Y>
       </Normal>
       <Pressed>
         <X>227</X>
-        <Y>505</Y>
+        <Y>503</Y>
       </Pressed>
       <NormalHighlit>
         <X>241</X>
-        <Y>505</Y>
+        <Y>503</Y>
       </NormalHighlit>
       <PressedHighlit>
         <X>255</X>
-        <Y>505</Y>
+        <Y>503</Y>
       </PressedHighlit>
       <Disabled>
         <X>269</X>
-        <Y>505</Y>
+        <Y>503</Y>
       </Disabled>
     </Texture>
   </ButtonTemplate>
@@ -94,23 +94,23 @@
       <TextureName>funk</TextureName>
       <Normal>
         <X>73</X>
-        <Y>505</Y>
+        <Y>503</Y>
       </Normal>
       <Pressed>
         <X>87</X>
-        <Y>505</Y>
+        <Y>503</Y>
       </Pressed>
       <NormalHighlit>
         <X>101</X>
-        <Y>505</Y>
+        <Y>503</Y>
       </NormalHighlit>
       <PressedHighlit>
         <X>115</X>
-        <Y>505</Y>
+        <Y>503</Y>
       </PressedHighlit>
       <Disabled>
         <X>129</X>
-        <Y>505</Y>
+        <Y>503</Y>
       </Disabled>
     </Texture>
   </ButtonTemplate>
@@ -151,23 +151,23 @@
       <TextureName>funk</TextureName>
       <Normal>
         <X>147</X>
-        <Y>486</Y>
+        <Y>484</Y>
       </Normal>
       <Pressed>
         <X>164</X>
-        <Y>486</Y>
+        <Y>484</Y>
       </Pressed>
       <NormalHighlit>
         <X>181</X>
-        <Y>486</Y>
+        <Y>484</Y>
       </NormalHighlit>
       <PressedHighlit>
         <X>198</X>
-        <Y>486</Y>
+        <Y>484</Y>
       </PressedHighlit>
       <Disabled>
         <X>215</X>
-        <Y>486</Y>
+        <Y>484</Y>
       </Disabled>
     </Texture>
   </ButtonTemplate>
@@ -208,23 +208,23 @@
       <TextureName>funk</TextureName>
       <Normal>
         <X>143</X>
-        <Y>505</Y>
+        <Y>503</Y>
       </Normal>
       <Pressed>
         <X>157</X>
-        <Y>505</Y>
+        <Y>503</Y>
       </Pressed>
       <NormalHighlit>
         <X>171</X>
-        <Y>505</Y>
+        <Y>503</Y>
       </NormalHighlit>
       <PressedHighlit>
         <X>185</X>
-        <Y>505</Y>
+        <Y>503</Y>
       </PressedHighlit>
       <Disabled>
         <X>199</X>
-        <Y>505</Y>
+        <Y>503</Y>
       </Disabled>
     </Texture>
   </ButtonTemplate>
@@ -265,23 +265,23 @@
       <TextureName>funk</TextureName>
       <Normal>
         <X>867</X>
-        <Y>486</Y>
+        <Y>484</Y>
       </Normal>
       <Pressed>
         <X>881</X>
-        <Y>486</Y>
+        <Y>484</Y>
       </Pressed>
       <NormalHighlit>
         <X>895</X>
-        <Y>486</Y>
+        <Y>484</Y>
       </NormalHighlit>
       <PressedHighlit>
         <X>909</X>
-        <Y>486</Y>
+        <Y>484</Y>
       </PressedHighlit>
       <Disabled>
         <X>923</X>
-        <Y>486</Y>
+        <Y>484</Y>
       </Disabled>
     </Texture>
   </ButtonTemplate>
@@ -322,23 +322,23 @@
       <TextureName>funk</TextureName>
       <Normal>
         <X>937</X>
-        <Y>486</Y>
+        <Y>484</Y>
       </Normal>
       <Pressed>
         <X>951</X>
-        <Y>486</Y>
+        <Y>484</Y>
       </Pressed>
       <NormalHighlit>
         <X>965</X>
-        <Y>486</Y>
+        <Y>484</Y>
       </NormalHighlit>
       <PressedHighlit>
         <X>979</X>
-        <Y>486</Y>
+        <Y>484</Y>
       </PressedHighlit>
       <Disabled>
         <X>993</X>
-        <Y>486</Y>
+        <Y>484</Y>
       </Disabled>
     </Texture>
   </ButtonTemplate>
@@ -379,23 +379,23 @@
       <TextureName>funk</TextureName>
       <Normal>
         <X>3</X>
-        <Y>505</Y>
+        <Y>503</Y>
       </Normal>
       <Pressed>
         <X>17</X>
-        <Y>505</Y>
+        <Y>503</Y>
       </Pressed>
       <NormalHighlit>
         <X>31</X>
-        <Y>505</Y>
+        <Y>503</Y>
       </NormalHighlit>
       <PressedHighlit>
         <X>45</X>
-        <Y>505</Y>
+        <Y>503</Y>
       </PressedHighlit>
       <Disabled>
         <X>59</X>
-        <Y>505</Y>
+        <Y>503</Y>
       </Disabled>
     </Texture>
   </ButtonTemplate>
@@ -436,23 +436,23 @@
       <TextureName>funk</TextureName>
       <Normal>
         <X>408</X>
-        <Y>352</Y>
+        <Y>350</Y>
       </Normal>
       <Pressed>
         <X>426</X>
-        <Y>352</Y>
+        <Y>350</Y>
       </Pressed>
       <NormalHighlit>
         <X>444</X>
-        <Y>352</Y>
+        <Y>350</Y>
       </NormalHighlit>
       <PressedHighlit>
         <X>462</X>
-        <Y>352</Y>
+        <Y>350</Y>
       </PressedHighlit>
       <Disabled>
         <X>480</X>
-        <Y>352</Y>
+        <Y>350</Y>
       </Disabled>
     </Texture>
   </ButtonTemplate>
@@ -493,23 +493,23 @@
       <TextureName>funk</TextureName>
       <Normal>
         <X>766</X>
-        <Y>486</Y>
+        <Y>484</Y>
       </Normal>
       <Pressed>
         <X>778</X>
-        <Y>486</Y>
+        <Y>484</Y>
       </Pressed>
       <NormalHighlit>
         <X>790</X>
-        <Y>486</Y>
+        <Y>484</Y>
       </NormalHighlit>
       <PressedHighlit>
         <X>802</X>
-        <Y>486</Y>
+        <Y>484</Y>
       </PressedHighlit>
       <Disabled>
         <X>814</X>
-        <Y>486</Y>
+        <Y>484</Y>
       </Disabled>
     </Texture>
   </ButtonTemplate>
@@ -550,23 +550,23 @@
       <TextureName>funk</TextureName>
       <Normal>
         <X>718</X>
-        <Y>467</Y>
+        <Y>465</Y>
       </Normal>
       <Pressed>
         <X>734</X>
-        <Y>467</Y>
+        <Y>465</Y>
       </Pressed>
       <NormalHighlit>
         <X>750</X>
-        <Y>467</Y>
+        <Y>465</Y>
       </NormalHighlit>
       <PressedHighlit>
         <X>766</X>
-        <Y>467</Y>
+        <Y>465</Y>
       </PressedHighlit>
       <Disabled>
         <X>782</X>
-        <Y>467</Y>
+        <Y>465</Y>
       </Disabled>
     </Texture>
   </ButtonTemplate>
@@ -607,23 +607,23 @@
       <TextureName>funk</TextureName>
       <Normal>
         <X>318</X>
-        <Y>352</Y>
+        <Y>350</Y>
       </Normal>
       <Pressed>
         <X>336</X>
-        <Y>352</Y>
+        <Y>350</Y>
       </Pressed>
       <NormalHighlit>
         <X>354</X>
-        <Y>352</Y>
+        <Y>350</Y>
       </NormalHighlit>
       <PressedHighlit>
         <X>372</X>
-        <Y>352</Y>
+        <Y>350</Y>
       </PressedHighlit>
       <Disabled>
         <X>390</X>
-        <Y>352</Y>
+        <Y>350</Y>
       </Disabled>
     </Texture>
   </ButtonTemplate>
@@ -664,23 +664,23 @@
       <TextureName>funk</TextureName>
       <Normal>
         <X>706</X>
-        <Y>486</Y>
+        <Y>484</Y>
       </Normal>
       <Pressed>
         <X>718</X>
-        <Y>486</Y>
+        <Y>484</Y>
       </Pressed>
       <NormalHighlit>
         <X>730</X>
-        <Y>486</Y>
+        <Y>484</Y>
       </NormalHighlit>
       <PressedHighlit>
         <X>742</X>
-        <Y>486</Y>
+        <Y>484</Y>
       </PressedHighlit>
       <Disabled>
         <X>754</X>
-        <Y>486</Y>
+        <Y>484</Y>
       </Disabled>
     </Texture>
   </ButtonTemplate>
@@ -721,23 +721,23 @@
       <TextureName>funk</TextureName>
       <Normal>
         <X>638</X>
-        <Y>467</Y>
+        <Y>465</Y>
       </Normal>
       <Pressed>
         <X>654</X>
-        <Y>467</Y>
+        <Y>465</Y>
       </Pressed>
       <NormalHighlit>
         <X>670</X>
-        <Y>467</Y>
+        <Y>465</Y>
       </NormalHighlit>
       <PressedHighlit>
         <X>686</X>
-        <Y>467</Y>
+        <Y>465</Y>
       </PressedHighlit>
       <Disabled>
         <X>702</X>
-        <Y>467</Y>
+        <Y>465</Y>
       </Disabled>
     </Texture>
   </ButtonTemplate>
@@ -778,23 +778,23 @@
       <TextureName>funk</TextureName>
       <Normal>
         <X>318</X>
-        <Y>429</Y>
+        <Y>427</Y>
       </Normal>
       <Pressed>
         <X>381</X>
-        <Y>429</Y>
+        <Y>427</Y>
       </Pressed>
       <NormalHighlit>
         <X>444</X>
-        <Y>429</Y>
+        <Y>427</Y>
       </NormalHighlit>
       <PressedHighlit>
         <X>507</X>
-        <Y>429</Y>
+        <Y>427</Y>
       </PressedHighlit>
       <Disabled>
         <X>570</X>
-        <Y>429</Y>
+        <Y>427</Y>
       </Disabled>
     </Texture>
   </ButtonTemplate>
@@ -835,23 +835,23 @@
       <TextureName>funk</TextureName>
       <Normal>
         <X>518</X>
-        <Y>410</Y>
+        <Y>408</Y>
       </Normal>
       <Pressed>
         <X>581</X>
-        <Y>410</Y>
+        <Y>408</Y>
       </Pressed>
       <NormalHighlit>
         <X>644</X>
-        <Y>410</Y>
+        <Y>408</Y>
       </NormalHighlit>
       <PressedHighlit>
         <X>707</X>
-        <Y>410</Y>
+        <Y>408</Y>
       </PressedHighlit>
       <Disabled>
         <X>770</X>
-        <Y>410</Y>
+        <Y>408</Y>
       </Disabled>
     </Texture>
   </ButtonTemplate>
@@ -892,23 +892,23 @@
       <TextureName>funk</TextureName>
       <Normal>
         <X>383</X>
-        <Y>467</Y>
+        <Y>465</Y>
       </Normal>
       <Pressed>
         <X>400</X>
-        <Y>467</Y>
+        <Y>465</Y>
       </Pressed>
       <NormalHighlit>
         <X>417</X>
-        <Y>467</Y>
+        <Y>465</Y>
       </NormalHighlit>
       <PressedHighlit>
         <X>434</X>
-        <Y>467</Y>
+        <Y>465</Y>
       </PressedHighlit>
       <Disabled>
         <X>451</X>
-        <Y>467</Y>
+        <Y>465</Y>
       </Disabled>
     </Texture>
   </ButtonTemplate>
@@ -949,23 +949,23 @@
       <TextureName>funk</TextureName>
       <Normal>
         <X>3</X>
-        <Y>429</Y>
+        <Y>427</Y>
       </Normal>
       <Pressed>
         <X>66</X>
-        <Y>429</Y>
+        <Y>427</Y>
       </Pressed>
       <NormalHighlit>
         <X>129</X>
-        <Y>429</Y>
+        <Y>427</Y>
       </NormalHighlit>
       <PressedHighlit>
         <X>192</X>
-        <Y>429</Y>
+        <Y>427</Y>
       </PressedHighlit>
       <Disabled>
         <X>255</X>
-        <Y>429</Y>
+        <Y>427</Y>
       </Disabled>
     </Texture>
   </ButtonTemplate>
@@ -1006,23 +1006,23 @@
       <TextureName>funk</TextureName>
       <Normal>
         <X>3</X>
-        <Y>467</Y>
+        <Y>465</Y>
       </Normal>
       <Pressed>
         <X>22</X>
-        <Y>467</Y>
+        <Y>465</Y>
       </Pressed>
       <NormalHighlit>
         <X>41</X>
-        <Y>467</Y>
+        <Y>465</Y>
       </NormalHighlit>
       <PressedHighlit>
         <X>60</X>
-        <Y>467</Y>
+        <Y>465</Y>
       </PressedHighlit>
       <Disabled>
         <X>79</X>
-        <Y>467</Y>
+        <Y>465</Y>
       </Disabled>
     </Texture>
   </ButtonTemplate>
@@ -1063,23 +1063,23 @@
       <TextureName>funk</TextureName>
       <Normal>
         <X>98</X>
-        <Y>467</Y>
+        <Y>465</Y>
       </Normal>
       <Pressed>
         <X>117</X>
-        <Y>467</Y>
+        <Y>465</Y>
       </Pressed>
       <NormalHighlit>
         <X>136</X>
-        <Y>467</Y>
+        <Y>465</Y>
       </NormalHighlit>
       <PressedHighlit>
         <X>155</X>
-        <Y>467</Y>
+        <Y>465</Y>
       </PressedHighlit>
       <Disabled>
         <X>174</X>
-        <Y>467</Y>
+        <Y>465</Y>
       </Disabled>
     </Texture>
   </ButtonTemplate>
@@ -1120,23 +1120,23 @@
       <TextureName>funk</TextureName>
       <Normal>
         <X>886</X>
-        <Y>448</Y>
+        <Y>446</Y>
       </Normal>
       <Pressed>
         <X>905</X>
-        <Y>448</Y>
+        <Y>446</Y>
       </Pressed>
       <NormalHighlit>
         <X>924</X>
-        <Y>448</Y>
+        <Y>446</Y>
       </NormalHighlit>
       <PressedHighlit>
         <X>943</X>
-        <Y>448</Y>
+        <Y>446</Y>
       </PressedHighlit>
       <Disabled>
         <X>962</X>
-        <Y>448</Y>
+        <Y>446</Y>
       </Disabled>
     </Texture>
   </ButtonTemplate>
@@ -1177,23 +1177,23 @@
       <TextureName>funk</TextureName>
       <Normal>
         <X>193</X>
-        <Y>467</Y>
+        <Y>465</Y>
       </Normal>
       <Pressed>
         <X>212</X>
-        <Y>467</Y>
+        <Y>465</Y>
       </Pressed>
       <NormalHighlit>
         <X>231</X>
-        <Y>467</Y>
+        <Y>465</Y>
       </NormalHighlit>
       <PressedHighlit>
         <X>250</X>
-        <Y>467</Y>
+        <Y>465</Y>
       </PressedHighlit>
       <Disabled>
         <X>269</X>
-        <Y>467</Y>
+        <Y>465</Y>
       </Disabled>
     </Texture>
   </ButtonTemplate>
@@ -1233,23 +1233,23 @@
     <Texture>
       <TextureName>funk</TextureName>
       <Normal>
-        <X>90</X>
+        <X>36</X>
         <Y>302</Y>
       </Normal>
       <Pressed>
-        <X>213</X>
+        <X>159</X>
         <Y>302</Y>
       </Pressed>
       <NormalHighlit>
-        <X>336</X>
+        <X>282</X>
         <Y>302</Y>
       </NormalHighlit>
       <PressedHighlit>
-        <X>459</X>
+        <X>405</X>
         <Y>302</Y>
       </PressedHighlit>
       <Disabled>
-        <X>582</X>
+        <X>528</X>
         <Y>302</Y>
       </Disabled>
     </Texture>
@@ -1291,23 +1291,23 @@
       <TextureName>funk</TextureName>
       <Normal>
         <X>288</X>
-        <Y>467</Y>
+        <Y>465</Y>
       </Normal>
       <Pressed>
         <X>307</X>
-        <Y>467</Y>
+        <Y>465</Y>
       </Pressed>
       <NormalHighlit>
         <X>326</X>
-        <Y>467</Y>
+        <Y>465</Y>
       </NormalHighlit>
       <PressedHighlit>
         <X>345</X>
-        <Y>467</Y>
+        <Y>465</Y>
       </PressedHighlit>
       <Disabled>
         <X>364</X>
-        <Y>467</Y>
+        <Y>465</Y>
       </Disabled>
     </Texture>
   </ButtonTemplate>
@@ -1348,23 +1348,23 @@
       <TextureName>funk</TextureName>
       <Normal>
         <X>672</X>
-        <Y>329</Y>
+        <Y>327</Y>
       </Normal>
       <Pressed>
         <X>693</X>
-        <Y>329</Y>
+        <Y>327</Y>
       </Pressed>
       <NormalHighlit>
         <X>714</X>
-        <Y>329</Y>
+        <Y>327</Y>
       </NormalHighlit>
       <PressedHighlit>
         <X>735</X>
-        <Y>329</Y>
+        <Y>327</Y>
       </PressedHighlit>
       <Disabled>
         <X>756</X>
-        <Y>329</Y>
+        <Y>327</Y>
       </Disabled>
     </Texture>
   </ButtonTemplate>
@@ -1598,15 +1598,15 @@
       <TextureName>funk</TextureName>
       <Left>
         <X>533</X>
-        <Y>505</Y>
+        <Y>503</Y>
       </Left>
       <Repeat>
         <X>533</X>
-        <Y>505</Y>
+        <Y>503</Y>
       </Repeat>
       <Right>
         <X>633</X>
-        <Y>505</Y>
+        <Y>503</Y>
       </Right>
     </Texture>
   </HorizontalResizeImageTemplate>
@@ -1620,15 +1620,15 @@
       <TextureName>funk</TextureName>
       <Left>
         <X>636</X>
-        <Y>505</Y>
+        <Y>503</Y>
       </Left>
       <Repeat>
         <X>636</X>
-        <Y>505</Y>
+        <Y>503</Y>
       </Repeat>
       <Right>
         <X>736</X>
-        <Y>505</Y>
+        <Y>503</Y>
       </Right>
     </Texture>
   </HorizontalResizeImageTemplate>
@@ -1642,15 +1642,15 @@
       <TextureName>funk</TextureName>
       <Left>
         <X>3</X>
-        <Y>519</Y>
+        <Y>517</Y>
       </Left>
       <Repeat>
         <X>3</X>
-        <Y>519</Y>
+        <Y>517</Y>
       </Repeat>
       <Right>
         <X>103</X>
-        <Y>519</Y>
+        <Y>517</Y>
       </Right>
     </Texture>
   </HorizontalResizeImageTemplate>
@@ -1664,15 +1664,15 @@
       <TextureName>funk</TextureName>
       <Left>
         <X>739</X>
-        <Y>505</Y>
+        <Y>503</Y>
       </Left>
       <Repeat>
         <X>739</X>
-        <Y>505</Y>
+        <Y>503</Y>
       </Repeat>
       <Right>
         <X>839</X>
-        <Y>505</Y>
+        <Y>503</Y>
       </Right>
     </Texture>
   </HorizontalResizeImageTemplate>
@@ -1686,15 +1686,15 @@
       <TextureName>funk</TextureName>
       <Left>
         <X>913</X>
-        <Y>519</Y>
+        <Y>517</Y>
       </Left>
       <Repeat>
         <X>913</X>
-        <Y>519</Y>
+        <Y>517</Y>
       </Repeat>
       <Right>
         <X>1013</X>
-        <Y>519</Y>
+        <Y>517</Y>
       </Right>
     </Texture>
   </HorizontalResizeImageTemplate>
@@ -1708,15 +1708,15 @@
       <TextureName>funk</TextureName>
       <Left>
         <X>106</X>
-        <Y>519</Y>
+        <Y>517</Y>
       </Left>
       <Repeat>
         <X>106</X>
-        <Y>519</Y>
+        <Y>517</Y>
       </Repeat>
       <Right>
         <X>206</X>
-        <Y>519</Y>
+        <Y>517</Y>
       </Right>
     </Texture>
   </HorizontalResizeImageTemplate>
@@ -1730,15 +1730,15 @@
       <TextureName>funk</TextureName>
       <Left>
         <X>3</X>
-        <Y>528</Y>
+        <Y>526</Y>
       </Left>
       <Repeat>
         <X>3</X>
-        <Y>528</Y>
+        <Y>526</Y>
       </Repeat>
       <Right>
         <X>103</X>
-        <Y>528</Y>
+        <Y>526</Y>
       </Right>
     </Texture>
   </HorizontalResizeImageTemplate>
@@ -1752,15 +1752,15 @@
       <TextureName>funk</TextureName>
       <Left>
         <X>209</X>
-        <Y>519</Y>
+        <Y>517</Y>
       </Left>
       <Repeat>
         <X>209</X>
-        <Y>519</Y>
+        <Y>517</Y>
       </Repeat>
       <Right>
         <X>309</X>
-        <Y>519</Y>
+        <Y>517</Y>
       </Right>
     </Texture>
   </HorizontalResizeImageTemplate>
@@ -1774,15 +1774,15 @@
       <TextureName>funk</TextureName>
       <Left>
         <X>604</X>
-        <Y>519</Y>
+        <Y>517</Y>
       </Left>
       <Repeat>
         <X>604</X>
-        <Y>519</Y>
+        <Y>517</Y>
       </Repeat>
       <Right>
         <X>704</X>
-        <Y>519</Y>
+        <Y>517</Y>
       </Right>
     </Texture>
   </HorizontalResizeImageTemplate>
@@ -1796,15 +1796,15 @@
       <TextureName>funk</TextureName>
       <Left>
         <X>501</X>
-        <Y>519</Y>
+        <Y>517</Y>
       </Left>
       <Repeat>
         <X>501</X>
-        <Y>519</Y>
+        <Y>517</Y>
       </Repeat>
       <Right>
         <X>601</X>
-        <Y>519</Y>
+        <Y>517</Y>
       </Right>
     </Texture>
   </HorizontalResizeImageTemplate>
@@ -1818,15 +1818,15 @@
       <TextureName>funk</TextureName>
       <Left>
         <X>14</X>
-        <Y>486</Y>
+        <Y>484</Y>
       </Left>
       <Repeat>
         <X>24</X>
-        <Y>486</Y>
+        <Y>484</Y>
       </Repeat>
       <Right>
         <X>44</X>
-        <Y>486</Y>
+        <Y>484</Y>
       </Right>
     </Texture>
   </HorizontalResizeImageTemplate>
@@ -2129,39 +2129,39 @@
     <Texture>
       <TextureName>funk</TextureName>
       <TopLeft>
-        <X>57</X>
+        <X>3</X>
         <Y>302</Y>
       </TopLeft>
       <TopMiddle>
-        <X>67</X>
+        <X>13</X>
         <Y>302</Y>
       </TopMiddle>
       <TopRight>
-        <X>77</X>
+        <X>23</X>
         <Y>302</Y>
       </TopRight>
       <MiddleLeft>
-        <X>57</X>
+        <X>3</X>
         <Y>311</Y>
       </MiddleLeft>
       <MiddleMiddle>
-        <X>67</X>
+        <X>13</X>
         <Y>311</Y>
       </MiddleMiddle>
       <MiddleRight>
-        <X>77</X>
+        <X>23</X>
         <Y>311</Y>
       </MiddleRight>
       <BottomLeft>
-        <X>57</X>
+        <X>3</X>
         <Y>315</Y>
       </BottomLeft>
       <BottomMiddle>
-        <X>67</X>
+        <X>13</X>
         <Y>315</Y>
       </BottomMiddle>
       <BottomRight>
-        <X>77</X>
+        <X>23</X>
         <Y>315</Y>
       </BottomRight>
     </Texture>
@@ -2370,39 +2370,39 @@
       <TextureName>funk</TextureName>
       <TopLeft>
         <X>511</X>
-        <Y>329</Y>
+        <Y>327</Y>
       </TopLeft>
       <TopMiddle>
         <X>527</X>
-        <Y>329</Y>
+        <Y>327</Y>
       </TopMiddle>
       <TopRight>
         <X>531</X>
-        <Y>329</Y>
+        <Y>327</Y>
       </TopRight>
       <MiddleLeft>
         <X>511</X>
-        <Y>337</Y>
+        <Y>335</Y>
       </MiddleLeft>
       <MiddleMiddle>
         <X>527</X>
-        <Y>337</Y>
+        <Y>335</Y>
       </MiddleMiddle>
       <MiddleRight>
         <X>531</X>
-        <Y>337</Y>
+        <Y>335</Y>
       </MiddleRight>
       <BottomLeft>
         <X>511</X>
-        <Y>341</Y>
+        <Y>339</Y>
       </BottomLeft>
       <BottomMiddle>
         <X>527</X>
-        <Y>341</Y>
+        <Y>339</Y>
       </BottomMiddle>
       <BottomRight>
         <X>531</X>
-        <Y>341</Y>
+        <Y>339</Y>
       </BottomRight>
     </Texture>
   </FullResizeImageTemplate>
@@ -2562,39 +2562,39 @@
       <TextureName>funk</TextureName>
       <TopLeft>
         <X>773</X>
-        <Y>448</Y>
+        <Y>446</Y>
       </TopLeft>
       <TopMiddle>
         <X>808</X>
-        <Y>448</Y>
+        <Y>446</Y>
       </TopMiddle>
       <TopRight>
         <X>848</X>
-        <Y>448</Y>
+        <Y>446</Y>
       </TopRight>
       <MiddleLeft>
         <X>773</X>
-        <Y>453</Y>
+        <Y>451</Y>
       </MiddleLeft>
       <MiddleMiddle>
         <X>808</X>
-        <Y>453</Y>
+        <Y>451</Y>
       </MiddleMiddle>
       <MiddleRight>
         <X>848</X>
-        <Y>453</Y>
+        <Y>451</Y>
       </MiddleRight>
       <BottomLeft>
         <X>773</X>
-        <Y>459</Y>
+        <Y>457</Y>
       </BottomLeft>
       <BottomMiddle>
         <X>808</X>
-        <Y>459</Y>
+        <Y>457</Y>
       </BottomMiddle>
       <BottomRight>
         <X>848</X>
-        <Y>459</Y>
+        <Y>457</Y>
       </BottomRight>
     </Texture>
   </FullResizeImageTemplate>
@@ -2693,11 +2693,11 @@
     <Texture>
       <TextureName>funk</TextureName>
       <Normal>
-        <X>705</X>
+        <X>651</X>
         <Y>302</Y>
       </Normal>
       <Highlit>
-        <X>828</X>
+        <X>774</X>
         <Y>302</Y>
       </Highlit>
     </Texture>
@@ -2727,11 +2727,11 @@
       <TextureName>funk</TextureName>
       <Normal>
         <X>3</X>
-        <Y>329</Y>
+        <Y>327</Y>
       </Normal>
       <Highlit>
         <X>126</X>
-        <Y>329</Y>
+        <Y>327</Y>
       </Highlit>
     </Texture>
     <ScrollbarTemplate>generic_vscroll</ScrollbarTemplate>
@@ -3465,7 +3465,7 @@
     </Size>
     <TopLeft>
       <X>473</X>
-      <Y>519</Y>
+      <Y>517</Y>
     </TopLeft>
   </ImageAreaTemplate>
   <ImageAreaTemplate>
@@ -3477,7 +3477,7 @@
     </Size>
     <TopLeft>
       <X>482</X>
-      <Y>519</Y>
+      <Y>517</Y>
     </TopLeft>
   </ImageAreaTemplate>
   <ImageAreaTemplate>
@@ -3489,7 +3489,7 @@
     </Size>
     <TopLeft>
       <X>491</X>
-      <Y>519</Y>
+      <Y>517</Y>
     </TopLeft>
   </ImageAreaTemplate>
   <ImageAreaTemplate>
@@ -3501,7 +3501,7 @@
     </Size>
     <TopLeft>
       <X>496</X>
-      <Y>519</Y>
+      <Y>517</Y>
     </TopLeft>
   </ImageAreaTemplate>
   <ImageAreaTemplate>
@@ -3513,7 +3513,7 @@
     </Size>
     <TopLeft>
       <X>111</X>
-      <Y>528</Y>
+      <Y>526</Y>
     </TopLeft>
   </ImageAreaTemplate>
   <ImageAreaTemplate>
@@ -3525,7 +3525,7 @@
     </Size>
     <TopLeft>
       <X>106</X>
-      <Y>528</Y>
+      <Y>526</Y>
     </TopLeft>
   </ImageAreaTemplate>
   <ImageAreaTemplate>
@@ -3537,7 +3537,7 @@
     </Size>
     <TopLeft>
       <X>283</X>
-      <Y>505</Y>
+      <Y>503</Y>
     </TopLeft>
   </ImageAreaTemplate>
   <ImageAreaTemplate>
@@ -3549,7 +3549,7 @@
     </Size>
     <TopLeft>
       <X>277</X>
-      <Y>486</Y>
+      <Y>484</Y>
     </TopLeft>
   </ImageAreaTemplate>
   <ImageAreaTemplate>
@@ -3561,7 +3561,7 @@
     </Size>
     <TopLeft>
       <X>342</X>
-      <Y>505</Y>
+      <Y>503</Y>
     </TopLeft>
   </ImageAreaTemplate>
   <ImageAreaTemplate>
@@ -3573,7 +3573,7 @@
     </Size>
     <TopLeft>
       <X>358</X>
-      <Y>505</Y>
+      <Y>503</Y>
     </TopLeft>
   </ImageAreaTemplate>
   <ImageAreaTemplate>
@@ -3585,7 +3585,7 @@
     </Size>
     <TopLeft>
       <X>326</X>
-      <Y>505</Y>
+      <Y>503</Y>
     </TopLeft>
   </ImageAreaTemplate>
   <ImageAreaTemplate>
@@ -3597,7 +3597,7 @@
     </Size>
     <TopLeft>
       <X>374</X>
-      <Y>505</Y>
+      <Y>503</Y>
     </TopLeft>
   </ImageAreaTemplate>
   <ImageAreaTemplate>
@@ -3609,7 +3609,7 @@
     </Size>
     <TopLeft>
       <X>310</X>
-      <Y>505</Y>
+      <Y>503</Y>
     </TopLeft>
   </ImageAreaTemplate>
   <StatusIconTemplate>
@@ -3705,23 +3705,23 @@
       <TextureName>funk</TextureName>
       <Normal>
         <X>406</X>
-        <Y>486</Y>
+        <Y>484</Y>
       </Normal>
       <Pressed>
         <X>421</X>
-        <Y>486</Y>
+        <Y>484</Y>
       </Pressed>
       <NormalHighlit>
         <X>436</X>
-        <Y>486</Y>
+        <Y>484</Y>
       </NormalHighlit>
       <PressedHighlit>
         <X>451</X>
-        <Y>486</Y>
+        <Y>484</Y>
       </PressedHighlit>
       <Disabled>
         <X>466</X>
-        <Y>486</Y>
+        <Y>484</Y>
       </Disabled>
     </Texture>
   </CheckBoxTemplate>
@@ -3770,23 +3770,23 @@
       <TextureName>funk</TextureName>
       <Normal>
         <X>553</X>
-        <Y>467</Y>
+        <Y>465</Y>
       </Normal>
       <Pressed>
         <X>570</X>
-        <Y>467</Y>
+        <Y>465</Y>
       </Pressed>
       <NormalHighlit>
         <X>587</X>
-        <Y>467</Y>
+        <Y>465</Y>
       </NormalHighlit>
       <PressedHighlit>
         <X>604</X>
-        <Y>467</Y>
+        <Y>465</Y>
       </PressedHighlit>
       <Disabled>
         <X>621</X>
-        <Y>467</Y>
+        <Y>465</Y>
       </Disabled>
     </Texture>
   </CheckBoxTemplate>
@@ -3835,23 +3835,23 @@
       <TextureName>funk</TextureName>
       <Normal>
         <X>556</X>
-        <Y>486</Y>
+        <Y>484</Y>
       </Normal>
       <Pressed>
         <X>571</X>
-        <Y>486</Y>
+        <Y>484</Y>
       </Pressed>
       <NormalHighlit>
         <X>586</X>
-        <Y>486</Y>
+        <Y>484</Y>
       </NormalHighlit>
       <PressedHighlit>
         <X>601</X>
-        <Y>486</Y>
+        <Y>484</Y>
       </PressedHighlit>
       <Disabled>
         <X>616</X>
-        <Y>486</Y>
+        <Y>484</Y>
       </Disabled>
     </Texture>
   </CheckBoxTemplate>
@@ -3900,23 +3900,23 @@
       <TextureName>funk</TextureName>
       <Normal>
         <X>481</X>
-        <Y>486</Y>
+        <Y>484</Y>
       </Normal>
       <Pressed>
         <X>496</X>
-        <Y>486</Y>
+        <Y>484</Y>
       </Pressed>
       <NormalHighlit>
         <X>511</X>
-        <Y>486</Y>
+        <Y>484</Y>
       </NormalHighlit>
       <PressedHighlit>
         <X>526</X>
-        <Y>486</Y>
+        <Y>484</Y>
       </PressedHighlit>
       <Disabled>
         <X>541</X>
-        <Y>486</Y>
+        <Y>484</Y>
       </Disabled>
     </Texture>
   </CheckBoxTemplate>
@@ -3965,23 +3965,23 @@
       <TextureName>funk</TextureName>
       <Normal>
         <X>331</X>
-        <Y>486</Y>
+        <Y>484</Y>
       </Normal>
       <Pressed>
         <X>346</X>
-        <Y>486</Y>
+        <Y>484</Y>
       </Pressed>
       <NormalHighlit>
         <X>361</X>
-        <Y>486</Y>
+        <Y>484</Y>
       </NormalHighlit>
       <PressedHighlit>
         <X>376</X>
-        <Y>486</Y>
+        <Y>484</Y>
       </PressedHighlit>
       <Disabled>
         <X>391</X>
-        <Y>486</Y>
+        <Y>484</Y>
       </Disabled>
     </Texture>
   </CheckBoxTemplate>
@@ -4030,23 +4030,23 @@
       <TextureName>funk</TextureName>
       <Normal>
         <X>468</X>
-        <Y>467</Y>
+        <Y>465</Y>
       </Normal>
       <Pressed>
         <X>485</X>
-        <Y>467</Y>
+        <Y>465</Y>
       </Pressed>
       <NormalHighlit>
         <X>502</X>
-        <Y>467</Y>
+        <Y>465</Y>
       </NormalHighlit>
       <PressedHighlit>
         <X>519</X>
-        <Y>467</Y>
+        <Y>465</Y>
       </PressedHighlit>
       <Disabled>
         <X>536</X>
-        <Y>467</Y>
+        <Y>465</Y>
       </Disabled>
     </Texture>
   </CheckBoxTemplate>
@@ -4156,15 +4156,15 @@
       <TextureName>funk</TextureName>
       <Left>
         <X>922</X>
-        <Y>467</Y>
+        <Y>465</Y>
       </Left>
       <Repeat>
         <X>931</X>
-        <Y>467</Y>
+        <Y>465</Y>
       </Repeat>
       <Right>
         <X>941</X>
-        <Y>467</Y>
+        <Y>465</Y>
       </Right>
     </Texture>
   </HorizontalResizeImageTemplate>
@@ -4214,15 +4214,15 @@
       <TextureName>funk</TextureName>
       <Left>
         <X>829</X>
-        <Y>467</Y>
+        <Y>465</Y>
       </Left>
       <Repeat>
         <X>838</X>
-        <Y>467</Y>
+        <Y>465</Y>
       </Repeat>
       <Right>
         <X>848</X>
-        <Y>467</Y>
+        <Y>465</Y>
       </Right>
     </Texture>
   </HorizontalResizeImageTemplate>
@@ -4236,15 +4236,15 @@
       <TextureName>funk</TextureName>
       <Left>
         <X>891</X>
-        <Y>467</Y>
+        <Y>465</Y>
       </Left>
       <Repeat>
         <X>900</X>
-        <Y>467</Y>
+        <Y>465</Y>
       </Repeat>
       <Right>
         <X>910</X>
-        <Y>467</Y>
+        <Y>465</Y>
       </Right>
     </Texture>
   </HorizontalResizeImageTemplate>
@@ -4258,15 +4258,15 @@
       <TextureName>funk</TextureName>
       <Left>
         <X>860</X>
-        <Y>467</Y>
+        <Y>465</Y>
       </Left>
       <Repeat>
         <X>869</X>
-        <Y>467</Y>
+        <Y>465</Y>
       </Repeat>
       <Right>
         <X>879</X>
-        <Y>467</Y>
+        <Y>465</Y>
       </Right>
     </Texture>
   </HorizontalResizeImageTemplate>
@@ -4280,15 +4280,15 @@
       <TextureName>funk</TextureName>
       <Left>
         <X>798</X>
-        <Y>467</Y>
+        <Y>465</Y>
       </Left>
       <Repeat>
         <X>807</X>
-        <Y>467</Y>
+        <Y>465</Y>
       </Repeat>
       <Right>
         <X>817</X>
-        <Y>467</Y>
+        <Y>465</Y>
       </Right>
     </Texture>
   </HorizontalResizeImageTemplate>
@@ -4374,15 +4374,15 @@
       <TextureName>funk</TextureName>
       <Left>
         <X>576</X>
-        <Y>329</Y>
+        <Y>327</Y>
       </Left>
       <Repeat>
         <X>585</X>
-        <Y>329</Y>
+        <Y>327</Y>
       </Repeat>
       <Right>
         <X>591</X>
-        <Y>329</Y>
+        <Y>327</Y>
       </Right>
     </Texture>
   </HorizontalResizeImageTemplate>
@@ -4396,15 +4396,15 @@
       <TextureName>funk</TextureName>
       <Left>
         <X>602</X>
-        <Y>329</Y>
+        <Y>327</Y>
       </Left>
       <Repeat>
         <X>611</X>
-        <Y>329</Y>
+        <Y>327</Y>
       </Repeat>
       <Right>
         <X>617</X>
-        <Y>329</Y>
+        <Y>327</Y>
       </Right>
     </Texture>
   </HorizontalResizeImageTemplate>
@@ -4418,15 +4418,15 @@
       <TextureName>funk</TextureName>
       <Left>
         <X>550</X>
-        <Y>329</Y>
+        <Y>327</Y>
       </Left>
       <Repeat>
         <X>559</X>
-        <Y>329</Y>
+        <Y>327</Y>
       </Repeat>
       <Right>
         <X>565</X>
-        <Y>329</Y>
+        <Y>327</Y>
       </Right>
     </Texture>
   </HorizontalResizeImageTemplate>
@@ -4476,15 +4476,15 @@
       <TextureName>funk</TextureName>
       <Left>
         <X>628</X>
-        <Y>329</Y>
+        <Y>327</Y>
       </Left>
       <Repeat>
         <X>636</X>
-        <Y>329</Y>
+        <Y>327</Y>
       </Repeat>
       <Right>
         <X>642</X>
-        <Y>329</Y>
+        <Y>327</Y>
       </Right>
     </Texture>
   </HorizontalResizeImageTemplate>
@@ -4534,15 +4534,15 @@
       <TextureName>funk</TextureName>
       <Left>
         <X>953</X>
-        <Y>467</Y>
+        <Y>465</Y>
       </Left>
       <Repeat>
         <X>961</X>
-        <Y>467</Y>
+        <Y>465</Y>
       </Repeat>
       <Right>
         <X>969</X>
-        <Y>467</Y>
+        <Y>465</Y>
       </Right>
     </Texture>
   </HorizontalResizeImageTemplate>
@@ -4628,15 +4628,15 @@
       <TextureName>funk</TextureName>
       <Left>
         <X>116</X>
-        <Y>528</Y>
+        <Y>526</Y>
       </Left>
       <Repeat>
         <X>124</X>
-        <Y>528</Y>
+        <Y>526</Y>
       </Repeat>
       <Right>
         <X>132</X>
-        <Y>528</Y>
+        <Y>526</Y>
       </Right>
     </Texture>
   </HorizontalResizeImageTemplate>
@@ -4734,23 +4734,23 @@
       <TextureName>funk</TextureName>
       <Normal>
         <X>633</X>
-        <Y>429</Y>
+        <Y>427</Y>
       </Normal>
       <Pressed>
         <X>696</X>
-        <Y>429</Y>
+        <Y>427</Y>
       </Pressed>
       <NormalHighlit>
         <X>759</X>
-        <Y>429</Y>
+        <Y>427</Y>
       </NormalHighlit>
       <PressedHighlit>
         <X>822</X>
-        <Y>429</Y>
+        <Y>427</Y>
       </PressedHighlit>
       <Disabled>
         <X>885</X>
-        <Y>429</Y>
+        <Y>427</Y>
       </Disabled>
     </Texture>
   </ButtonTemplate>
@@ -4786,8 +4786,8 @@
       <Y>18</Y>
     </Size>
     <TopLeft>
-      <X>777</X>
-      <Y>329</Y>
+      <X>831</X>
+      <Y>327</Y>
     </TopLeft>
   </ImageAreaTemplate>
   <ImageAreaTemplate>
@@ -4798,8 +4798,8 @@
       <Y>18</Y>
     </Size>
     <TopLeft>
-      <X>798</X>
-      <Y>329</Y>
+      <X>852</X>
+      <Y>327</Y>
     </TopLeft>
   </ImageAreaTemplate>
   <HorizontalResizeImageTemplate>
@@ -4883,23 +4883,23 @@
       <TextureName>funk</TextureName>
       <Normal>
         <X>57</X>
-        <Y>486</Y>
+        <Y>484</Y>
       </Normal>
       <Pressed>
         <X>75</X>
-        <Y>486</Y>
+        <Y>484</Y>
       </Pressed>
       <NormalHighlit>
         <X>93</X>
-        <Y>486</Y>
+        <Y>484</Y>
       </NormalHighlit>
       <PressedHighlit>
         <X>111</X>
-        <Y>486</Y>
+        <Y>484</Y>
       </PressedHighlit>
       <Disabled>
         <X>129</X>
-        <Y>486</Y>
+        <Y>484</Y>
       </Disabled>
     </Texture>
   </ButtonTemplate>
@@ -4931,15 +4931,15 @@
       <TextureName>funk</TextureName>
       <Left>
         <X>245</X>
-        <Y>486</Y>
+        <Y>484</Y>
       </Left>
       <Repeat>
         <X>256</X>
-        <Y>486</Y>
+        <Y>484</Y>
       </Repeat>
       <Right>
         <X>263</X>
-        <Y>486</Y>
+        <Y>484</Y>
       </Right>
     </Texture>
   </HorizontalResizeImageTemplate>
@@ -4952,7 +4952,7 @@
     </Size>
     <TopLeft>
       <X>414</X>
-      <Y>505</Y>
+      <Y>503</Y>
     </TopLeft>
   </ImageAreaTemplate>
   <VerticalSliderTemplate>
@@ -4992,56 +4992,56 @@
     </Size>
     <TopLeft>
       <X>321</X>
-      <Y>486</Y>
+      <Y>484</Y>
     </TopLeft>
   </ImageAreaTemplate>
   <HorizontalResizeImageTemplate>
     <Name>tab_button_highlit</Name>
-    <Height>24</Height>
+    <Height>18</Height>
     <LeftWidth>10</LeftWidth>
     <RepeatWidth>4</RepeatWidth>
     <RightWidth>10</RightWidth>
     <Texture>
       <TextureName>funk</TextureName>
       <Left>
-        <X>3</X>
-        <Y>302</Y>
+        <X>777</X>
+        <Y>327</Y>
       </Left>
       <Repeat>
-        <X>13</X>
-        <Y>302</Y>
+        <X>787</X>
+        <Y>327</Y>
       </Repeat>
       <Right>
-        <X>17</X>
-        <Y>302</Y>
+        <X>791</X>
+        <Y>327</Y>
       </Right>
     </Texture>
   </HorizontalResizeImageTemplate>
   <HorizontalResizeImageTemplate>
     <Name>tab_button_normal</Name>
-    <Height>24</Height>
+    <Height>18</Height>
     <LeftWidth>10</LeftWidth>
     <RepeatWidth>4</RepeatWidth>
     <RightWidth>10</RightWidth>
     <Texture>
       <TextureName>funk</TextureName>
       <Left>
-        <X>30</X>
-        <Y>302</Y>
+        <X>804</X>
+        <Y>327</Y>
       </Left>
       <Repeat>
-        <X>40</X>
-        <Y>302</Y>
+        <X>814</X>
+        <Y>327</Y>
       </Repeat>
       <Right>
-        <X>44</X>
-        <Y>302</Y>
+        <X>818</X>
+        <Y>327</Y>
       </Right>
     </Texture>
   </HorizontalResizeImageTemplate>
   <HorizontalResizeButtonTemplate>
     <Name>tab_button</Name>
-    <Height>24</Height>
+    <Height>18</Height>
     <Font>
       <Name>funk_tab</Name>
       <ColorNormal>
@@ -5450,23 +5450,23 @@
       <TextureName>funk</TextureName>
       <Normal>
         <X>3</X>
-        <Y>410</Y>
+        <Y>408</Y>
       </Normal>
       <Pressed>
         <X>106</X>
-        <Y>410</Y>
+        <Y>408</Y>
       </Pressed>
       <NormalHighlit>
         <X>209</X>
-        <Y>410</Y>
+        <Y>408</Y>
       </NormalHighlit>
       <PressedHighlit>
         <X>312</X>
-        <Y>410</Y>
+        <Y>408</Y>
       </PressedHighlit>
       <Disabled>
         <X>415</X>
-        <Y>410</Y>
+        <Y>408</Y>
       </Disabled>
     </Texture>
   </ButtonTemplate>
@@ -5507,23 +5507,23 @@
       <TextureName>funk</TextureName>
       <Normal>
         <X>3</X>
-        <Y>352</Y>
+        <Y>350</Y>
       </Normal>
       <Pressed>
         <X>66</X>
-        <Y>352</Y>
+        <Y>350</Y>
       </Pressed>
       <NormalHighlit>
         <X>129</X>
-        <Y>352</Y>
+        <Y>350</Y>
       </NormalHighlit>
       <PressedHighlit>
         <X>192</X>
-        <Y>352</Y>
+        <Y>350</Y>
       </PressedHighlit>
       <Disabled>
         <X>255</X>
-        <Y>352</Y>
+        <Y>350</Y>
       </Disabled>
     </Texture>
   </ButtonTemplate>
@@ -5537,15 +5537,15 @@
       <TextureName>funk</TextureName>
       <Left>
         <X>826</X>
-        <Y>486</Y>
+        <Y>484</Y>
       </Left>
       <Repeat>
         <X>827</X>
-        <Y>486</Y>
+        <Y>484</Y>
       </Repeat>
       <Right>
         <X>849</X>
-        <Y>486</Y>
+        <Y>484</Y>
       </Right>
     </Texture>
   </HorizontalResizeImageTemplate>
@@ -5559,15 +5559,15 @@
       <TextureName>funk</TextureName>
       <Left>
         <X>304</X>
-        <Y>486</Y>
+        <Y>484</Y>
       </Left>
       <Repeat>
         <X>305</X>
-        <Y>486</Y>
+        <Y>484</Y>
       </Repeat>
       <Right>
         <X>317</X>
-        <Y>486</Y>
+        <Y>484</Y>
       </Right>
     </Texture>
   </HorizontalResizeImageTemplate>
@@ -5590,7 +5590,7 @@
     </Size>
     <TopLeft>
       <X>860</X>
-      <Y>486</Y>
+      <Y>484</Y>
     </TopLeft>
   </ImageAreaTemplate>
   <ImageAreaTemplate>
@@ -5602,7 +5602,7 @@
     </Size>
     <TopLeft>
       <X>853</X>
-      <Y>486</Y>
+      <Y>484</Y>
     </TopLeft>
   </ImageAreaTemplate>
   <ImageAreaTemplate>
@@ -6083,21 +6083,21 @@
     <Name>funk_grp_pow_full</Name>
     <Height>5</Height>
     <LeftWidth>0</LeftWidth>
-    <RepeatWidth>213</RepeatWidth>
+    <RepeatWidth>298</RepeatWidth>
     <RightWidth>0</RightWidth>
     <Texture>
       <TextureName>funk_hud</TextureName>
       <Left>
-        <X>683</X>
-        <Y>696</Y>
+        <X>4</X>
+        <Y>724</Y>
       </Left>
       <Repeat>
-        <X>683</X>
-        <Y>696</Y>
+        <X>4</X>
+        <Y>724</Y>
       </Repeat>
       <Right>
-        <X>683</X>
-        <Y>696</Y>
+        <X>4</X>
+        <Y>724</Y>
       </Right>
     </Texture>
   </HorizontalResizeImageTemplate>
@@ -6105,7 +6105,7 @@
     <Name>funk_grp_pow_back</Name>
     <Height>5</Height>
     <LeftWidth>0</LeftWidth>
-    <RepeatWidth>213</RepeatWidth>
+    <RepeatWidth>298</RepeatWidth>
     <RightWidth>0</RightWidth>
     <Texture>
       <TextureName>funk_hud</TextureName>
@@ -6137,20 +6137,20 @@
     <Name>funk_grp_end_full</Name>
     <Height>3</Height>
     <LeftWidth>0</LeftWidth>
-    <RepeatWidth>213</RepeatWidth>
+    <RepeatWidth>298</RepeatWidth>
     <RightWidth>0</RightWidth>
     <Texture>
       <TextureName>funk_hud</TextureName>
       <Left>
-        <X>221</X>
+        <X>608</X>
         <Y>724</Y>
       </Left>
       <Repeat>
-        <X>221</X>
+        <X>608</X>
         <Y>724</Y>
       </Repeat>
       <Right>
-        <X>221</X>
+        <X>608</X>
         <Y>724</Y>
       </Right>
     </Texture>
@@ -6159,20 +6159,20 @@
     <Name>funk_grp_end_back</Name>
     <Height>3</Height>
     <LeftWidth>0</LeftWidth>
-    <RepeatWidth>213</RepeatWidth>
+    <RepeatWidth>298</RepeatWidth>
     <RightWidth>0</RightWidth>
     <Texture>
       <TextureName>funk_hud</TextureName>
       <Left>
-        <X>4</X>
+        <X>306</X>
         <Y>724</Y>
       </Left>
       <Repeat>
-        <X>4</X>
+        <X>306</X>
         <Y>724</Y>
       </Repeat>
       <Right>
-        <X>4</X>
+        <X>306</X>
         <Y>724</Y>
       </Right>
     </Texture>
@@ -6266,8 +6266,8 @@
       <X>1</X>
       <Y>2</Y>
     </TextureStart>
-    <Width>219</Width>
-    <Height>36</Height>
+    <Width>304</Width>
+    <Height>39</Height>
     <MaxLevels>28</MaxLevels>
     <Horizontal>false</Horizontal>
   </StatusIconTemplate>
@@ -6384,10 +6384,10 @@
     <TextureName>funk_hud</TextureName>
     <Size>
       <X>1</X>
-      <Y>84</Y>
+      <Y>66</Y>
     </Size>
     <TopLeft>
-      <X>268</X>
+      <X>344</X>
       <Y>566</Y>
     </TopLeft>
   </ImageAreaTemplate>
@@ -6546,39 +6546,39 @@
     <Texture>
       <TextureName>funk_hud</TextureName>
       <TopLeft>
-        <X>273</X>
+        <X>268</X>
         <Y>566</Y>
       </TopLeft>
       <TopMiddle>
-        <X>301</X>
+        <X>296</X>
         <Y>566</Y>
       </TopMiddle>
       <TopRight>
-        <X>317</X>
+        <X>312</X>
         <Y>566</Y>
       </TopRight>
       <MiddleLeft>
-        <X>273</X>
+        <X>268</X>
         <Y>594</Y>
       </MiddleLeft>
       <MiddleMiddle>
-        <X>301</X>
+        <X>296</X>
         <Y>594</Y>
       </MiddleMiddle>
       <MiddleRight>
-        <X>317</X>
+        <X>312</X>
         <Y>594</Y>
       </MiddleRight>
       <BottomLeft>
-        <X>273</X>
+        <X>268</X>
         <Y>610</Y>
       </BottomLeft>
       <BottomMiddle>
-        <X>301</X>
+        <X>296</X>
         <Y>610</Y>
       </BottomMiddle>
       <BottomRight>
-        <X>317</X>
+        <X>312</X>
         <Y>610</Y>
       </BottomRight>
     </Texture>
@@ -8403,4 +8403,112 @@
       </Disabled>
     </Texture>
   </ButtonTemplate>
+  <ImageAreaTemplate>
+    <Name>funk_map_me</Name>
+    <TextureName>funk_map</TextureName>
+    <Size>
+      <X>26</X>
+      <Y>26</Y>
+    </Size>
+    <TopLeft>
+      <X>4</X>
+      <Y>4</Y>
+    </TopLeft>
+  </ImageAreaTemplate>
+  <ImageAreaTemplate>
+    <Name>funk_map_grp0</Name>
+    <TextureName>funk_map</TextureName>
+    <Size>
+      <X>22</X>
+      <Y>22</Y>
+    </Size>
+    <TopLeft>
+      <X>34</X>
+      <Y>4</Y>
+    </TopLeft>
+  </ImageAreaTemplate>
+  <ImageAreaTemplate>
+    <Name>funk_map_grp1</Name>
+    <TextureName>funk_map</TextureName>
+    <Size>
+      <X>22</X>
+      <Y>22</Y>
+    </Size>
+    <TopLeft>
+      <X>60</X>
+      <Y>4</Y>
+    </TopLeft>
+  </ImageAreaTemplate>
+  <ImageAreaTemplate>
+    <Name>funk_map_grp2</Name>
+    <TextureName>funk_map</TextureName>
+    <Size>
+      <X>22</X>
+      <Y>22</Y>
+    </Size>
+    <TopLeft>
+      <X>86</X>
+      <Y>4</Y>
+    </TopLeft>
+  </ImageAreaTemplate>
+  <ImageAreaTemplate>
+    <Name>funk_map_grp3</Name>
+    <TextureName>funk_map</TextureName>
+    <Size>
+      <X>22</X>
+      <Y>22</Y>
+    </Size>
+    <TopLeft>
+      <X>112</X>
+      <Y>4</Y>
+    </TopLeft>
+  </ImageAreaTemplate>
+  <ImageAreaTemplate>
+    <Name>funk_map_grp4</Name>
+    <TextureName>funk_map</TextureName>
+    <Size>
+      <X>22</X>
+      <Y>22</Y>
+    </Size>
+    <TopLeft>
+      <X>138</X>
+      <Y>4</Y>
+    </TopLeft>
+  </ImageAreaTemplate>
+  <ImageAreaTemplate>
+    <Name>funk_map_grp5</Name>
+    <TextureName>funk_map</TextureName>
+    <Size>
+      <X>22</X>
+      <Y>22</Y>
+    </Size>
+    <TopLeft>
+      <X>164</X>
+      <Y>4</Y>
+    </TopLeft>
+  </ImageAreaTemplate>
+  <ImageAreaTemplate>
+    <Name>funk_map_grp6</Name>
+    <TextureName>funk_map</TextureName>
+    <Size>
+      <X>22</X>
+      <Y>22</Y>
+    </Size>
+    <TopLeft>
+      <X>190</X>
+      <Y>4</Y>
+    </TopLeft>
+  </ImageAreaTemplate>
+  <ImageAreaTemplate>
+    <Name>funk_map_grp7</Name>
+    <TextureName>funk_map</TextureName>
+    <Size>
+      <X>22</X>
+      <Y>22</Y>
+    </Size>
+    <TopLeft>
+      <X>216</X>
+      <Y>4</Y>
+    </TopLeft>
+  </ImageAreaTemplate>
 </Root_Element>

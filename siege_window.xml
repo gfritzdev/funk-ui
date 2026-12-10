@@ -8,7 +8,7 @@
     </Size>
     <TopLeft>
       <X>430</X>
-      <Y>505</Y>
+      <Y>503</Y>
     </TopLeft>
     <TextureName>funk</TextureName>
   </ImageAreaTemplate>
@@ -20,7 +20,7 @@
     </Size>
     <TopLeft>
       <X>405</X>
-      <Y>519</Y>
+      <Y>517</Y>
     </TopLeft>
     <TextureName>funk</TextureName>
   </ImageAreaTemplate>

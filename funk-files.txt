@@ -1,4 +1,4 @@
-# Funk UI 30b903b0420a
+# Funk UI 3c0237ad8b0a
 CBT_500.bmp
 CBT_600.bmp
 CBT_700.bmp
@@ -699,6 +699,7 @@ Maps/z496.dds
 funk/atlas.tga
 funk/hp.tga
 funk/hud.tga
+funk/map.tga
 funk/menu.tga
 funk/nav.tga
 funk/fonts/arial11.tga

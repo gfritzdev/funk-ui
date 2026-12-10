@@ -12,8 +12,8 @@
     <ResizeButtonOffsetY>0</ResizeButtonOffsetY>
     <TitleWidth>0</TitleWidth>
     <TitleHeight>0</TitleHeight>
-    <Width>437</Width>
-    <Height>187</Height>
+    <Width>607</Width>
+    <Height>179</Height>
     <ResizeableWidth>0</ResizeableWidth>
     <ResizeableHeight>0</ResizeableHeight>
     <ResizeableTwoWayWidth>0</ResizeableTwoWayWidth>
@@ -37,32 +37,32 @@
       <ControlId></ControlId>
       <Position>
         <X>3</X>
-        <Y>35</Y>
+        <Y>38</Y>
       </Position>
       <Alignment>
         <TopLeft>true</TopLeft>
       </Alignment>
       <TemplateName>funk_grp_pow</TemplateName>
       <AdapterName>group_power0</AdapterName>
-      <Width>213</Width>
+      <Width>298</Width>
     </StatusBarDef>
     <StatusBarDef>
       <ControlId></ControlId>
       <Position>
         <X>3</X>
-        <Y>41</Y>
+        <Y>44</Y>
       </Position>
       <Alignment>
         <TopLeft>true</TopLeft>
       </Alignment>
       <TemplateName>funk_grp_end</TemplateName>
       <AdapterName>group_endurance0</AdapterName>
-      <Width>213</Width>
+      <Width>298</Width>
     </StatusBarDef>
     <StatusIconDef>
       <ControlId></ControlId>
       <Position>
-        <X>217</X>
+        <X>302</X>
         <Y>0</Y>
       </Position>
       <Alignment>
@@ -74,34 +74,34 @@
     <StatusBarDef>
       <ControlId></ControlId>
       <Position>
-        <X>220</X>
-        <Y>35</Y>
+        <X>305</X>
+        <Y>38</Y>
       </Position>
       <Alignment>
         <TopLeft>true</TopLeft>
       </Alignment>
       <TemplateName>funk_grp_pow</TemplateName>
       <AdapterName>group_power1</AdapterName>
-      <Width>213</Width>
+      <Width>298</Width>
     </StatusBarDef>
     <StatusBarDef>
       <ControlId></ControlId>
       <Position>
-        <X>220</X>
-        <Y>41</Y>
+        <X>305</X>
+        <Y>44</Y>
       </Position>
       <Alignment>
         <TopLeft>true</TopLeft>
       </Alignment>
       <TemplateName>funk_grp_end</TemplateName>
       <AdapterName>group_endurance1</AdapterName>
-      <Width>213</Width>
+      <Width>298</Width>
     </StatusBarDef>
     <StatusIconDef>
       <ControlId></ControlId>
       <Position>
         <X>0</X>
-        <Y>46</Y>
+        <Y>44</Y>
       </Position>
       <Alignment>
         <TopLeft>true</TopLeft>
@@ -113,33 +113,33 @@
       <ControlId></ControlId>
       <Position>
         <X>3</X>
-        <Y>81</Y>
+        <Y>82</Y>
       </Position>
       <Alignment>
         <TopLeft>true</TopLeft>
       </Alignment>
       <TemplateName>funk_grp_pow</TemplateName>
       <AdapterName>group_power2</AdapterName>
-      <Width>213</Width>
+      <Width>298</Width>
     </StatusBarDef>
     <StatusBarDef>
       <ControlId></ControlId>
       <Position>
         <X>3</X>
-        <Y>87</Y>
+        <Y>88</Y>
       </Position>
       <Alignment>
         <TopLeft>true</TopLeft>
       </Alignment>
       <TemplateName>funk_grp_end</TemplateName>
       <AdapterName>group_endurance2</AdapterName>
-      <Width>213</Width>
+      <Width>298</Width>
     </StatusBarDef>
     <StatusIconDef>
       <ControlId></ControlId>
       <Position>
-        <X>217</X>
-        <Y>46</Y>
+        <X>302</X>
+        <Y>44</Y>
       </Position>
       <Alignment>
         <TopLeft>true</TopLeft>
@@ -150,34 +150,34 @@
     <StatusBarDef>
       <ControlId></ControlId>
       <Position>
-        <X>220</X>
-        <Y>81</Y>
+        <X>305</X>
+        <Y>82</Y>
       </Position>
       <Alignment>
         <TopLeft>true</TopLeft>
       </Alignment>
       <TemplateName>funk_grp_pow</TemplateName>
       <AdapterName>group_power3</AdapterName>
-      <Width>213</Width>
+      <Width>298</Width>
     </StatusBarDef>
     <StatusBarDef>
       <ControlId></ControlId>
       <Position>
-        <X>220</X>
-        <Y>87</Y>
+        <X>305</X>
+        <Y>88</Y>
       </Position>
       <Alignment>
         <TopLeft>true</TopLeft>
       </Alignment>
       <TemplateName>funk_grp_end</TemplateName>
       <AdapterName>group_endurance3</AdapterName>
-      <Width>213</Width>
+      <Width>298</Width>
     </StatusBarDef>
     <StatusIconDef>
       <ControlId></ControlId>
       <Position>
         <X>0</X>
-        <Y>92</Y>
+        <Y>88</Y>
       </Position>
       <Alignment>
         <TopLeft>true</TopLeft>
@@ -189,33 +189,33 @@
       <ControlId></ControlId>
       <Position>
         <X>3</X>
-        <Y>127</Y>
+        <Y>126</Y>
       </Position>
       <Alignment>
         <TopLeft>true</TopLeft>
       </Alignment>
       <TemplateName>funk_grp_pow</TemplateName>
       <AdapterName>group_power4</AdapterName>
-      <Width>213</Width>
+      <Width>298</Width>
     </StatusBarDef>
     <StatusBarDef>
       <ControlId></ControlId>
       <Position>
         <X>3</X>
-        <Y>133</Y>
+        <Y>132</Y>
       </Position>
       <Alignment>
         <TopLeft>true</TopLeft>
       </Alignment>
       <TemplateName>funk_grp_end</TemplateName>
       <AdapterName>group_endurance4</AdapterName>
-      <Width>213</Width>
+      <Width>298</Width>
     </StatusBarDef>
     <StatusIconDef>
       <ControlId></ControlId>
       <Position>
-        <X>217</X>
-        <Y>92</Y>
+        <X>302</X>
+        <Y>88</Y>
       </Position>
       <Alignment>
         <TopLeft>true</TopLeft>
@@ -226,34 +226,34 @@
     <StatusBarDef>
       <ControlId></ControlId>
       <Position>
-        <X>220</X>
-        <Y>127</Y>
+        <X>305</X>
+        <Y>126</Y>
       </Position>
       <Alignment>
         <TopLeft>true</TopLeft>
       </Alignment>
       <TemplateName>funk_grp_pow</TemplateName>
       <AdapterName>group_power5</AdapterName>
-      <Width>213</Width>
+      <Width>298</Width>
     </StatusBarDef>
     <StatusBarDef>
       <ControlId></ControlId>
       <Position>
-        <X>220</X>
-        <Y>133</Y>
+        <X>305</X>
+        <Y>132</Y>
       </Position>
       <Alignment>
         <TopLeft>true</TopLeft>
       </Alignment>
       <TemplateName>funk_grp_end</TemplateName>
       <AdapterName>group_endurance5</AdapterName>
-      <Width>213</Width>
+      <Width>298</Width>
     </StatusBarDef>
     <StatusIconDef>
       <ControlId></ControlId>
       <Position>
         <X>0</X>
-        <Y>138</Y>
+        <Y>132</Y>
       </Position>
       <Alignment>
         <TopLeft>true</TopLeft>
@@ -265,33 +265,33 @@
       <ControlId></ControlId>
       <Position>
         <X>3</X>
-        <Y>173</Y>
+        <Y>170</Y>
       </Position>
       <Alignment>
         <TopLeft>true</TopLeft>
       </Alignment>
       <TemplateName>funk_grp_pow</TemplateName>
       <AdapterName>group_power6</AdapterName>
-      <Width>213</Width>
+      <Width>298</Width>
     </StatusBarDef>
     <StatusBarDef>
       <ControlId></ControlId>
       <Position>
         <X>3</X>
-        <Y>179</Y>
+        <Y>176</Y>
       </Position>
       <Alignment>
         <TopLeft>true</TopLeft>
       </Alignment>
       <TemplateName>funk_grp_end</TemplateName>
       <AdapterName>group_endurance6</AdapterName>
-      <Width>213</Width>
+      <Width>298</Width>
     </StatusBarDef>
     <StatusIconDef>
       <ControlId></ControlId>
       <Position>
-        <X>217</X>
-        <Y>138</Y>
+        <X>302</X>
+        <Y>132</Y>
       </Position>
       <Alignment>
         <TopLeft>true</TopLeft>
@@ -302,34 +302,34 @@
     <StatusBarDef>
       <ControlId></ControlId>
       <Position>
-        <X>220</X>
-        <Y>173</Y>
+        <X>305</X>
+        <Y>170</Y>
       </Position>
       <Alignment>
         <TopLeft>true</TopLeft>
       </Alignment>
       <TemplateName>funk_grp_pow</TemplateName>
       <AdapterName>group_power7</AdapterName>
-      <Width>213</Width>
+      <Width>298</Width>
     </StatusBarDef>
     <StatusBarDef>
       <ControlId></ControlId>
       <Position>
-        <X>220</X>
-        <Y>179</Y>
+        <X>305</X>
+        <Y>176</Y>
       </Position>
       <Alignment>
         <TopLeft>true</TopLeft>
       </Alignment>
       <TemplateName>funk_grp_end</TemplateName>
       <AdapterName>group_endurance7</AdapterName>
-      <Width>213</Width>
+      <Width>298</Width>
     </StatusBarDef>
     <LabelDef>
       <ControlId>1000</ControlId>
       <Position>
-        <X>9</X>
-        <Y>6</Y>
+        <X>11</X>
+        <Y>5</Y>
       </Position>
       <Alignment>
         <TopLeft>true</TopLeft>
@@ -340,11 +340,11 @@
         <B>234</B>
         <A>255</A>
       </Color>
-      <FontName>funk_m16</FontName>
-      <Width>120</Width>
-      <Height>24</Height>
+      <FontName>funk_m20</FontName>
+      <Width>170</Width>
+      <Height>29</Height>
       <ColorAdapter>group_color0</ColorAdapter>
-      <MaxCharacters>12</MaxCharacters>
+      <MaxCharacters>16</MaxCharacters>
       <Adapter>group_name0</Adapter>
       <Data></Data>
       <EndAligned>false</EndAligned>
@@ -353,8 +353,8 @@
     <LabelDef>
       <ControlId></ControlId>
       <Position>
-        <X>134</X>
-        <Y>8</Y>
+        <X>201</X>
+        <Y>10</Y>
       </Position>
       <Alignment>
         <TopLeft>true</TopLeft>
@@ -377,8 +377,8 @@
     <StatusIconDef>
       <ControlId></ControlId>
       <Position>
-        <X>126</X>
-        <Y>7</Y>
+        <X>193</X>
+        <Y>8</Y>
       </Position>
       <Alignment>
         <TopLeft>true</TopLeft>
@@ -389,17 +389,17 @@
     <ScalarLabelDef>
       <ControlId></ControlId>
       <Position>
-        <X>172</X>
-        <Y>6</Y>
+        <X>245</X>
+        <Y>3</Y>
       </Position>
       <Alignment>
         <TopLeft>true</TopLeft>
       </Alignment>
-      <FontName>funk_d19</FontName>
+      <FontName>funk_d26</FontName>
       <Adapter>group_health0</Adapter>
       <ColorAdapter></ColorAdapter>
-      <Width>36</Width>
-      <Height>26</Height>
+      <Width>50</Width>
+      <Height>34</Height>
       <MaxCharacters>999</MaxCharacters>
       <Color>
         <R>244</R>
@@ -416,8 +416,8 @@
     <LabelDef>
       <ControlId>1001</ControlId>
       <Position>
-        <X>226</X>
-        <Y>6</Y>
+        <X>313</X>
+        <Y>5</Y>
       </Position>
       <Alignment>
         <TopLeft>true</TopLeft>
@@ -428,11 +428,11 @@
         <B>234</B>
         <A>255</A>
       </Color>
-      <FontName>funk_m16</FontName>
-      <Width>120</Width>
-      <Height>24</Height>
+      <FontName>funk_m20</FontName>
+      <Width>170</Width>
+      <Height>29</Height>
       <ColorAdapter>group_color1</ColorAdapter>
-      <MaxCharacters>12</MaxCharacters>
+      <MaxCharacters>16</MaxCharacters>
       <Adapter>group_name1</Adapter>
       <Data></Data>
       <EndAligned>false</EndAligned>
@@ -441,8 +441,8 @@
     <LabelDef>
       <ControlId></ControlId>
       <Position>
-        <X>351</X>
-        <Y>8</Y>
+        <X>503</X>
+        <Y>10</Y>
       </Position>
       <Alignment>
         <TopLeft>true</TopLeft>
@@ -465,8 +465,8 @@
     <StatusIconDef>
       <ControlId></ControlId>
       <Position>
-        <X>343</X>
-        <Y>7</Y>
+        <X>495</X>
+        <Y>8</Y>
       </Position>
       <Alignment>
         <TopLeft>true</TopLeft>
@@ -477,17 +477,17 @@
     <ScalarLabelDef>
       <ControlId></ControlId>
       <Position>
-        <X>389</X>
-        <Y>6</Y>
+        <X>547</X>
+        <Y>3</Y>
       </Position>
       <Alignment>
         <TopLeft>true</TopLeft>
       </Alignment>
-      <FontName>funk_d19</FontName>
+      <FontName>funk_d26</FontName>
       <Adapter>group_health1</Adapter>
       <ColorAdapter></ColorAdapter>
-      <Width>36</Width>
-      <Height>26</Height>
+      <Width>50</Width>
+      <Height>34</Height>
       <MaxCharacters>999</MaxCharacters>
       <Color>
         <R>244</R>
@@ -504,8 +504,8 @@
     <LabelDef>
       <ControlId>1002</ControlId>
       <Position>
-        <X>9</X>
-        <Y>52</Y>
+        <X>11</X>
+        <Y>49</Y>
       </Position>
       <Alignment>
         <TopLeft>true</TopLeft>
@@ -516,11 +516,11 @@
         <B>234</B>
         <A>255</A>
       </Color>
-      <FontName>funk_m16</FontName>
-      <Width>120</Width>
-      <Height>24</Height>
+      <FontName>funk_m20</FontName>
+      <Width>170</Width>
+      <Height>29</Height>
       <ColorAdapter>group_color2</ColorAdapter>
-      <MaxCharacters>12</MaxCharacters>
+      <MaxCharacters>16</MaxCharacters>
       <Adapter>group_name2</Adapter>
       <Data></Data>
       <EndAligned>false</EndAligned>
@@ -529,7 +529,7 @@
     <LabelDef>
       <ControlId></ControlId>
       <Position>
-        <X>134</X>
+        <X>201</X>
         <Y>54</Y>
       </Position>
       <Alignment>
@@ -553,8 +553,8 @@
     <StatusIconDef>
       <ControlId></ControlId>
       <Position>
-        <X>126</X>
-        <Y>53</Y>
+        <X>193</X>
+        <Y>52</Y>
       </Position>
       <Alignment>
         <TopLeft>true</TopLeft>
@@ -565,17 +565,17 @@
     <ScalarLabelDef>
       <ControlId></ControlId>
       <Position>
-        <X>172</X>
-        <Y>52</Y>
+        <X>245</X>
+        <Y>47</Y>
       </Position>
       <Alignment>
         <TopLeft>true</TopLeft>
       </Alignment>
-      <FontName>funk_d19</FontName>
+      <FontName>funk_d26</FontName>
       <Adapter>group_health2</Adapter>
       <ColorAdapter></ColorAdapter>
-      <Width>36</Width>
-      <Height>26</Height>
+      <Width>50</Width>
+      <Height>34</Height>
       <MaxCharacters>999</MaxCharacters>
       <Color>
         <R>244</R>
@@ -592,8 +592,8 @@
     <LabelDef>
       <ControlId>1003</ControlId>
       <Position>
-        <X>226</X>
-        <Y>52</Y>
+        <X>313</X>
+        <Y>49</Y>
       </Position>
       <Alignment>
         <TopLeft>true</TopLeft>
@@ -604,11 +604,11 @@
         <B>234</B>
         <A>255</A>
       </Color>
-      <FontName>funk_m16</FontName>
-      <Width>120</Width>
-      <Height>24</Height>
+      <FontName>funk_m20</FontName>
+      <Width>170</Width>
+      <Height>29</Height>
       <ColorAdapter>group_color3</ColorAdapter>
-      <MaxCharacters>12</MaxCharacters>
+      <MaxCharacters>16</MaxCharacters>
       <Adapter>group_name3</Adapter>
       <Data></Data>
       <EndAligned>false</EndAligned>
@@ -617,7 +617,7 @@
     <LabelDef>
       <ControlId></ControlId>
       <Position>
-        <X>351</X>
+        <X>503</X>
         <Y>54</Y>
       </Position>
       <Alignment>
@@ -641,8 +641,8 @@
     <StatusIconDef>
       <ControlId></ControlId>
       <Position>
-        <X>343</X>
-        <Y>53</Y>
+        <X>495</X>
+        <Y>52</Y>
       </Position>
       <Alignment>
         <TopLeft>true</TopLeft>
@@ -653,17 +653,17 @@
     <ScalarLabelDef>
       <ControlId></ControlId>
       <Position>
-        <X>389</X>
-        <Y>52</Y>
+        <X>547</X>
+        <Y>47</Y>
       </Position>
       <Alignment>
         <TopLeft>true</TopLeft>
       </Alignment>
-      <FontName>funk_d19</FontName>
+      <FontName>funk_d26</FontName>
       <Adapter>group_health3</Adapter>
       <ColorAdapter></ColorAdapter>
-      <Width>36</Width>
-      <Height>26</Height>
+      <Width>50</Width>
+      <Height>34</Height>
       <MaxCharacters>999</MaxCharacters>
       <Color>
         <R>244</R>
@@ -680,8 +680,8 @@
     <LabelDef>
       <ControlId>1004</ControlId>
       <Position>
-        <X>9</X>
-        <Y>98</Y>
+        <X>11</X>
+        <Y>93</Y>
       </Position>
       <Alignment>
         <TopLeft>true</TopLeft>
@@ -692,11 +692,11 @@
         <B>234</B>
         <A>255</A>
       </Color>
-      <FontName>funk_m16</FontName>
-      <Width>120</Width>
-      <Height>24</Height>
+      <FontName>funk_m20</FontName>
+      <Width>170</Width>
+      <Height>29</Height>
       <ColorAdapter>group_color4</ColorAdapter>
-      <MaxCharacters>12</MaxCharacters>
+      <MaxCharacters>16</MaxCharacters>
       <Adapter>group_name4</Adapter>
       <Data></Data>
       <EndAligned>false</EndAligned>
@@ -705,8 +705,8 @@
     <LabelDef>
       <ControlId></ControlId>
       <Position>
-        <X>134</X>
-        <Y>100</Y>
+        <X>201</X>
+        <Y>98</Y>
       </Position>
       <Alignment>
         <TopLeft>true</TopLeft>
@@ -729,8 +729,8 @@
     <StatusIconDef>
       <ControlId></ControlId>
       <Position>
-        <X>126</X>
-        <Y>99</Y>
+        <X>193</X>
+        <Y>96</Y>
       </Position>
       <Alignment>
         <TopLeft>true</TopLeft>
@@ -741,17 +741,17 @@
     <ScalarLabelDef>
       <ControlId></ControlId>
       <Position>
-        <X>172</X>
-        <Y>98</Y>
+        <X>245</X>
+        <Y>91</Y>
       </Position>
       <Alignment>
         <TopLeft>true</TopLeft>
       </Alignment>
-      <FontName>funk_d19</FontName>
+      <FontName>funk_d26</FontName>
       <Adapter>group_health4</Adapter>
       <ColorAdapter></ColorAdapter>
-      <Width>36</Width>
-      <Height>26</Height>
+      <Width>50</Width>
+      <Height>34</Height>
       <MaxCharacters>999</MaxCharacters>
       <Color>
         <R>244</R>
@@ -768,8 +768,8 @@
     <LabelDef>
       <ControlId>1005</ControlId>
       <Position>
-        <X>226</X>
-        <Y>98</Y>
+        <X>313</X>
+        <Y>93</Y>
       </Position>
       <Alignment>
         <TopLeft>true</TopLeft>
@@ -780,11 +780,11 @@
         <B>234</B>
         <A>255</A>
       </Color>
-      <FontName>funk_m16</FontName>
-      <Width>120</Width>
-      <Height>24</Height>
+      <FontName>funk_m20</FontName>
+      <Width>170</Width>
+      <Height>29</Height>
       <ColorAdapter>group_color5</ColorAdapter>
-      <MaxCharacters>12</MaxCharacters>
+      <MaxCharacters>16</MaxCharacters>
       <Adapter>group_name5</Adapter>
       <Data></Data>
       <EndAligned>false</EndAligned>
@@ -793,8 +793,8 @@
     <LabelDef>
       <ControlId></ControlId>
       <Position>
-        <X>351</X>
-        <Y>100</Y>
+        <X>503</X>
+        <Y>98</Y>
       </Position>
       <Alignment>
         <TopLeft>true</TopLeft>
@@ -817,8 +817,8 @@
     <StatusIconDef>
       <ControlId></ControlId>
       <Position>
-        <X>343</X>
-        <Y>99</Y>
+        <X>495</X>
+        <Y>96</Y>
       </Position>
       <Alignment>
         <TopLeft>true</TopLeft>
@@ -829,17 +829,17 @@
     <ScalarLabelDef>
       <ControlId></ControlId>
       <Position>
-        <X>389</X>
-        <Y>98</Y>
+        <X>547</X>
+        <Y>91</Y>
       </Position>
       <Alignment>
         <TopLeft>true</TopLeft>
       </Alignment>
-      <FontName>funk_d19</FontName>
+      <FontName>funk_d26</FontName>
       <Adapter>group_health5</Adapter>
       <ColorAdapter></ColorAdapter>
-      <Width>36</Width>
-      <Height>26</Height>
+      <Width>50</Width>
+      <Height>34</Height>
       <MaxCharacters>999</MaxCharacters>
       <Color>
         <R>244</R>
@@ -856,8 +856,8 @@
     <LabelDef>
       <ControlId>1006</ControlId>
       <Position>
-        <X>9</X>
-        <Y>144</Y>
+        <X>11</X>
+        <Y>137</Y>
       </Position>
       <Alignment>
         <TopLeft>true</TopLeft>
@@ -868,11 +868,11 @@
         <B>234</B>
         <A>255</A>
       </Color>
-      <FontName>funk_m16</FontName>
-      <Width>120</Width>
-      <Height>24</Height>
+      <FontName>funk_m20</FontName>
+      <Width>170</Width>
+      <Height>29</Height>
       <ColorAdapter>group_color6</ColorAdapter>
-      <MaxCharacters>12</MaxCharacters>
+      <MaxCharacters>16</MaxCharacters>
       <Adapter>group_name6</Adapter>
       <Data></Data>
       <EndAligned>false</EndAligned>
@@ -881,8 +881,8 @@
     <LabelDef>
       <ControlId></ControlId>
       <Position>
-        <X>134</X>
-        <Y>146</Y>
+        <X>201</X>
+        <Y>142</Y>
       </Position>
       <Alignment>
         <TopLeft>true</TopLeft>
@@ -905,8 +905,8 @@
     <StatusIconDef>
       <ControlId></ControlId>
       <Position>
-        <X>126</X>
-        <Y>145</Y>
+        <X>193</X>
+        <Y>140</Y>
       </Position>
       <Alignment>
         <TopLeft>true</TopLeft>
@@ -917,17 +917,17 @@
     <ScalarLabelDef>
       <ControlId></ControlId>
       <Position>
-        <X>172</X>
-        <Y>144</Y>
+        <X>245</X>
+        <Y>135</Y>
       </Position>
       <Alignment>
         <TopLeft>true</TopLeft>
       </Alignment>
-      <FontName>funk_d19</FontName>
+      <FontName>funk_d26</FontName>
       <Adapter>group_health6</Adapter>
       <ColorAdapter></ColorAdapter>
-      <Width>36</Width>
-      <Height>26</Height>
+      <Width>50</Width>
+      <Height>34</Height>
       <MaxCharacters>999</MaxCharacters>
       <Color>
         <R>244</R>
@@ -944,8 +944,8 @@
     <LabelDef>
       <ControlId>1007</ControlId>
       <Position>
-        <X>226</X>
-        <Y>144</Y>
+        <X>313</X>
+        <Y>137</Y>
       </Position>
       <Alignment>
         <TopLeft>true</TopLeft>
@@ -956,11 +956,11 @@
         <B>234</B>
         <A>255</A>
       </Color>
-      <FontName>funk_m16</FontName>
-      <Width>120</Width>
-      <Height>24</Height>
+      <FontName>funk_m20</FontName>
+      <Width>170</Width>
+      <Height>29</Height>
       <ColorAdapter>group_color7</ColorAdapter>
-      <MaxCharacters>12</MaxCharacters>
+      <MaxCharacters>16</MaxCharacters>
       <Adapter>group_name7</Adapter>
       <Data></Data>
       <EndAligned>false</EndAligned>
@@ -969,8 +969,8 @@
     <LabelDef>
       <ControlId></ControlId>
       <Position>
-        <X>351</X>
-        <Y>146</Y>
+        <X>503</X>
+        <Y>142</Y>
       </Position>
       <Alignment>
         <TopLeft>true</TopLeft>
@@ -993,8 +993,8 @@
     <StatusIconDef>
       <ControlId></ControlId>
       <Position>
-        <X>343</X>
-        <Y>145</Y>
+        <X>495</X>
+        <Y>140</Y>
       </Position>
       <Alignment>
         <TopLeft>true</TopLeft>
@@ -1005,17 +1005,17 @@
     <ScalarLabelDef>
       <ControlId></ControlId>
       <Position>
-        <X>389</X>
-        <Y>144</Y>
+        <X>547</X>
+        <Y>135</Y>
       </Position>
       <Alignment>
         <TopLeft>true</TopLeft>
       </Alignment>
-      <FontName>funk_d19</FontName>
+      <FontName>funk_d26</FontName>
       <Adapter>group_health7</Adapter>
       <ColorAdapter></ColorAdapter>
-      <Width>36</Width>
-      <Height>26</Height>
+      <Width>50</Width>
+      <Height>34</Height>
       <MaxCharacters>999</MaxCharacters>
       <Color>
         <R>244</R>
@@ -1036,78 +1036,78 @@
       </Position>
       <Label>grouptarget0</Label>
       <OnClickEvent>SelectGroupMember0</OnClickEvent>
-      <Width>217</Width>
-      <Height>46</Height>
+      <Width>302</Width>
+      <Height>44</Height>
     </InvisibleButtonDef>
     <InvisibleButtonDef>
       <Position>
-        <X>218</X>
+        <X>303</X>
         <Y>0</Y>
       </Position>
       <Label>grouptarget1</Label>
       <OnClickEvent>SelectGroupMember1</OnClickEvent>
-      <Width>217</Width>
-      <Height>46</Height>
+      <Width>302</Width>
+      <Height>44</Height>
     </InvisibleButtonDef>
     <InvisibleButtonDef>
       <Position>
         <X>1</X>
-        <Y>46</Y>
+        <Y>44</Y>
       </Position>
       <Label>grouptarget2</Label>
       <OnClickEvent>SelectGroupMember2</OnClickEvent>
-      <Width>217</Width>
-      <Height>46</Height>
+      <Width>302</Width>
+      <Height>44</Height>
     </InvisibleButtonDef>
     <InvisibleButtonDef>
       <Position>
-        <X>218</X>
-        <Y>46</Y>
+        <X>303</X>
+        <Y>44</Y>
       </Position>
       <Label>grouptarget3</Label>
       <OnClickEvent>SelectGroupMember3</OnClickEvent>
-      <Width>217</Width>
-      <Height>46</Height>
+      <Width>302</Width>
+      <Height>44</Height>
     </InvisibleButtonDef>
     <InvisibleButtonDef>
       <Position>
         <X>1</X>
-        <Y>92</Y>
+        <Y>88</Y>
       </Position>
       <Label>grouptarget4</Label>
       <OnClickEvent>SelectGroupMember4</OnClickEvent>
-      <Width>217</Width>
-      <Height>46</Height>
+      <Width>302</Width>
+      <Height>44</Height>
     </InvisibleButtonDef>
     <InvisibleButtonDef>
       <Position>
-        <X>218</X>
-        <Y>92</Y>
+        <X>303</X>
+        <Y>88</Y>
       </Position>
       <Label>grouptarget5</Label>
       <OnClickEvent>SelectGroupMember5</OnClickEvent>
-      <Width>217</Width>
-      <Height>46</Height>
+      <Width>302</Width>
+      <Height>44</Height>
     </InvisibleButtonDef>
     <InvisibleButtonDef>
       <Position>
         <X>1</X>
-        <Y>138</Y>
+        <Y>132</Y>
       </Position>
       <Label>grouptarget6</Label>
       <OnClickEvent>SelectGroupMember6</OnClickEvent>
-      <Width>217</Width>
-      <Height>46</Height>
+      <Width>302</Width>
+      <Height>44</Height>
     </InvisibleButtonDef>
     <InvisibleButtonDef>
       <Position>
-        <X>218</X>
-        <Y>138</Y>
+        <X>303</X>
+        <Y>132</Y>
       </Position>
       <Label>grouptarget7</Label>
       <OnClickEvent>SelectGroupMember7</OnClickEvent>
-      <Width>217</Width>
-      <Height>46</Height>
+      <Width>302</Width>
+      <Height>44</Height>
     </InvisibleButtonDef>
   </WindowTemplate>
 </Root_Element>

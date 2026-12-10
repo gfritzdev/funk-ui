@@ -38,23 +38,23 @@
       <TextureName>funk</TextureName>
       <Normal>
         <X>498</X>
-        <Y>352</Y>
+        <Y>350</Y>
       </Normal>
       <Pressed>
         <X>601</X>
-        <Y>352</Y>
+        <Y>350</Y>
       </Pressed>
       <NormalHighlit>
         <X>704</X>
-        <Y>352</Y>
+        <Y>350</Y>
       </NormalHighlit>
       <PressedHighlit>
         <X>807</X>
-        <Y>352</Y>
+        <Y>350</Y>
       </PressedHighlit>
       <Disabled>
         <X>910</X>
-        <Y>352</Y>
+        <Y>350</Y>
       </Disabled>
     </Texture>
   </ButtonTemplate>

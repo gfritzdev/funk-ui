@@ -11,15 +11,15 @@
       <TextureName>funk</TextureName>
       <Top>
         <X>653</X>
-        <Y>329</Y>
+        <Y>327</Y>
       </Top>
       <Repeat>
         <X>653</X>
-        <Y>330</Y>
+        <Y>328</Y>
       </Repeat>
       <Bottom>
         <X>653</X>
-        <Y>348</Y>
+        <Y>346</Y>
       </Bottom>
     </Texture>
   </VerticalResizeImageTemplate>

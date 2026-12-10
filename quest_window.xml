@@ -9,7 +9,7 @@
     </Size>
     <TopLeft>
       <X>642</X>
-      <Y>448</Y>
+      <Y>446</Y>
     </TopLeft>
     <TextureName>funk</TextureName>
   </ImageAreaTemplate>
@@ -22,7 +22,7 @@
     </Size>
     <TopLeft>
       <X>380</X>
-      <Y>448</Y>
+      <Y>446</Y>
     </TopLeft>
     <TextureName>funk</TextureName>
   </ImageAreaTemplate>
@@ -35,7 +35,7 @@
     </Size>
     <TopLeft>
       <X>380</X>
-      <Y>329</Y>
+      <Y>327</Y>
     </TopLeft>
     <TextureName>funk</TextureName>
   </ImageAreaTemplate>
