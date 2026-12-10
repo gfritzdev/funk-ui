@@ -50,7 +50,8 @@ rules the owner has set. Add new verified facts here when you learn them.
   position. Each window's `ChatColorsN`, `SystemMessagesN`, `ChatChannelsN` and `IgnoreChatScrollingN` lines in
   `[Chat]` are numbered with it and must be renumbered with it. One window must be named exactly `Main`, or
   the client makes a new one. Padding the other names with spaces makes their tabs wider and easier to hit.
-  Chat text sizes above 15 work (17 tested).
+  Chat text sizes above 15 work (17 tested). The layout tools make any missing tab of `TABS` (install.py) and
+  move existing ones to their pane; `$home` is reserved in PowerShell, so don't name a variable that.
 - **Chat tabs** take clicks on their stock 18 px height only (suspected: tabs drawn 24 tall missed clicks).
 - **Map markers:** the client turns your own marker (control 1004) to your heading; a larger custom arrow
   came out pointing the wrong way, so it keeps the stock art. Group markers 1100-1107 each take their own

@@ -85,7 +85,7 @@ def panel(lines, key):
     return None
 
 
-LAYOUT = 17                         # bump when window sizes change enough that saved positions no longer fit
+LAYOUT = 18                         # bump when window sizes change enough that saved positions no longer fit
 COLUMN, PANE, GAP = 375, 600, 2     # the centre column (as wide as the client's quickbar), a side pane, the space between
 BAR_W = COLUMN - 8
 VITALS, VITALS_BAR_X = (BAR_W + 24, 82), 12          # its plate starts 8px in and 12px down, and is 70px tall
@@ -103,6 +103,17 @@ DEATHS_SHARE = 0.4                  # of the right-hand pane, the deaths feed's 
 QUICKBAR_W, QUICK_PITCH = 375, 42   # the quickbar picture; bars stack flush
 CHAT_FONT = (13, 15)                # chat text: the client's default size, and the size the cluster's windows are given instead
 FOOT = 8                            # a quickbar's window is 50 tall and the client keeps all of it on screen: its picture ends this far up
+# The chat tabs every character gets, besides Main, in the pane they belong to; a window by any of the other names
+# counts as the tab and keeps its own settings.  New ones listen to these channels (indices into ChatChannelsN:
+# the client's chat types) and system messages, and the last value says whether they ignore scrolling back.
+TABS = (('DMs', ('dms', 'dm', 'tells'), 'chat', (0, 2, 15), (), 0),
+        ('Guild', ('guild',), 'chat', (0, 4, 15), (), 1),
+        ('Alliance', ('alliance',), 'chat', (0, 11, 15), (), 1),
+        ('Combat', ('combat',), 'combat', (0, 15, 17, 18, 19, 21, 24, 28, 30, 31), (1, 2, 3, 5, 8, 12, 14, 15), 1),
+        ('Loot', ('loot',), 'combat', (0, 15, 26), (10,), 1),
+        ('XP/RP', ('xp/rp', 'rps', 'xp', 'rp'), 'combat', (0, 8, 15, 28), (12,), 1),
+        ('Deaths', DEATHS, 'deaths', (0, 15, 21, 22, 32, 33, 34), (5, 6), 0))
+TAB_PAD = '  '                      # around every name but Main (which must stay exactly that): wider tabs, easier to hit
 SHARED = ('panels', 'chat')         # the sections of a character file that make up the layout
 SOURCE_NOTE = 'funk-layout-source.txt'   # in the settings folder: the character whose layout the others take
 
@@ -251,73 +262,106 @@ def place_chat(lines, spots):
     """Main and its tabs take the chat pane; Combat and whatever is tabbed in with it take the top of the pane on the
     right, and the RvR deaths feed (a window called DBs, Deaths or RvR, tabbed anywhere) its own window under them.
     A window the player keeps somewhere else is left alone.  Text smaller than the client's large size grows to it.
+    Any tab of TABS the character lacks is made, taking Main's colours, text size and strength; names but Main's
+    are padded so their tabs are wider.
 
     The client hangs every tab on the nearest window listed before it, so the windows are put in that order:
     Main and its tabs, anything else, Combat and its tabs, the deaths feed last.  A window's settings in [Chat]
-    are numbered with it and move along."""
+    are numbered with it and move along: the chat lines are written anew where the first of them stood."""
     rows = {}
     for i, line in enumerate(lines):
         m = re.match(r'\s*ChatWindow(\d+)=(.*)$', line)
         if m:
             f = m.group(2).split(',')
-            if len(f) >= 5 and all(v.lstrip('-').isdigit() for v in f[1:5]):
+            if len(f) >= 11 and all(v.lstrip('-').isdigit() for v in f[1:5]):
                 rows[int(m.group(1))] = (i, f)
     if 0 not in rows:
         return False
+    settings, key_lines = {}, []
+    for i, line in enumerate(lines):
+        m = re.match(r'\s*(%s)(\d+)=(.*)$' % '|'.join(CHAT_KEYS), line)
+        if m:
+            key_lines.append(i)
+            settings.setdefault(int(m.group(2)), {})[m.group(1)] = m.group(3)
     # A window is a head (its 11th field is 1) followed by its tabs.  Tabs keep stale corners in the file once the
     # window is dragged in game, so the grouping goes by order, never by position.
     groups = []
     for n, (i, f) in sorted(rows.items()):
-        if not groups or (len(f) >= 11 and f[10] == '1'):
+        if not groups or f[10] == '1':
             groups.append([])
-        groups[-1].append((n, f))
-    is_deaths = lambda f: f[0].strip().lower() in DEATHS
+        groups[-1].append((f, settings.get(n, {})))
+    name = lambda f: f[0].strip().lower()
+    home = {a: pane for tab, aliases, pane, *_ in TABS for a in aliases}     # a standard tab goes to its pane, from anywhere
     first, rest, right, feed = [], [], [], []
+    parts, seen = {'chat': first, 'combat': right, 'deaths': feed}, set()
     for k, members in enumerate(groups):
-        head = members[0][1][0].strip().lower()
-        if k == 0:
-            target, rect = first, spots['chat']
-        elif head == 'combat':
-            target, rect = right, spots['combat']
-        elif is_deaths(members[0][1]) and not feed:
-            target, rect = feed, spots['deaths']
-        else:
-            target, rect = rest, None
-        for j, (n, f) in enumerate(members):
-            if is_deaths(f) and target is not feed and not feed:
-                feed.append((n, f, spots['deaths'], True))      # a deaths tab leaves its window for its own
+        head = name(members[0][0])
+        group = first if k == 0 else right if head == 'combat' else feed if head in DEATHS else rest
+        for j, (f, st) in enumerate(members):
+            pane = home.get(name(f)) if (k, j) != (0, 0) else 'chat'
+            tab = next((t[0] for t in TABS if name(f) in t[1]), name(f))
+            if pane and tab not in seen:
+                seen.add(tab)
+                parts[pane].append([f, st, pane])
             else:
-                target.append((n, f, rect, target is feed and j == 0))
-    order = first + rest + right + feed[:1] + feed[1:]
-    out = {}
-    for new_n, (n, f, rect, alone) in enumerate(order):
+                pane = next((p for p, part in parts.items() if part is group), None)
+                group.append([f, st, pane])
+    have = {name(e[0]) for part in (first, rest, right, feed) for e in part}
+    main_f, main_st = first[0][0], first[0][1]
+    for tab, aliases, pane, channels, system, scroll in TABS:
+        if any(a in have for a in aliases):
+            continue
+        f = [tab] + list(main_f[1:8]) + ['0', '0', '0'] + list(main_f[11:])
+        st = {}
+        if 'ChatColors' in main_st:
+            st['ChatColors'] = main_st['ChatColors']
+        for key, on, size in (('SystemMessages', system, 16), ('ChatChannels', channels, 65)):
+            n = len(main_st[key].split(',')) if key in main_st else size
+            st[key] = ','.join('1' if c in on else '0' for c in range(n))
+        st['IgnoreChatScrolling'] = str(scroll)
+        parts[pane].append([f, st, pane])
+        have.add(tab.lower())
+    right.sort(key=lambda e: name(e[0]) != 'combat')       # Combat heads its pane
+    for part in (first, right, feed):                      # one head and one shown tab per window
+        for j, e in enumerate(part):
+            e[0] = list(e[0])
+            e[0][10] = '1' if j == 0 else '0'
+            if j and e[0][8] == '1' and any(x[0][8] == '1' for x in part[:j]):
+                e[0][8] = '0'
+        if part and not any(e[0][8] == '1' for e in part):
+            part[0][0][8] = '1'
+        if part:
+            part[0][0][9] = '0'
+    order = first + rest + right + feed
+    rect = {'chat': spots['chat'], 'combat': spots['combat'], 'deaths': spots['deaths']}
+    windows, chat = [], []
+    for n, (f, st, pane) in enumerate(order):
         g = list(f)
-        if rect:
-            g[1:5] = [str(v) for v in rect]
-            if len(g) >= 8 and g[7].isdigit() and int(g[7]) < CHAT_FONT[1]:
+        g[0] = 'Main' if name(g) == 'main' else TAB_PAD + g[0].strip() + TAB_PAD
+        if pane:
+            g[1:5] = [str(v) for v in rect[pane]]
+            if g[7].isdigit() and int(g[7]) < CHAT_FONT[1]:
                 g[7] = str(CHAT_FONT[1])
-            if alone and len(g) >= 11:
-                g[8:11] = ['1', '0', '1']
-        out[new_n] = (n, g)
-    renumber = {n: new_n for new_n, (n, _) in out.items()}
-    changed = False
-    for new_n, (n, g) in out.items():
-        line = f'ChatWindow{new_n}=' + ','.join(g)
-        i = rows[sorted(rows)[new_n]][0]                 # the ChatWindow lines keep their places in the file, in the new order
-        if lines[i] != line:
-            lines[i], changed = line, True
-    if any(n != new_n for n, new_n in renumber.items()):
-        settings = {}
-        for i, line in enumerate(lines):
-            m = re.match(r'\s*(%s)(\d+)=(.*)$' % '|'.join(CHAT_KEYS), line)
-            if m and int(m.group(2)) in renumber:
-                settings.setdefault(int(m.group(2)), {})[m.group(1)] = (i, m.group(3))
-        values = {(k, renumber[n]): v for n, d in settings.items() for k, (i, v) in d.items()}
-        slots = sorted(i for d in settings.values() for i, v in d.values())
-        keys = sorted(values, key=lambda kv: (kv[1], CHAT_KEYS.index(kv[0])))
-        for i, (k, n) in zip(slots, keys):
-            lines[i] = f'{k}{n}={values[(k, n)]}'
-    return changed
+        windows.append(f'ChatWindow{n}=' + ','.join(g))
+        chat += [f'{key}{n}={st[key]}' for key in CHAT_KEYS if key in st]
+    old = list(lines)
+    at_w, at_c = min(i for i, f in rows.values()), (key_lines[0] if key_lines else None)
+    drop = {i for i, f in rows.values()} | set(key_lines)
+    out = []
+    for i, line in enumerate(old):
+        if i == at_w:
+            out += windows
+        if i == at_c:
+            out += chat
+        if i not in drop:
+            out.append(line)
+            if at_c is None and line.strip().lower() == '[chat]':
+                out += chat
+                at_c = -1
+    if at_c is None:
+        out += ['[Chat]'] + chat
+    lines[:] = out
+    return lines != old
 
 
 def place_cluster(lines, sw, sh, bars=None):
@@ -541,6 +585,8 @@ def layout(settings_dirs, dry, have=0, bars=None):
             if have < 17 or bars:                   # the block under the character, cut to the quickbar (17: stats moved into the column, deaths feed)
                 changed.append(place_cluster(lines, sw, sh, bars))
             else:
+                if have < 18:                      # the chat tabs: any missing are made, names padded
+                    changed.append(place_chat(lines, cluster(sw, sh, max(1, open_bars(lines)))))
                 if have < 13:                      # the pet became a bar as wide as the column: it stands on top of it
                     spot = cluster(sw, sh, max(1, open_bars(lines)))['MiniPet']
                     changed += [move_panel(lines, 'MiniPet', *spot), solid(lines, 'MiniPet')]

@@ -109,10 +109,11 @@ Both ask for the number of action bars. On Linux and macOS, `python3 layout.py -
   stays where your old interface had it.
 - **The layout tool needs a game resolution at least 1547 pixels wide.** The skin works at any resolution; on a
   narrower one, drag the windows where you want them.
-- **Combat log.** The top of the right-hand pane is for a chat window named `Combat`. If you have none, make one
-  in game, log out, and run the layout tool again; it is put in its place. Tabs you add to it stay with it.
-- **RvR deaths.** A chat window or tab named `DBs`, `Deaths` or `RvR` gets its own window under the combat log.
-  `/killspam pvp` or `/killspam zone` sets how many deaths it shows.
+- **Chat tabs.** The layout tool sets up Main with `DMs`, `Guild` and `Alliance` tabs; `Combat` with `Loot` and
+  `XP/RP` tabs on the right; and a `Deaths` window under it for RvR deaths (`/killspam pvp` or `/killspam zone`
+  sets how many it shows). Any of these you already have keeps its channels and just moves to its place (`DBs`
+  or `RvR` count as the deaths window, `RPs` as XP/RP); missing ones are made. Tabs of your own stay where they
+  are. Delete one in game and the next layout run brings it back.
 - **Chat text size** is the client's own setting: right-click a chat window and pick a font size. The layout
   tool raises anything smaller than 15 to 15.
 - **More or fewer action bars.** Show or hide them in game (`/quickbar 2 1` shows the second, `/quickbar 2 0`
