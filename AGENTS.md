@@ -57,6 +57,12 @@ rules the owner has set. Add new verified facts here when you learn them.
   came out pointing the wrong way, so it keeps the stock art. Group markers 1100-1107 each take their own
   template, which is how they show slot numbers. The character window (paperdoll and bag) is the legacy
   `Stats` panel, fixed at 192 x 448.
+- **Item and spell tooltips are drawn by the client itself:** a see-through dark quad with text in the chat
+  TrueType face (`chat_small`, which is Inter here). No template reaches them; `tool_tip_background` only dresses
+  tooltip-style panels that windows draw from XML (channel picker, context menus).
+- **Fonts:** every bitmap font is cut from the two open faces in `fonts/` (Inter for text, Barlow Condensed for
+  numbers, captions and button labels). Never render from the client's own Myriad or Minion files: the repository
+  is public and those are not openly licensed.
 - The client never reloads the skin while you are in the world. Test a change by
   restarting the client (the loop below).
 
@@ -83,6 +89,9 @@ Group grid (`minigroup_window.xml`, `Hud.group`):
   big and bold.
 - Resource colours: health red, endurance green, power yellow. The target's name uses its
   con colour (grey to purple).
+- One window style, cut from the bottom block: the chat panes' glass, a dark header strip with a hairline under
+  the title, the thin violet edge, 2px corners. One accent, teal (`#2fd6b5`): selections, pressed buttons, ticks,
+  the tab in front. Text sizes: 12, 13, 15 and 16 px Inter in stock windows; Barlow Condensed for baked labels.
 - Upright, plain rectangular bars: no slant (`LEAN = 0`) and no tick marks or notches.
 - Compass: a horizontal heading tape at the top edge, never a circular dial.
 - "Psychedelic" means colour running through the skin (spectrum edges, gradient

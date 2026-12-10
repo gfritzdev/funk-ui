@@ -14,10 +14,7 @@ import os
 import xml.etree.ElementTree as ET
 
 from . import chrome, fonts
-from .atlas import SPECTRUM, Block, box, iris, retarget
-
-# the condensed face of every number and label: Barlow Condensed (SIL Open Font License), so the skin can be shared
-HEAD = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'fonts', 'barlow-condensed', 'BarlowCondensed-SemiBold.ttf')
+from .atlas import HEAD, INTER, SPECTRUM, Block, box, faces, iris, retarget
 
 # ---- palette ----
 INK = '#0d0b14'
@@ -47,8 +44,8 @@ FONTS = {   # tracking is net of the 2px every cell gains for the outline
     'funk_d19': ('din', 19, 26, 18, -2.0, False),
     'funk_d19u': ('din', 19, 26, 18, -1.2, True),
     'funk_d26': ('din', 26, 34, 25, -2.0, False),
-    'funk_m16': ('myriad', 16, 24, 16, -1.5, False),
-    'funk_m20': ('myriad', 20, 29, 20, -1.5, False),
+    'funk_m16': ('inter', 16, 24, 16, -1.5, False),
+    'funk_m20': ('inter', 20, 29, 20, -1.5, False),
 }
 # figures in fixed cells with air before each: a number set flush right then has room, in a known place, for a
 # decimal point the client cannot write itself (see Hud.exp)
@@ -59,7 +56,7 @@ CON_W, CON_H = (16 if LEAN else 6), (26 if LEAN else 36)                        
 
 def font_specs():
     specs = [({'name': n, 'px': px, 'cell_h': ch, 'baseline': bl, 'size': 512, 'track': tr, 'pad': 2, 'ox': 1, 'gap': 3,
-               'shadow': RING, 'upper': up, 'weight': 'normal', 'digits': DIGITS.get(n)}, face)
+               'shadow': RING, 'upper': up, 'weight': '600' if face == 'inter' else 'normal', 'digits': DIGITS.get(n)}, face)
              for n, (face, px, ch, bl, tr, up) in FONTS.items()]
     # a "font" whose every glyph is a leaning slab: a label drawn with it takes the label's colour adapter, so the
     # client's own con colour (grey to purple) can tint a piece of art
@@ -94,10 +91,10 @@ class Page:
             x += b.w + PAD
             shelf = max(shelf, b.h)
 
-    def render(self, work_dir, myriad):
+    def render(self, work_dir):
         body = ''.join(b.painter(b) for b in self.blocks)
         html = ('<!doctype html><html><head><meta charset="utf-8"><style>'
-                f'@font-face{{font-family:D;src:url("file://{HEAD}")}}@font-face{{font-family:F;src:url("file://{myriad}")}}'
+                f'{faces()}'
                 'html,body{margin:0;background:transparent}div,svg{position:absolute;box-sizing:border-box}'
                 f'</style></head><body style="width:{self.w}px;height:{self.h}px;position:relative;overflow:hidden">{body}</body></html>')
         path = os.path.join(work_dir, f'page_{self.name}.html')
@@ -266,8 +263,8 @@ def pad_art(state, x, y, w, label, col):
 
 
 class Hud:
-    def __init__(self, font_dir, myriad):
-        self.font_dir, self.myriad = font_dir, myriad
+    def __init__(self, font_dir):
+        self.font_dir = font_dir
         self.templates = ET.Element('Root_Element', {'ID': 'DAOCUi'})
         self.pages = {
             'bars': Page('funk_hud', 'hud.tga', 1024, 1024),
@@ -616,7 +613,7 @@ class Hud:
         for p in self.pages.values():
             p.pack()
             retarget(p.blocks, p.name)
-            img = p.render(work_dir, self.myriad)
+            img = p.render(work_dir)
             write_tga(os.path.join(out_dir, p.file), img)
             write_png(os.path.join(work_dir, f'page_{p.name}.png'), img)
         return [(p.name, f'custom/funk/{p.file}') for p in self.pages.values()]

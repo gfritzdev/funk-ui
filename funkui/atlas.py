@@ -9,30 +9,42 @@ import re
 
 from . import chrome
 
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+# the skin's two faces, both under the SIL Open Font License: Inter for running text, Barlow Condensed for numbers,
+# captions and button labels (the vitals' face)
+INTER = os.path.join(ROOT, 'fonts', 'inter', 'Inter-Variable.ttf')
+HEAD = os.path.join(ROOT, 'fonts', 'barlow-condensed', 'BarlowCondensed-SemiBold.ttf')
+
+
+def faces():
+    """CSS that gives a page F (Inter, any weight from its variable axis) and D (Barlow Condensed)."""
+    return (f'@font-face{{font-family:F;src:url("file://{INTER}");font-weight:100 900}}'
+            f'@font-face{{font-family:D;src:url("file://{HEAD}")}}')
+
+
 PAGES = {'page1', 'page2', 'page3', 'page4', 'page4b', 'frames_win', 'navigation'}
 ATLAS_NAME = 'funk'
 ATLAS_SIZE = 1024
 PAD = 3
 
 # palette
-PANEL = 'rgba(13,11,20,.94)'
+PANEL = 'rgba(11,10,17,.94)'                 # the chat panes' glass, a little denser so text over the world stays readable
 PANEL_EDGE = 'rgba(255,255,255,.07)'
-TIP = 'rgba(10,9,16,.97)'
+TIP = 'rgba(9,8,14,.98)'
 INSET = 'rgba(255,255,255,.035)'
 INSET_EDGE = 'rgba(255,255,255,.09)'
-ACCENT = '#ffc83d'
-ACCENT_SOFT = 'rgba(255,200,61,.26)'
+ACCENT = '#2fd6b5'                                  # the one accent: teal, as on the map's group badges
+ACCENT_SOFT = 'rgba(47,214,181,.26)'
 TEXT = '#e8eaee'
 MUTED = 'rgba(255,255,255,.55)'
 FAINT = 'rgba(255,255,255,.2)'
 TRACK = 'rgba(0,0,0,.6)'
 BAR = {'red': '#e3342f', 'green': '#33bd5c', 'yellow': '#f2c21a', 'blue': '#3d8bff'}
-ECHO = ('#ffc83d', '#ff5d5d', '#b07cff', '#3fc8ff')          # the wordmark's four echoes: the mark in every window's corner
 BTN = {  # fill, edge, glyph colour: the same flat pad as the Funk menu's buttons
     'Normal': ('#221e2f', 'rgba(255,255,255,.13)', MUTED),
     'NormalHighlit': ('#332e47', 'rgba(255,255,255,.34)', '#fff'),
-    'Pressed': ('#57471f', 'rgba(255,200,61,.85)', ACCENT),
-    'PressedHighlit': ('#6e5820', ACCENT, ACCENT),
+    'Pressed': ('#173f39', 'rgba(47,214,181,.85)', ACCENT),
+    'PressedHighlit': ('#1d5149', ACCENT, ACCENT),
     'Disabled': ('rgba(255,255,255,.03)', 'rgba(255,255,255,.07)', 'rgba(255,255,255,.22)'),
 }
 ROUND = 'border-radius:3px;'
@@ -198,9 +210,11 @@ def svg(x, y, w, h, body, stroke, sw=1.4, fill='none'):
             f'stroke="{stroke}" stroke-width="{sw}" stroke-linecap="round" stroke-linejoin="round">{body}</svg>')
 
 
-def text(x, y, w, h, s, size, color=TEXT, weight=600, spacing='.06em', align='center'):
+def text(x, y, w, h, s, size, color=TEXT, weight=600, spacing='.06em', align='center', face='F'):
+    if face == 'D':
+        weight = 'normal'
     return (f'<div style="left:{x}px;top:{y}px;width:{w}px;height:{h}px;display:flex;align-items:center;'
-            f'justify-content:{align};font:{weight} {size}px F;letter-spacing:{spacing};color:{color};'
+            f'justify-content:{align};font:{weight} {size}px {face};letter-spacing:{spacing};color:{color};'
             f'white-space:nowrap">{s}</div>')
 
 
@@ -233,25 +247,19 @@ def paint(b):
         if n == 'chat_int':                                                       # the chat panel itself is funk_chat_bg, behind the whole window
             return box(X, Y, W, H, 'rgba(0,0,0,0)')
         if n == 'selection_box':
-            return box(X, Y, W, H, 'rgba(255,200,61,.10)', 'rgba(255,200,61,.9)')
-        if n == 'tool_tip_background':
-            return box(X, Y, W, H, TIP, 'rgba(255,255,255,.16)')
-        if n == 'menu_background_noresize':
-            return box(X, Y, W, H, TIP, 'rgba(255,255,255,.12)')
-        top, corner = b.piece('TopMiddle'), b.piece('TopLeft')
+            return box(X, Y, W, H, 'rgba(47,214,181,.10)', 'rgba(47,214,181,.9)')
+        if n in ('tool_tip_background', 'menu_background_noresize'):          # tooltips and pop-up menus: solid glass, the violet hairline
+            return box(X, Y, W, H, TIP, None, 'border-radius:2px;') + iris(X, Y, W, H, 2, .62)
+        # every window is cut from the bottom block's glass: the chat panes' plate, a dark header strip with a hairline
+        # under it where the title sits, the violet hairline round the edge, nearly square corners
+        top = b.piece('TopMiddle')
         th = top[4] if top else 0
-        cw = min(corner[3], corner[4]) if corner else 0
-        r = 6 if cw >= 16 else 3 if cw >= 8 else 0
         inner = ''
-        if th >= 18 and 'notitle' not in n and n != 'normal_bg':                 # a quiet header band behind the title
+        if th >= 18 and 'notitle' not in n and n != 'normal_bg':
             band = min(24, th - 2)
-            inner += box(0, 0, W, band, 'rgba(176,124,255,.16)')   # one flat violet tint, so a tiled title stays seamless
-            inner += box(0, band, W, 1, 'rgba(255,255,255,.07)')
-        if th >= 5 and cw >= 8:                                                   # the four-colour Funk tab in the corner
-            seg = max(3, min(9, (corner[3] - 4) // 4))
-            inner += ''.join(box(seg * i, 0, seg, 3, c) for i, c in enumerate(ECHO))
-        return (f'<div style="left:{X}px;top:{Y}px;width:{W}px;height:{H}px;background:{PANEL};border-radius:{r}px;overflow:hidden">{inner}</div>'
-                + iris(X, Y, W, H, r, .62))
+            inner += box(0, 0, W, band, 'rgba(6,5,10,.62)') + box(0, band, W, 1, 'rgba(255,255,255,.10)')
+        return (f'<div style="left:{X}px;top:{Y}px;width:{W}px;height:{H}px;background:{PANEL};border-radius:2px;overflow:hidden">{inner}</div>'
+                + iris(X, Y, W, H, 2, .62))
 
     # ---- bars
     m = re.match(r'(red|green|yellow|blue)(\d?)_(full|back)', n)
@@ -274,7 +282,7 @@ def paint(b):
         if n == 'tab_button_highlit':                                             # ...and the one in front (or under the pointer) a solid gold block
             return box(X, Y + 2, W, H - 2, ACCENT, None, 'border-radius:3px 3px 0 0;')
         if n == 'context_hr_image_highlit':
-            return box(X - 1, Y, W + 2, H, 'rgba(255,200,61,.22)')
+            return box(X - 1, Y, W + 2, H, 'rgba(47,214,181,.22)')
         if n == 'context_hr_image_divider':
             return box(X - 1, Y, W + 2, H, 'rgba(255,255,255,.10)')
         if n == 'dialog_inset':
@@ -284,7 +292,7 @@ def paint(b):
         if n == 'listbox_row_bg':
             return box(X - 1, Y, W + 2, H, 'rgba(255,255,255,.025)')
         if n == 'listbox_selected_bg':
-            return box(X - 1, Y, W + 2, H, 'rgba(255,200,61,.20)')
+            return box(X - 1, Y, W + 2, H, 'rgba(47,214,181,.20)')
         if n == 'paperdoll_back':
             return box(X, Y, W, H, INSET, INSET_EDGE)
         if n == 'red_back_thick':
@@ -313,7 +321,7 @@ def paint(b):
     # ---- buttons, check boxes, menus
     if b.layout == 'states':
         if b.kind == 'Menu' or n == 'combo_label':
-            each_state(lambda p, x, y, w, h: box(x, y, w, h, 'rgba(255,200,61,.20)' if p in ('Highlit', 'Pressed', 'PressedHighlit') else INSET,
+            each_state(lambda p, x, y, w, h: box(x, y, w, h, 'rgba(47,214,181,.20)' if p in ('Highlit', 'Pressed', 'PressedHighlit') else INSET,
                                                  INSET_EDGE if n == 'combo_label' else None))
             return ''.join(out)
         if n in ('window_close', 'window_move', 'window_minimize') or n.startswith('resize_'):
@@ -358,7 +366,7 @@ def paint(b):
                 o = box(x, y, w, h, ACCENT if on else ('rgba(255,255,255,.12)' if hot else 'rgba(255,255,255,.05)'), None, ROUND)
                 body = icons.get(n)
                 if not body:
-                    return o + text(x, y, w, h, n[:4].upper(), 8.5, '#14101e' if on else TEXT, 600, '.04em')
+                    return o + text(x, y, w, h, n[:4].upper(), 11, '#14101e' if on else TEXT, 600, '.04em', face='D')
                 ink = '#14101e' if on else ('#ffffff' if hot else 'rgba(232,234,238,.78)')
                 return o + (f'<svg style="left:{x + (w - 16) // 2}px;top:{y + (h - 16) // 2}px" width="16" height="16" viewBox="0 0 16 16" fill="none" '
                             f'stroke="{ink}" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">{body}</svg>')
@@ -371,7 +379,7 @@ def paint(b):
                 on = p.startswith('Pressed')
                 hi = 'Highlit' in p
                 o = box(bx, by, s, s, ACCENT_SOFT if on else 'rgba(255,255,255,.05)',
-                        'rgba(255,200,61,.9)' if on else ('rgba(255,255,255,.45)' if hi else 'rgba(255,255,255,.24)'))
+                        'rgba(47,214,181,.9)' if on else ('rgba(255,255,255,.45)' if hi else 'rgba(255,255,255,.24)'))
                 if on:
                     o += svg(bx, by, s, s, '<path d="M3 6.2l2.2 2.2L9 3.8"/>', ACCENT, 1.5)
                 return o
@@ -383,7 +391,7 @@ def paint(b):
         if n == 'button_bag':
             def bag(p, x, y, w, h):
                 on = p.startswith('Pressed')
-                return box(x + 1, y + 1, w - 2, h - 2, ACCENT_SOFT if on else 'rgba(255,255,255,.06)', 'rgba(255,200,61,.9)' if on else 'rgba(255,255,255,.2)')
+                return box(x + 1, y + 1, w - 2, h - 2, ACCENT_SOFT if on else 'rgba(255,255,255,.06)', 'rgba(47,214,181,.9)' if on else 'rgba(255,255,255,.2)')
             each_state(bag)
             return ''.join(out)
         if n == 'color_button':
@@ -436,13 +444,13 @@ def paint(b):
         return f'<div style="left:{X + (W - d) // 2}px;top:{Y + (H - d) // 2}px;width:{d}px;height:{d}px;border-radius:50%;background:{col}"></div>'
     if n.startswith('icon_socket') or n == 'reward_frame_template':
         on = 'active' in n
-        return box(X, Y, W, H, 'rgba(255,255,255,.045)', 'rgba(255,200,61,.9)' if on else 'rgba(255,255,255,.17)')
+        return box(X, Y, W, H, 'rgba(255,255,255,.045)', 'rgba(47,214,181,.9)' if on else 'rgba(255,255,255,.17)')
     if n == 'stats_index_background':
         return box(X, Y, W, H, PANEL, PANEL_EDGE)
     if n == 'quest_title':
-        return text(X, Y, W, H, 'QUEST JOURNAL', 11, TEXT, 600, '.14em')
+        return text(X, Y, W, H, 'QUEST JOURNAL', 14, TEXT, 600, '.10em', face='D')
     if n == 'master_title':
-        return text(X, Y, W, H, 'MASTER', 11, TEXT, 600, '.14em')
+        return text(X, Y, W, H, 'MASTER', 14, TEXT, 600, '.10em', face='D')
     if n in ('quest_title_left', 'quest_title_right'):
         return ''
     if n == 'hslider_indicator' or n == 'vslider_indicator':
@@ -456,9 +464,9 @@ def paint(b):
     return box(X, Y, W, H, INSET, INSET_EDGE)
 
 
-def render(blocks, font_url, work_dir, size=ATLAS_SIZE, tag='atlas'):
+def render(blocks, work_dir, size=ATLAS_SIZE, tag='atlas'):
     body = ''.join(paint(b) for b in blocks if b.w and b.h)
-    html = (f'<!doctype html><html><head><meta charset="utf-8"><style>@font-face{{font-family:F;src:url("{font_url}")}}'
+    html = (f'<!doctype html><html><head><meta charset="utf-8"><style>{faces()}'
             'html,body{margin:0;background:transparent}div,svg{position:absolute;box-sizing:border-box}'
             f'</style></head><body style="width:{size}px;height:{size}px;position:relative;overflow:hidden">{body}</body></html>')
     path = os.path.join(work_dir, tag + '.html')

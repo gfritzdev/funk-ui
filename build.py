@@ -44,9 +44,6 @@ def main():
     work = os.path.join(args.out, 'work')
     for d in (out, work, os.path.join(out, 'funk'), os.path.join(out, 'funk', 'fonts'), os.path.join(out, 'oldstyle')):
         os.makedirs(d, exist_ok=True)
-    regular = os.path.join(args.game, 'ui', 'fonts', 'myriadpro-regular.ttf')
-    semibold = os.path.join(args.game, 'ui', 'fonts', 'myriadpro-semibold.ttf')
-
     # 1. stock documents
     docs = {}
     for path in sorted(glob.glob(os.path.join(stock, '*.xml'))):
@@ -62,7 +59,7 @@ def main():
     blocks = []
     for name, root in docs.items():
         blocks += atlas.collect(root)
-    funk_hud = hud.Hud(os.path.join(out, 'funk', 'fonts'), semibold)
+    funk_hud = hud.Hud(os.path.join(out, 'funk', 'fonts'))
     for t in list(funk_hud.templates):
         docs['styles.xml'].append(t)
     for tex_name, tex_file in funk_hud.build_pages(os.path.join(out, 'funk'), work, images.write_tga, images.write_png):
@@ -71,26 +68,28 @@ def main():
         ET.SubElement(t, 'File').text = tex_file
     atlas.pack(blocks)
     atlas.retarget(blocks)
-    img = atlas.render(blocks, 'file://' + semibold, work)
+    img = atlas.render(blocks, work)
     images.write_tga(os.path.join(out, 'funk', 'atlas.tga'), img)
     images.write_png(os.path.join(work, 'atlas.png'), img)
     print(f'atlas: {len(blocks)} templates')
 
-    # 3. fonts: the stock names keep their cell height and baseline, so labels sit where they did
-    SH = [[1, 1, 'rgba(0,0,0,.95)'], [0, 1, 'rgba(0,0,0,.6)'], [1, 0, 'rgba(0,0,0,.6)'], [-1, 0, 'rgba(0,0,0,.45)'], [0, -1, 'rgba(0,0,0,.45)']]
+    # 3. fonts: the stock names keep their cell height and baseline, so labels sit where they did.  Every one is cut
+    # from Inter (SIL Open Font License) in one of four sizes: 12 small print, 13 body, 15 headings, 16 titles; 500
+    # weight for running text and 600 for labels, so they stay crisp at 3440x1440
+    small = {'size': 256, 'weight': '500', 'track': -0.2}
     font_specs = [
-        ({'name': 'arial9', 'px': 11, 'cell_h': 12, 'baseline': 9, 'size': 256}, regular),
-        ({'name': 'arial11', 'px': 12, 'cell_h': 14, 'baseline': 10, 'size': 256}, semibold),
-        ({'name': 'arial14', 'px': 15, 'cell_h': 16, 'baseline': 12, 'size': 512}, semibold),
-        ({'name': 'brit9', 'px': 11, 'cell_h': 14, 'baseline': 11, 'size': 256}, regular),
-        ({'name': 'brit9s', 'px': 11, 'cell_h': 12, 'baseline': 8, 'size': 256}, regular),
-        ({'name': 'button_small', 'px': 11, 'cell_h': 17, 'baseline': 12, 'size': 256, 'track': 0.4}, semibold),
-        ({'name': 'button_large', 'px': 12, 'cell_h': 17, 'baseline': 12, 'size': 256, 'track': 0.4}, semibold),
-        ({'name': 'title', 'px': 17, 'cell_h': 24, 'baseline': 16, 'size': 512}, semibold),
-        ({'name': 'barb10', 'px': 11, 'cell_h': 13, 'baseline': 9, 'size': 256}, regular),
+        ({'name': 'arial9', 'px': 12, 'cell_h': 12, 'baseline': 9, **small}, atlas.INTER),
+        ({'name': 'arial11', 'px': 13, 'cell_h': 14, 'baseline': 10, 'size': 256, 'weight': '600', 'track': -0.2}, atlas.INTER),
+        ({'name': 'arial14', 'px': 15, 'cell_h': 16, 'baseline': 12, 'size': 512, 'weight': '600'}, atlas.INTER),
+        ({'name': 'brit9', 'px': 12, 'cell_h': 14, 'baseline': 11, **small}, atlas.INTER),
+        ({'name': 'brit9s', 'px': 12, 'cell_h': 12, 'baseline': 8, **small}, atlas.INTER),
+        ({'name': 'button_small', 'px': 12, 'cell_h': 17, 'baseline': 12, 'size': 256, 'weight': '600', 'track': 0.2}, atlas.INTER),
+        ({'name': 'button_large', 'px': 13, 'cell_h': 17, 'baseline': 12, 'size': 256, 'weight': '600', 'track': 0.2}, atlas.INTER),
+        ({'name': 'title', 'px': 16, 'cell_h': 24, 'baseline': 16, 'size': 512, 'weight': '600', 'track': 0.3}, atlas.INTER),
+        ({'name': 'barb10', 'px': 12, 'cell_h': 13, 'baseline': 9, **small}, atlas.INTER),
     ]
     # HUD fonts: outlined, drawn straight over the world
-    font_specs += [(spec, hud.HEAD if face == 'din' else semibold) for spec, face in hud.font_specs()]
+    font_specs += [(spec, atlas.HEAD if face == 'din' else atlas.INTER) for spec, face in hud.font_specs()]
     stages = set(filter(None, args.only.split(',')))
     for spec, face in font_specs:
         dest = os.path.join(out, 'funk', 'fonts', spec['name'] + '.tga')
@@ -147,7 +146,7 @@ def main():
 
     # 5. legacy fixed-layout window pictures
     if not stages or 'legacy' in stages:
-        made = legacy.build(os.path.join(out, 'oldstyle'), work, 'file://' + semibold, images.write_bmp, images.write_bmp24, images.write_png)
+        made = legacy.build(os.path.join(out, 'oldstyle'), work, images.write_bmp, images.write_bmp24, images.write_png)
         print(f'legacy: {len(made)} bitmaps')
 
     for name, root in docs.items():

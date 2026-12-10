@@ -57,7 +57,7 @@ def metrics(path):
 
 
 PAGE = r'''<!doctype html><html><head><meta charset="utf-8"><style>
-@font-face{font-family:F;src:url("%(font_url)s")}
+@font-face{font-family:F;src:url("%(font_url)s");font-weight:100 900}
 html,body{margin:0;background:transparent}canvas{display:block}
 </style></head><body><canvas id="c" width="%(size)d" height="%(size)d"></canvas><script>
 const spec=%(spec)s;

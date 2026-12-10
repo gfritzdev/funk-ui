@@ -7,7 +7,7 @@ it (positions measured from data/atlantis). Only the artwork changes.
 import os
 
 from . import chrome
-from .atlas import (ACCENT, ACCENT_SOFT, ECHO, INSET, INSET_EDGE, MUTED, PANEL, PANEL_EDGE, TEXT, box, chevron, iris, svg, text)
+from .atlas import (ACCENT, ACCENT_SOFT, BTN, faces, INSET, INSET_EDGE, MUTED, PANEL, PANEL_EDGE, TEXT, box, chevron, iris, svg, text)
 
 WELL = 'rgba(255,255,255,.045)'
 WELL_EDGE = 'rgba(255,255,255,.17)'
@@ -20,13 +20,12 @@ def well(x, y, s):
 
 
 def panel(x, y, w, h):
-    # the same panel as the nine-slice windows: an iridescent hairline and the four-colour Funk tab in the corner
-    return (box(x, y, w, h, PANEL, None, 'border-radius:4px;') + iris(x, y, w, h, 4, .62)
-            + ''.join(box(x + 3 + 8 * i, y + 1, 8, 3, c) for i, c in enumerate(ECHO)))
+    # the same panel as the nine-slice windows: the chat panes' glass and the violet hairline
+    return box(x, y, w, h, PANEL, None, 'border-radius:2px;') + iris(x, y, w, h, 2, .62)
 
 
 def title(x, y, s, w=120):
-    return text(x, y, w, 12, s, 9.5, MUTED, 600, '.14em', 'flex-start')
+    return text(x, y, w, 12, s, 12, MUTED, 600, '.10em', 'flex-start', face='D')
 
 
 def pperdoll():
@@ -51,7 +50,7 @@ def pperdoll():
 
 def sack(x, y, i, on):
     return (box(x + 1, y + 1, 13, 12, ACCENT if on else 'rgba(255,255,255,.05)', None if on else 'rgba(255,255,255,.22)')
-            + text(x + 1, y + 1, 13, 12, str(i + 1), 9, '#15161a' if on else MUTED, 600, '0'))
+            + text(x + 1, y + 1, 13, 12, str(i + 1), 11, '#15161a' if on else MUTED, 600, '0', face='D'))
 
 
 def sacks():
@@ -60,7 +59,7 @@ def sacks():
 
 def hldbrite():
     # four 40x38 pieces the client lays over the weapon slots at (10+44i, 231) for the active weapon
-    return 160, 38, ''.join(box(40 * i + 4, 4, 32, 32, 'transparent', ACCENT) + box(40 * i + 3, 3, 34, 34, 'transparent', 'rgba(255,200,61,.35)')
+    return 160, 38, ''.join(box(40 * i + 4, 4, 32, 32, 'transparent', ACCENT) + box(40 * i + 3, 3, 34, 34, 'transparent', 'rgba(47,214,181,.35)')
                             for i in range(4))
 
 
@@ -201,13 +200,13 @@ def buttons(name):
             for c, label in enumerate(pair):
                 for hi in (0, 1):
                     x, y = (c * 2 + hi) * 58, r * 16
-                    fill, edge, col = (('rgba(255,200,61,.24)', 'rgba(255,200,61,.85)', '#fff') if hi
-                                       else ('rgba(255,255,255,.08)', 'rgba(255,255,255,.18)', 'rgba(255,255,255,.82)'))
-                    o += box(x + 1, y + 1, 56, 14, fill, edge)
+                    fill, edge, col = BTN['NormalHighlit' if hi else 'Normal']      # the one button of the skin
+                    col = '#fff' if hi else 'rgba(255,255,255,.82)'
+                    o += box(x + 1, y + 1, 56, 14, fill, edge, 'border-radius:3px;')
                     if label.startswith('^'):
                         o += svg(x, y, 58, 16, chevron(58, 16, label[1:], 3.2), col, 1.5)
                     elif label:
-                        o += text(x, y, 58, 16, label, 8.5 if len(label) > 8 else 9, col, 600, '.05em')
+                        o += text(x, y + 1, 58, 15, label, 12, col, 600, '.04em', face='D')
         return 256, 256, o
     return make
 
@@ -231,13 +230,13 @@ FILES = {
 }
 
 
-def build(out_dir, work_dir, font_url, write_bmp, write_bmp24, write_png=None, only=None):
+def build(out_dir, work_dir, write_bmp, write_bmp24, write_png=None, only=None):
     made = []
     for name, (fn, depth) in FILES.items():
         if only and name not in only:
             continue
         w, h, body = fn()
-        html = (f'<!doctype html><html><head><meta charset="utf-8"><style>@font-face{{font-family:F;src:url("{font_url}")}}'
+        html = (f'<!doctype html><html><head><meta charset="utf-8"><style>{faces()}'
                 'html,body{margin:0;background:transparent}div,svg{position:absolute;box-sizing:border-box}'
                 f'</style></head><body style="width:{w}px;height:{h}px;position:relative;overflow:hidden">{body}</body></html>')
         path = os.path.join(work_dir, f'legacy_{name}.html')
