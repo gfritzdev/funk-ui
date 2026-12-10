@@ -202,6 +202,7 @@ STAT_ROW = 18
 STATS_SIZE = (COLUMN, 4 * STAT_ROW + 8)                      # the mini stats block: five columns of four, a piece of the centre column under the vitals
 STATUS = {1: ('MEZ', VIOLET), 2: ('DIS', '#c9a15a'), 3: ('PSN', '#5fd35f'), 4: ('NS', '#8fb4d9')}   # frame = group_status value
 MAP_SIZE, MAP_ARROW, MAP_BADGE, MAP_STRIP = 270, 26, 22, 24   # the map window (a square), your arrow, a member's badge, the strip on top
+MAP_ZONE = (168, 20)                                         # the zone picker's label on that strip
 ENUM_FRAMES = 106                                            # frame index == value for small integers
 
 MENU = [  # one row of pads each: colour, [(label, event)].  Only switches for things that sit on the screen.
@@ -587,6 +588,27 @@ class Hud:
 
         self.lean_bar('funk_timer', TIMER[1] - 2 * ROW_Y, tone(TEAL))     # crafting, salvage, repair: any countdown the server opens
         self.lean_bar('funk_conc', 12, tone(VIOLET))
+        # the map strip's zone picker: the zone's name as plain text on the strip, a teal underline when pointed at
+        zw, zh = MAP_ZONE
+
+        def zone_art(k, x, y):
+            if k == 'Normal':
+                return ''
+            return div(x + 2, y + zh - 2, zw - 4, 1, f'background:{"rgba(47,214,181,.55)" if k == "NormalHighlit" else "#2fd6b5"}')
+        self.button('menu', 'funk_map_zone', zw, zh, zone_art)
+        zone = [t for t in self.templates if t.findtext('Name') == 'funk_map_zone'][0]
+        f = zone.find('Font')
+        f.find('Name').text = 'arial11'
+        for key, rgba in (('ColorNormal', (244, 241, 234, 255)), ('ColorPressed', (47, 214, 181, 255)),
+                          ('ColorHighlit', (255, 255, 255, 255)), ('ColorDisabled', (128, 128, 128, 255))):
+            for ch, v in zip('RGBA', rgba):
+                f.find(f'{key}/{ch}').text = str(v)
+        combo = el(self.templates, 'ComboBoxTemplate')
+        el(combo, 'Name', 'funk_map_combo')
+        xy(combo, 'Menuoffset', 0, 0)
+        el(combo, 'DownButtonTemplate', 'button_down')
+        el(combo, 'LabelButtonTemplate', 'funk_map_zone')
+        el(combo, 'MenuTemplate', 'generic_menu')
         # the pet widget: stance and movement switches, two commands
         self.lean_bar('funk_pet', PET_ROW, HP)
         for group in (PET_STANCE, PET_MOVE):
@@ -1097,7 +1119,8 @@ def restyle_map(root):
             elif d.tag == 'ImageAreaDef' and cid in markers:
                 _set(d, 'TemplateName', markers[cid])
                 done += 1
-            elif cid == '1001':                                # the zone picker, at the strip's left
+            elif cid == '1001':                                # the zone picker, at the strip's left: plain text on the strip
+                _set(d, 'Templatename', 'funk_map_combo')
                 _set(d, 'Position/X', pad + 3)
                 _set(d, 'Position/Y', pad + 2)
                 done += 1
@@ -1157,7 +1180,7 @@ def restyle_concentration(root):
         for d in list(win):
             tpl = (d.findtext('TemplateName') or '').strip()
             if d.tag == 'FullResizeImageDef' and (d.findtext('ControlId') or '').strip() == 'Background':
-                _set(d, 'TemplateName', 'funk_stat_bg')
+                _set(d, 'TemplateName', 'funk_col_bg')           # the centre column's flat plate, so it reads as part of the block
                 done += 1
             elif d.tag == 'LabelDef' and (d.findtext('Data') or '').strip() == 'Concentration':
                 _restyle_label(d, 'funk_d15', 10, 1, 40, (244, 241, 234, 170), 'CONC')
