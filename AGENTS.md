@@ -44,6 +44,18 @@ rules the owner has set. Add new verified facts here when you learn them.
 - A chat tab is about 7.7 px wide per letter of its name, whatever the font, so tab
   labels must be small and flat. The Combat tab's filters cannot be preset in files:
   set them in game.
+- **Chat windows in the character file** (`ChatWindowN=name,x,y,w,h,a,a,font,active,?,head`): a window is a row
+  whose last field is 1, followed by its tabs; the client hangs each tab on the nearest head listed before it.
+  When a window is dragged in game only its head row gets the new corner, so group tabs by order, never by
+  position. Each window's `ChatColorsN`, `SystemMessagesN`, `ChatChannelsN` and `IgnoreChatScrollingN` lines in
+  `[Chat]` are numbered with it and must be renumbered with it. One window must be named exactly `Main`, or
+  the client makes a new one. Padding the other names with spaces makes their tabs wider and easier to hit.
+  Chat text sizes above 15 work (17 tested).
+- **Chat tabs** take clicks on their stock 18 px height only (suspected: tabs drawn 24 tall missed clicks).
+- **Map markers:** the client turns your own marker (control 1004) to your heading; a larger custom arrow
+  came out pointing the wrong way, so it keeps the stock art. Group markers 1100-1107 each take their own
+  template, which is how they show slot numbers. The character window (paperdoll and bag) is the legacy
+  `Stats` panel, fixed at 192 x 448.
 - The client never reloads the skin while you are in the world. Test a change by
   restarting the client (the loop below).
 
@@ -74,10 +86,11 @@ Group grid (`minigroup_window.xml`, `Hud.group`):
 - Compass: a horizontal heading tape at the top edge, never a circular dial.
 - "Psychedelic" means colour running through the skin (spectrum edges, gradient
   wordmark) while staying thin and readable. No heavy stacked text shadows.
-- The bottom cluster is one solid block under the character. It runs from left to right:
-  chat, a centre column (target, vitals, realm row, 1-3 quickbars), then combat over
-  stats. The group grid is one block, two across and four down, to the right of the
-  cluster.
+- The bottom block (arranged by the owner in game): chat with tabs, the map square, the centre
+  column (target, vitals, stats and resists, realm row, 1-3 quickbars), the character window
+  standing taller, then combat over the RvR deaths feed. The group grid, two across and four
+  down with touching rows, sits on the combat pane level with the character window's top.
+  Everything else is 270 px tall for one bar.
 - The group grid is judged from a healer's seat: state must be readable at a glance.
 - Show a mockup or preview before a big visual change.
 

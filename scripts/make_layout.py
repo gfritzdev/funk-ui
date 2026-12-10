@@ -24,8 +24,8 @@ HEAD = '''#!/usr/bin/env python3
     python3 layout.py --settings DIR       # the folder with your character .ini files, if it is not found
 
 Run it with the game closed.  It stands the windows of the centre cluster in their places for 1, 2 or 3 action
-bars: chat on the left, the column (pet, target, vitals, realm bar, action bars) in the middle, combat log over
-the stats on the right, the group beside it.  It changes window positions in your character files and nothing
+bars: chat and the map on the left, the column (pet, target, vitals, stats, realm bar, action bars) in the middle,
+the character window, then combat over the RvR deaths feed with the group on top of it, on the right.  It changes window positions in your character files and nothing
 else, and copies every file before it touches it.
 
 The character files live inside the Wine prefix the game runs in:
@@ -54,7 +54,7 @@ PREFIXES = (                      # where a Wine prefix usually is; $WINEPREFIX 
     '~/.local/share/bottles/bottles/*', '~/.var/app/com.usebottles.bottles/data/bottles/bottles/*',
     '~/.steam/steam/steamapps/compatdata/*/pfx', '~/.local/share/Steam/steamapps/compatdata/*/pfx',
 )
-NEED_W = 2 * PANE + 2 * GAP + COLUMN
+NEED_W = 2 * (MIN_PANE + 2 * GAP + MAP[0]) + COLUMN     # the side with the map is the wider one
 
 
 def launcher_prefixes():

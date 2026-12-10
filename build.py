@@ -139,6 +139,9 @@ def main():
         got = fn(docs[doc])
         if got != want:
             raise SystemExit(f'{doc}: expected to restyle {want} controls, found {got}')
+    got = hud.restyle_map(docs['map_window.xml'])
+    if got != 21:
+        raise SystemExit(f'map window: expected to change 21 controls, found {got}')
     for name in funk_hud.INCLUDED:                 # the client's custom window slots load through an include
         ET.SubElement(docs['assets.xml'], 'Include').text = name
 

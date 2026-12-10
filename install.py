@@ -85,15 +85,21 @@ def panel(lines, key):
     return None
 
 
-LAYOUT = 16                         # bump when window sizes change enough that saved positions no longer fit
-COLUMN, PANE, GAP = 375, 520, 2     # the centre column (as wide as the client's quickbar), a side pane, the space between
+LAYOUT = 17                         # bump when window sizes change enough that saved positions no longer fit
+COLUMN, PANE, GAP = 375, 600, 2     # the centre column (as wide as the client's quickbar), a side pane, the space between
 BAR_W = COLUMN - 8
 VITALS, VITALS_BAR_X = (BAR_W + 24, 82), 12          # its plate starts 8px in and 12px down, and is 70px tall
 PING = (52, 24)
 PET = (COLUMN, 80)                  # the pet bar stands on top of the column; its top 20px only hold its effects
 TARGET, MENU, FLOAT, COMPASS = (COLUMN, 46), (292, 200), (COLUMN - PING[0], 24), (560, 64)
-GROUP = (3 + 2 * 217, 3 + 4 * 46)        # two across, four down; its bars start 3px in
-STATS = (PANE, 100)                 # the mini stats block lives in the client's Custom3 slot; Custom4 is no longer used
+GROUP = (3 + 2 * 302, 3 + 4 * 44)        # two across, four down, as wide as a side pane; its bars start 3px in
+MAP = (270, 270)                    # the map window: the map alone, as tall as the block
+INVENTORY = (192, 448)              # the client's own character window (paperdoll and bag, saved as Stats): fixed size
+STATS = (COLUMN, 80)                # the mini stats block (the client's Custom3 slot) is a piece of the centre column; Custom4 is its foot
+DEATHS = ('dbs', 'deaths', 'rvr')   # a chat window of one of these names is the RvR deaths feed: its own window under Combat
+CHAT_KEYS = ('ChatColors', 'SystemMessages', 'ChatChannels', 'IgnoreChatScrolling')   # [Chat]: one line of each per chat window
+MIN_PANE = 312                      # the client's narrowest chat window: a side pane shrinks to fit a smaller screen, never below this
+DEATHS_SHARE = 0.4                  # of the right-hand pane, the deaths feed's part
 QUICKBAR_W, QUICK_PITCH = 375, 42   # the quickbar picture; bars stack flush
 CHAT_FONT = (13, 15)                # chat text: the client's default size, and the size the cluster's windows are given instead
 FOOT = 8                            # a quickbar's window is 50 tall and the client keeps all of it on screen: its picture ends this far up
@@ -191,27 +197,30 @@ def close_panel(lines, key):
 def cluster(sw, sh, bars):
     """Where everything stands for `bars` open action bars (1-3): one solid block on the bottom edge, centred.
     The centre column is exactly as wide as the client's quickbar and reads, top to bottom: target, health,
-    endurance and power, realm bar and connection lights, then the bars and a thin foot under
+    endurance and power, stats and resists, realm bar and connection lights, then the bars and a thin foot under
     them; each piece carries the same plate and they tile with nothing between them.  A pane exactly as tall as the column stands either side of it: chat
-    on the left, combat over the mini stats on the right.  The group block stands to the right of the cluster,
-    level with its top.  A closed bar waits flush on top of the column: opened in game, it stacks there without
+    on the left with the map between it and the column, the character window then combat over the RvR deaths feed on
+    the right.  The character window is taller than the block; the group stands on the combat pane, level with its top.  A closed bar waits flush on top of the column: opened in game, it stacks there without
     anything else having to move.  Returns {name: (x, y) or (x, y, w, h)}."""
     bars = max(1, min(3, bars))
     cx = (sw - COLUMN) // 2
-    left, right = cx - GAP - PANE, cx + COLUMN + GAP + (sw - COLUMN) % 2      # the odd pixel goes in the right-hand gap: equal margins
+    inv = cx + COLUMN + GAP + (sw - COLUMN) % 2                 # the odd pixel goes in the right-hand gap
+    pane = max(MIN_PANE, min(PANE, cx - 2 * GAP - MAP[0], sw - inv - INVENTORY[0] - GAP))   # narrower on a smaller screen
+    left, right = cx - GAP - MAP[0] - GAP - pane, inv + INVENTORY[0] + GAP   # the map stands left of the column, the character window right of it
     q1 = sh - FOOT - QUICK_PITCH * bars
     fy = q1 - FLOAT[1]
-    top = fy - 70 - TARGET[1]
+    sy = fy - STATS[1]
+    top = sy - 70 - TARGET[1]
     spots = {f'Quickbar{"" if k == 0 else k + 1}': (cx, q1 + QUICK_PITCH * k if k < bars else top - QUICK_PITCH * (k - bars + 1))
              for k in range(3)}
-    gx, gy = right + PANE + GAP - 3, min(top - 3, sh - GROUP[1])
-    if gx + GROUP[0] > sw:                       # no room beside the cluster: the group stands on the combat pane, flush with its right edge
-        gx, gy = right + PANE - GROUP[0], max(0, top - GAP - GROUP[1])
-    spots.update({'NewSummary': (cx - 8, fy - VITALS[1]), 'FloatTarget': (cx, top), 'FloatRealmXP': (cx, fy),
-                  'LagMeter': (cx + COLUMN - PING[0], fy), 'Custom3': (right, sh - STATS[1]),
-                  'MiniGroup': (gx, gy), 'Custom4': (cx, sh - FOOT),
+    gx, gy = min(right - 3, sw - GROUP[0]), min(sh - INVENTORY[1], top - GAP - (GROUP[1] - 3)) - 3   # on the combat pane, its top level with the character window's
+    ch = (sh - top - GAP) * (10 - round(DEATHS_SHARE * 10)) // 10     # whole numbers: the same in every layout tool
+    spots.update({'NewSummary': (cx - 8, sy - VITALS[1]), 'FloatTarget': (cx, top), 'FloatRealmXP': (cx, fy),
+                  'LagMeter': (cx + COLUMN - PING[0], fy), 'Custom3': (cx, sy),
+                  'MiniGroup': (gx, gy), 'Custom4': (cx, sh - FOOT), 'Stats': (inv, sh - INVENTORY[1]), 'MapWindow': (cx - GAP - MAP[0], sh - MAP[1]),
                   'MiniPet': (cx, top - PET[1]),
-                  'chat': (left, top, PANE, sh - top), 'combat': (right, top, PANE, sh - top - STATS[1] - GAP)})
+                  'chat': (left, top, pane, sh - top), 'combat': (right, top, pane, ch),
+                  'deaths': (right, top + ch + GAP, pane, sh - top - ch - GAP)})
     return spots
 
 
@@ -239,32 +248,75 @@ def set_field(lines, key, index, value):
 
 
 def place_chat(lines, spots):
-    """Main and its tabs take the chat pane; Combat and whatever is tabbed in with it take the pane over the stats.
-    A window the player keeps somewhere else is left alone.  Text still at the client's default size grows."""
-    rows, changed = {}, False
+    """Main and its tabs take the chat pane; Combat and whatever is tabbed in with it take the top of the pane on the
+    right, and the RvR deaths feed (a window called DBs, Deaths or RvR, tabbed anywhere) its own window under them.
+    A window the player keeps somewhere else is left alone.  Text smaller than the client's large size grows to it.
+
+    The client hangs every tab on the nearest window listed before it, so the windows are put in that order:
+    Main and its tabs, anything else, Combat and its tabs, the deaths feed last.  A window's settings in [Chat]
+    are numbered with it and move along."""
+    rows = {}
     for i, line in enumerate(lines):
         m = re.match(r'\s*ChatWindow(\d+)=(.*)$', line)
         if m:
             f = m.group(2).split(',')
             if len(f) >= 5 and all(v.lstrip('-').isdigit() for v in f[1:5]):
                 rows[int(m.group(1))] = (i, f)
-    if 0 in rows:
-        # tabs of one window share its corner: Main's tabs, and whatever is tabbed in with Combat
-        main = list(rows[0][1][1:3])
-        combat = next((list(f[1:3]) for _, (_, f) in sorted(rows.items()) if f[0].strip().lower() == 'combat' and f[1:3] != main), None)
-        for n, (i, f) in sorted(rows.items()):
-            if f[1:3] == main:
-                rect = spots['chat']
-            elif combat and f[1:3] == combat:
-                rect = spots['combat']
+    if 0 not in rows:
+        return False
+    # A window is a head (its 11th field is 1) followed by its tabs.  Tabs keep stale corners in the file once the
+    # window is dragged in game, so the grouping goes by order, never by position.
+    groups = []
+    for n, (i, f) in sorted(rows.items()):
+        if not groups or (len(f) >= 11 and f[10] == '1'):
+            groups.append([])
+        groups[-1].append((n, f))
+    is_deaths = lambda f: f[0].strip().lower() in DEATHS
+    first, rest, right, feed = [], [], [], []
+    for k, members in enumerate(groups):
+        head = members[0][1][0].strip().lower()
+        if k == 0:
+            target, rect = first, spots['chat']
+        elif head == 'combat':
+            target, rect = right, spots['combat']
+        elif is_deaths(members[0][1]) and not feed:
+            target, rect = feed, spots['deaths']
+        else:
+            target, rect = rest, None
+        for j, (n, f) in enumerate(members):
+            if is_deaths(f) and target is not feed and not feed:
+                feed.append((n, f, spots['deaths'], True))      # a deaths tab leaves its window for its own
             else:
-                continue
-            new = f[:1] + [str(v) for v in rect] + f[5:]
-            if len(new) >= 8 and new[7] == str(CHAT_FONT[0]):
-                new[7] = str(CHAT_FONT[1])
-            if new != f:
-                lines[i] = f'ChatWindow{n}=' + ','.join(new)
-                changed = True
+                target.append((n, f, rect, target is feed and j == 0))
+    order = first + rest + right + feed[:1] + feed[1:]
+    out = {}
+    for new_n, (n, f, rect, alone) in enumerate(order):
+        g = list(f)
+        if rect:
+            g[1:5] = [str(v) for v in rect]
+            if len(g) >= 8 and g[7].isdigit() and int(g[7]) < CHAT_FONT[1]:
+                g[7] = str(CHAT_FONT[1])
+            if alone and len(g) >= 11:
+                g[8:11] = ['1', '0', '1']
+        out[new_n] = (n, g)
+    renumber = {n: new_n for new_n, (n, _) in out.items()}
+    changed = False
+    for new_n, (n, g) in out.items():
+        line = f'ChatWindow{new_n}=' + ','.join(g)
+        i = rows[sorted(rows)[new_n]][0]                 # the ChatWindow lines keep their places in the file, in the new order
+        if lines[i] != line:
+            lines[i], changed = line, True
+    if any(n != new_n for n, new_n in renumber.items()):
+        settings = {}
+        for i, line in enumerate(lines):
+            m = re.match(r'\s*(%s)(\d+)=(.*)$' % '|'.join(CHAT_KEYS), line)
+            if m and int(m.group(2)) in renumber:
+                settings.setdefault(int(m.group(2)), {})[m.group(1)] = (i, m.group(3))
+        values = {(k, renumber[n]): v for n, d in settings.items() for k, (i, v) in d.items()}
+        slots = sorted(i for d in settings.values() for i, v in d.values())
+        keys = sorted(values, key=lambda kv: (kv[1], CHAT_KEYS.index(kv[0])))
+        for i, (k, n) in zip(slots, keys):
+            lines[i] = f'{k}{n}={values[(k, n)]}'
     return changed
 
 
@@ -290,6 +342,8 @@ def place_cluster(lines, sw, sh, bars=None):
     ft = panel(lines, 'Custom4')
     if ft and len(ft) == 5:                        # CustomN=x,y,alpha,scale,open
         changed += [move_panel(lines, 'Custom4', *spots['Custom4']), set_field(lines, 'Custom4', 2, 100), set_field(lines, 'Custom4', 4, 1)]
+    changed += [move_panel(lines, 'Stats', *spots['Stats']), set_field(lines, 'Stats', 2, 1)]
+    changed.append(move_panel(lines, 'MapWindow', *spots['MapWindow']))       # flush with the chat, on the bottom edge
     changed.append(place_chat(lines, spots))
     return any(changed)
 
@@ -484,7 +538,7 @@ def layout(settings_dirs, dry, have=0, bars=None):
             if 3 <= have < 6:                      # the compass became a wider tape with the time under it
                 changed.append(shift_panel(lines, 'Compass', -(COMPASS[0] - 512) // 2, 0, COMPASS, sw, sh))
                 changed.append(close_panel(lines, 'TimeDisplay'))
-            if have < 12 or bars:                   # one symmetric block under the character, cut to the quickbar
+            if have < 17 or bars:                   # the block under the character, cut to the quickbar (17: stats moved into the column, deaths feed)
                 changed.append(place_cluster(lines, sw, sh, bars))
             else:
                 if have < 13:                      # the pet became a bar as wide as the column: it stands on top of it

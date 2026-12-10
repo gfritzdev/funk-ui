@@ -184,9 +184,8 @@ COLUMN = 375                                                 # the client's own 
 PAD = 4                                                      # a bar stands this far inside the column's plate
 ROW_H = 24                                                   # the row under endurance and power: realm bar and connection lights
 FOOT = 8                                                     # the client keeps 8px under a quickbar's picture on screen: the column's foot fills it
-CHAT_TAB_H = 24                                              # chat tabs, and the header strip they sit on
+CHAT_TAB_H = 18                                              # chat tabs, and the header strip they sit on: the stock height, the only part of a tab the client takes clicks on
 ROW_Y = 3                                                    # where the bar and the lights sit in that row
-PANE = 520                                                   # the chat pane on one side of the column, combat over stats on the other
 GAP = 2                                                      # between the column and a pane
 BAR_W, HP_H, SUB_H, FLOAT_H = COLUMN - 2 * PAD, 38, 24, 16
 REP = 24                                                     # the tiled middle of a capped bar
@@ -199,11 +198,13 @@ def tone(hexcol):
     return mix(255, .34), hexcol, mix(0, .30)
 
 
-GRP_FRAMES, GRP_W, GRP_H, GRP_M = 28, 213, 30, 3             # frames, bar size, glow margin
-GRP_PITCH, GRP_ROW = GRP_W + 4, 46                           # one member's cell
+GRP_FRAMES, GRP_W, GRP_H, GRP_M = 28, 298, 33, 3             # frames, bar size, glow margin: two cells across are as wide as a side pane (600)
+GRP_PITCH, GRP_ROW = GRP_W + 4, GRP_H + 11                   # one member's cell: bar, power and endurance strips, no gap under them                           # one member's cell
 GRP_STRIP = GRP_W - round(GRP_H * LEAN)                                              # the slab's bottom edge: power and endurance strips sit under it
-STATS_SIZE, STAT_ROW = (PANE, 100), 22                        # the mini stats block: five columns of four
+STAT_ROW = 18
+STATS_SIZE = (COLUMN, 4 * STAT_ROW + 8)                      # the mini stats block: five columns of four, a piece of the centre column under the vitals
 STATUS = {1: ('MEZ', VIOLET), 2: ('DIS', '#c9a15a'), 3: ('PSN', '#5fd35f'), 4: ('NS', '#8fb4d9')}   # frame = group_status value
+MAP_SIZE, MAP_ARROW, MAP_BADGE, MAP_STRIP = 270, 26, 22, 24   # the map window (a square), your arrow, a member's badge, the strip on top
 ENUM_FRAMES = 106                                            # frame index == value for small integers
 
 MENU = [  # one row of pads each: colour, [(label, event)].  Only switches for things that sit on the screen.
@@ -270,12 +271,14 @@ class Hud:
         self.templates = ET.Element('Root_Element', {'ID': 'DAOCUi'})
         self.pages = {
             'bars': Page('funk_hud', 'hud.tga', 1024, 1024),
-            'hp': Page('funk_hp', 'hp.tga', 256, 1024),
+            'hp': Page('funk_hp', 'hp.tga', 512, 2048),     # the group's health frames stack in one column
             'menu': Page('funk_menu', 'menu.tga', 1024, 1024),
             'nav': Page('funk_nav', 'nav.tga', 2048, 2048),
+            'map': Page('funk_map', 'map.tga', 256, 64),        # map markers: your arrow and the group's numbered badges
         }
         self._m = {}
         self._art()
+        self._map_art()
 
     # ------------------------------------------------------------ text metrics
     def metrics(self, font):
@@ -489,7 +492,7 @@ class Hud:
                 # already reds the name ("=Name="); a solid dark slab with a red edge and DEAD where the health number
                 # sits (the number is hidden at 0) makes it read at a glance instead of fading into the world.
                 return (poly(bx, by, GRP_W, GRP_H, 'background:rgba(22,5,8,.92)') + ring(bx, by, GRP_W, GRP_H, '#e0453a')
-                        + label_art(bx + GRP_W - 52, by, 48, GRP_H, 'DEAD', 17, '#ff5a4e', 'letter-spacing:.08em;'))
+                        + label_art(bx + GRP_W - 66, by, 60, GRP_H, 'DEAD', 22, '#ff5a4e', 'letter-spacing:.08em;'))
             mid = (k + 0.5) * 100.0 / GRP_FRAMES
             col = next(c for bound, c in BANDS if mid < bound) if k < GRP_FRAMES - 1 else BANDS[-1][1]
             frac = 1.0 if k == GRP_FRAMES - 1 else min(1.0, (k + 0.5) / GRP_FRAMES)
@@ -516,13 +519,27 @@ class Hud:
 
         self._menu_art()
 
+    def _map_art(self):
+        """Map markers the map window's controls draw: you as a large arrow, and each group member as a badge with their slot number, 1 to 8 in the
+        group grid's order (left to right, then down)."""
+        a = MAP_ARROW
+        # drawn pointing down: the client turns this marker half a turn past your heading (checked in game: running
+        # north, an up arrow pointed south), so a down arrow ends up pointing where you face
+        arrow = lambda col: f'background:{col};clip-path:polygon(50% 100%,100% 0,50% 28%,0 0)'
+        self.image('map', 'funk_map_me', a, a, lambda x, y: div(x, y, a, a, arrow('#0d0b14')) + div(x + 3, y + 3, a - 6, a - 8, arrow('#ffe14d')))
+        b = MAP_BADGE
+        for i in range(8):
+            self.image('map', f'funk_map_grp{i}', b, b, lambda x, y, i=i: (
+                div(x, y, b, b, 'border-radius:50%;background:#0d0b14') + div(x + 2, y + 2, b - 4, b - 4, 'border-radius:50%;background:#2fd6b5')
+                + label_art(x, y + 1, b, b, str(i + 1), 15, '#0d0b14', 'font-weight:700;')))
+
     def _menu_art(self):
         self.nine('bars', 'funk_menu_bg', 16, 16, lambda x, y, w, h: div(
             x, y, w, h, 'background:rgba(13,11,20,.95);border-radius:10px') + iris(x, y, w, h, 10, .75))
         # the plate behind the mini stats, and the hairline between attributes and resists
         self.nine('bars', 'funk_stat_bg', 8, 8, lambda x, y, w, h: div(
             x, y, w, h, f'background:{PLATE};border-radius:2px') + iris(x, y, w, h, 2, .62))
-        self.image('bars', 'funk_stat_rule', 1, 84, lambda x, y: div(x, y, 1, 84, 'background:rgba(255,255,255,.13)'))
+        self.image('bars', 'funk_stat_rule', 1, 66, lambda x, y: div(x, y, 1, 66, 'background:rgba(255,255,255,.13)'))
         # the chat windows' own glass: the tabs hang from its top edge, the entry field sits inside its foot.  Nearly
         # the centre column's plate: flat, no edge, so target, vitals and the client's quickbars tile into one panel
         self.nine('bars', 'funk_col_bg', 4, 8, lambda x, y, w, h: div(x, y, w, h, f'background:{PLATE}'))
@@ -715,35 +732,31 @@ class Hud:
         return root
 
     def stats(self):
-        """Attributes and resists as one compact block: quiet captions, large values, on a faint plate."""
+        """Attributes and resists as one compact block, cut to the centre column and set under the vitals on the
+        column's own plate: quiet captions, large values, attributes left of a faint rule and resists right of it."""
         d15, d19 = 'funk_d15', 'funk_d19'
-        k = lambda v: round(v * STATS_SIZE[0] / 430)        # laid out for a 430px pane, spread across this one
+        CAP, VAL = 28, 44                                   # caption cell, value cell: five pairs across the column
+        x0 = [8, 80, 156, 228, 300]
         cols = [
-            (k(10), [('STR', 'stats_strength', 0), ('CON', 'stats_constitution', 0), ('DEX', 'stats_dexterity', 0), ('QUI', 'stats_quickness', 0)]),
-            (k(94), [('INT', 'stats_intelligence', 0), ('PIE', 'stats_piety', 0), ('EMP', 'stats_empathy', 0), ('CHA', 'stats_charisma', 0)]),
-            (k(184), [('CRU', 'stats_crush', 1), ('SLA', 'stats_slash', 1), ('THR', 'stats_thrust', 1), ('AF', 'stats_armor_factor', 2)]),
-            (k(266), [('HEA', 'stats_heat', 1), ('COL', 'stats_cold', 1), ('MAT', 'stats_matter', 1), ('HP', 'stats_hitpoints', 2)]),
-            (k(348), [('BOD', 'stats_body', 1), ('SPI', 'stats_spirit', 1), ('ENE', 'stats_energy', 1)]),
+            (x0[0], [('STR', 'stats_strength', 0), ('CON', 'stats_constitution', 0), ('DEX', 'stats_dexterity', 0), ('QUI', 'stats_quickness', 0)]),
+            (x0[1], [('INT', 'stats_intelligence', 0), ('PIE', 'stats_piety', 0), ('EMP', 'stats_empathy', 0), ('CHA', 'stats_charisma', 0)]),
+            (x0[2], [('CRU', 'stats_crush', 1), ('SLA', 'stats_slash', 1), ('THR', 'stats_thrust', 1), ('AF', 'stats_armor_factor', 2)]),
+            (x0[3], [('HEA', 'stats_heat', 1), ('COL', 'stats_cold', 1), ('MAT', 'stats_matter', 1), ('HP', 'stats_hitpoints', 2)]),
+            (x0[4], [('BOD', 'stats_body', 1), ('SPI', 'stats_spirit', 1), ('ENE', 'stats_energy', 1)]),
         ]
         W, H = STATS_SIZE
         root, win = self.window('custom3_window', 'custom3_window', W, H)
-        d = el(win, 'FullResizeImageDef')
-        el(d, 'ControlId', '')
-        xy(d, 'Position', 0, 0)
-        el(el(d, 'Alignment'), 'TopLeft', 'true')
-        el(d, 'TemplateName', 'funk_stat_bg')
-        el(d, 'Width', W)
-        el(d, 'Height', H)
-        self.picture(win, k(175), (H - 84) // 2, 'funk_stat_rule')
+        self.plate(win, 0, 0, W, H)
+        self.picture(win, 150, (H - 66) // 2, 'funk_stat_rule')
         for x, rows in cols:
             for r, (caption, adapter, kind) in enumerate(rows):
-                base = 7 + STAT_ROW * r + 16
-                self.label(win, x, self.top_for_baseline(d15, base), 32, d15, (244, 241, 234, 150), caption)
-                vy = self.top_for_baseline(d19, base)
+                base = 4 + STAT_ROW * r + 14
+                self.label(win, x, self.top_for_baseline(d15, base), CAP, d15, (244, 241, 234, 150), caption)
+                vy = self.top_for_baseline(d15, base)
                 if kind == 1:
-                    self.label(win, x + 34, vy, 52, d19, TEXT, '', adapter, adapter + '_color')
+                    self.label(win, x + CAP, vy, VAL, d15, TEXT, '', adapter, adapter + '_color')
                 else:
-                    self.scalar(win, x + 34, vy, 50, d19, adapter, colour_adapter=adapter + '_color' if kind == 0 else '')
+                    self.scalar(win, x + CAP, vy, VAL, d15, adapter, colour_adapter=adapter + '_color' if kind == 0 else '')
         return root
 
     def foot(self):
@@ -865,19 +878,19 @@ class Hud:
 
     def group(self):
         """Eight members as one block, two across and four down, filled across then down: a pair sits side by side
-        and four make a square.  It stands to the right of the cluster, level with the top of the panes."""
+        the rows touch.  As wide as a side pane, it stands on the combat pane, its top level with the character window's."""
         root, win = self.window('mini_group', 'MiniGroup', GRP_M + 2 * GRP_PITCH, GRP_M + 4 * GRP_ROW)
-        m16, d15u, d19 = 'funk_m16', 'funk_d15u', 'funk_d19'
+        m20, d15u, d26 = 'funk_m20', 'funk_d15u', 'funk_d26'
         cells = [(GRP_M + (i % 2) * GRP_PITCH, GRP_M + (i // 2) * GRP_ROW) for i in range(8)]
         for i, (x, y) in enumerate(cells):
             self.icon(win, x - GRP_M, y - GRP_M, 'funk_grp_health', f'group_health{i}')
-            self.bar(win, x - lean(2), y + 32, GRP_STRIP, 'funk_grp_pow', f'group_power{i}')
-            self.bar(win, x - lean(8), y + 38, GRP_STRIP, 'funk_grp_end', f'group_endurance{i}')
+            self.bar(win, x - lean(2), y + GRP_H + 2, GRP_STRIP, 'funk_grp_pow', f'group_power{i}')
+            self.bar(win, x - lean(8), y + GRP_H + 8, GRP_STRIP, 'funk_grp_end', f'group_endurance{i}')
         for i, (x, y) in enumerate(cells):
-            self.label(win, x + lean(GRP_H) + 6, self.top_for_box(m16, y, GRP_H), 120, m16, TEXT, '', f'group_name{i}', f'group_color{i}', control_id=1000 + i, chars=12)
-            self.label(win, x + GRP_W - 82, self.top_for_box(d15u, y, GRP_H), 40, d15u, (244, 241, 234, 190), '', f'group_class{i}', chars=4)
-            self.icon(win, x + GRP_W - 90, y + 4, 'funk_grp_status', f'group_status{i}')   # drawn over the class tag while a status is up
-            self.scalar(win, x + GRP_W - 44, self.top_for_box(d19, y, GRP_H), 36, d19, f'group_health{i}', centred=True, hide_zero=True)
+            self.label(win, x + lean(GRP_H) + 8, self.top_for_box(m20, y, GRP_H), 170, m20, TEXT, '', f'group_name{i}', f'group_color{i}', control_id=1000 + i, chars=16)
+            self.label(win, x + GRP_W - 100, self.top_for_box(d15u, y, GRP_H), 40, d15u, (244, 241, 234, 190), '', f'group_class{i}', chars=4)
+            self.icon(win, x + GRP_W - 108, y + (GRP_H - 22) // 2, 'funk_grp_status', f'group_status{i}')   # drawn over the class tag while a status is up
+            self.scalar(win, x + GRP_W - 56, self.top_for_box(d26, y, GRP_H), 50, d26, f'group_health{i}', centred=True, hide_zero=True)
         for i, (x, y) in enumerate(cells):
             d = el(win, 'InvisibleButtonDef')
             xy(d, 'Position', x - 2, y - 3)
@@ -1036,6 +1049,74 @@ def restyle_chat_window(root):
             elif d.tag == 'ChatControlDef':
                 d.find('TextOffset/X').text, d.find('TextOffset/Y').text = '12', '17'
                 done += 1
+        return done
+    return 0
+
+
+def restyle_map(root):
+    """The map window becomes the map alone: a square the height of the bottom block on the chat panes' glass,
+    with one slim strip over the map's top edge holding the zone picker and the Follow checkbox.  The area picker,
+    the zone description and its checkbox keep their controls (the client looks them up) but stand far off the
+    window; the title and the other captions go.  The markers take the Funk art.  Returns how many controls were
+    changed."""
+    for win in root.iter('WindowTemplate'):
+        if (win.findtext('Name') or '').strip() != 'map_window':
+            continue
+        done, pad = 0, (MAP_SIZE - 256) // 2
+        _set(win, 'Width', MAP_SIZE)
+        _set(win, 'Height', MAP_SIZE)
+        # your own marker stays the client's: it turns that one itself, and a larger arrow of ours pointed the wrong way
+        markers = {str(1100 + i): f'funk_map_grp{i}' for i in range(8)}
+        late = []                                    # drawn over the map: they move to the end of the window
+        for d in list(win):
+            cid = (d.findtext('ControlId') or '').strip()
+            data = (d.findtext('Data') or '').strip()
+            if d.tag == 'FullResizeImageDef' and cid == 'Background':
+                _set(d, 'TemplateName', 'funk_chat_bg')
+                _set(d, 'Width', MAP_SIZE)
+                _set(d, 'Height', MAP_SIZE)
+                done += 1
+            elif d.tag == 'DynamicImageDef' and cid == '1000':
+                _set(d, 'Position/X', pad)
+                _set(d, 'Position/Y', pad)
+                strip = ET.Element('FullResizeImageDef')     # the strip, right over the map
+                el(strip, 'ControlId', '')
+                xy(strip, 'Position', pad, pad)
+                el(el(strip, 'Alignment'), 'TopLeft', 'true')
+                el(strip, 'TemplateName', 'funk_col_bg')
+                el(strip, 'Width', 256)
+                el(strip, 'Height', MAP_STRIP)
+                win.insert(list(win).index(d) + 1, strip)
+                done += 1
+            elif d.tag == 'ImageAreaDef' and cid in markers:
+                _set(d, 'TemplateName', markers[cid])
+                done += 1
+            elif cid == '1001':                                # the zone picker, at the strip's left
+                _set(d, 'Position/X', pad + 3)
+                _set(d, 'Position/Y', pad + 2)
+                done += 1
+            elif cid == '1006':                                # Follow, at its right
+                _set(d, 'Position/X', pad + 256 - 64)
+                _set(d, 'Position/Y', pad + 4)
+                win.remove(d)
+                late.append(d)
+                done += 1
+            elif d.tag == 'LabelDef' and data == 'Follow Location':
+                _set(d, 'Data', 'Follow')
+                _set(d, 'Position/X', pad + 256 - 46)
+                _set(d, 'Position/Y', pad + 7)
+                _set(d, 'Width', 44)
+                win.remove(d)
+                late.append(d)
+                done += 1
+            elif cid in ('1002', '1003', '1005', '1007', '1008'):
+                _set(d, 'Position/X', -4000)
+                done += 1
+            elif d.tag == 'LabelDef' and not cid:
+                win.remove(d)
+                done += 1
+        for d in late:
+            win.append(d)
         return done
     return 0
 

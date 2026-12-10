@@ -7,9 +7,11 @@ Flat glass panels, big readable numbers, one compact block under your character,
 
 *Drawn from the real skin files over a game screenshot. The names are made up.*
 
-- Chat, target, vitals, action bar, combat log, stats and resists form one solid block
+- One block along the bottom edge: chat, the map, target, vitals, stats and resists, action bar, your character
+  window (for putting poisons on by hand), the combat log and an RvR deaths feed
 - Health red, endurance green, power yellow; the target bar takes the con colour
-- Group as a 2 x 4 block, a wide compass tape, a three-dot ping meter
+- Group as a 2 x 4 block on top of the combat log, a wide compass tape, a three-dot ping meter
+- Group members on the map as numbered badges, in the group window's order
 - A small **FUNK UI** menu that only switches windows on and off
 - Pet bar, quiver, cast timer, concentration and group buffs in the same style
 - Classic icons and a map pack included
@@ -105,12 +107,14 @@ Both ask for the number of action bars. On Linux and macOS, `python3 layout.py -
   that the game's interface options are set to the custom skin.
 - **Windows are in odd places.** The layout did not run (the installer says why). Until it has, every window
   stays where your old interface had it.
-- **The layout tool needs a game resolution at least 1419 pixels wide.** The skin works at any resolution; on a
+- **The layout tool needs a game resolution at least 1547 pixels wide.** The skin works at any resolution; on a
   narrower one, drag the windows where you want them.
-- **Combat log.** The pane over the stats is for a chat window named `Combat`. If you have none, make one in
-  game, log out, and run the layout tool again; it is put in its place.
+- **Combat log.** The top of the right-hand pane is for a chat window named `Combat`. If you have none, make one
+  in game, log out, and run the layout tool again; it is put in its place. Tabs you add to it stay with it.
+- **RvR deaths.** A chat window or tab named `DBs`, `Deaths` or `RvR` gets its own window under the combat log.
+  `/killspam pvp` or `/killspam zone` sets how many deaths it shows.
 - **Chat text size** is the client's own setting: right-click a chat window and pick a font size. The layout
-  tool sets 15 where the size is still the default.
+  tool raises anything smaller than 15 to 15.
 - **More or fewer action bars.** Show or hide them in game (`/quickbar 2 1` shows the second, `/quickbar 2 0`
   hides it), log out, and run the layout tool again with the new number.
 - **XP and realm point bars** share one spot. Switch between them in the **FUNK UI** menu.
