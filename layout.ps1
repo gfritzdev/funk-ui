@@ -31,6 +31,18 @@ $FONT_CLUSTER = 15
 $DEATHS = @('dbs', 'deaths', 'rvr')  # a chat window of one of these names is the RvR deaths feed
 $DEATHS_TENTHS = 4                   # of the right-hand pane, the deaths feed's part
 $CHAT_KEYS = @('ChatColors', 'SystemMessages', 'ChatChannels', 'IgnoreChatScrolling')
+# the chat tabs every character gets besides Main: name, other names it goes by, pane, channels, system messages,
+# ignores scrolling back.  A missing one is made; one there already keeps its settings and moves to its pane.
+$TABS = @(
+    @('DMs', @('dms', 'dm', 'tells'), 'chat', @(0, 2, 15), @(), 0),
+    @('Guild', @('guild'), 'chat', @(0, 4, 15), @(), 1),
+    @('Alliance', @('alliance'), 'chat', @(0, 11, 15), @(), 1),
+    @('Combat', @('combat'), 'combat', @(0, 15, 17, 18, 19, 21, 24, 28, 30, 31), @(1, 2, 3, 5, 8, 12, 14, 15), 1),
+    @('Loot', @('loot'), 'combat', @(0, 15, 26), @(10), 1),
+    @('XP/RP', @('xp/rp', 'rps', 'xp', 'rp'), 'combat', @(0, 8, 15, 28), @(12), 1),
+    @('Deaths', $DEATHS, 'deaths', @(0, 15, 21, 22, 32, 33, 34), @(5, 6), 0)
+)
+$TAB_PAD = '  '                      # around every name but Main (which must stay exactly that): wider tabs
 $NEED_W = 2 * ($MIN_PANE + 2 * $GAP + $MAP_W) + $COLUMN
 
 function Get-Spots([int]$sw, [int]$sh, [int]$bars) {
@@ -154,81 +166,130 @@ function Add-Custom($lines, [string]$key, $spot) {
 
 function Set-Chat($lines, $spots) {
     # Main and its tabs take the chat pane; Combat and its tabs the top of the right-hand pane; the RvR deaths feed
-    # (a window called DBs, Deaths or RvR, tabbed anywhere) its own window under them.  The client hangs every tab
+    # (a window called DBs, Deaths or RvR) its own window under them.  A tab of $TABS goes to its pane from anywhere,
+    # and one the character lacks is made with Main's colours, text size and strength.  The client hangs every tab
     # on the nearest window listed before it, so the windows are put in that order: Main and its tabs, anything
-    # else, Combat and its tabs, the deaths feed.  A window's settings in [Chat] are numbered with it and move along.
-    # ChatWindowN=name,x,y,w,h,alpha,alpha,font size,active,?,head   Returns $true when a Combat window was found.
-    $rows = @{}
+    # else, Combat and its tabs, the deaths feed.  A window's settings in [Chat] are numbered with it: the chat
+    # lines are written anew where the first of them stood.  Returns the new lines.
+    # ChatWindowN=name,x,y,w,h,alpha,alpha,font size,active,?,head
+    $rows = @{}; $settings = @{}; $keyLines = New-Object System.Collections.Generic.List[int]
+    $pattern = '^\s*(' + ($CHAT_KEYS -join '|') + ')(\d+)=(.*)$'
     for ($i = 0; $i -lt $lines.Count; $i++) {
         if ($lines[$i] -match '^\s*ChatWindow(\d+)=(.*)$') {
-            $n = [int]$Matches[1]                              # kept now: the next -match replaces $Matches
+            $n = [int]$Matches[1]
             $f = @($Matches[2].Split(','))
-            $whole = $true
-            for ($k = 1; $k -le 4; $k++) { if ($f.Count -lt 5 -or $f[$k] -notmatch '^-?\d+$') { $whole = $false } }
+            $whole = $f.Count -ge 11
+            for ($k = 1; $k -le 4 -and $whole; $k++) { if ($f[$k] -notmatch '^-?\d+$') { $whole = $false } }
             if ($whole) { $rows[$n] = @($i, $f) }
+        } elseif ($lines[$i] -match $pattern) {
+            $key = $Matches[1]; $n = [int]$Matches[2]
+            $keyLines.Add($i)
+            if (-not $settings.ContainsKey($n)) { $settings[$n] = @{} }
+            $settings[$n][$key] = $Matches[3]
         }
     }
-    if (-not $rows.ContainsKey(0)) { return $false }
+    if (-not $rows.ContainsKey(0)) { return ,$lines }
     $numbers = @($rows.Keys | Sort-Object)
     # a window is a head (its 11th field is 1) followed by its tabs; tabs keep stale corners once a window is
     # dragged in game, so the grouping goes by order, never by position
     $groups = New-Object System.Collections.Generic.List[object]
     foreach ($n in $numbers) {
         $f = $rows[$n][1]
-        if ($groups.Count -eq 0 -or ($f.Count -ge 11 -and $f[10] -eq '1')) { $groups.Add((New-Object System.Collections.Generic.List[object])) }
-        $groups[$groups.Count - 1].Add(@($n, $f))
+        if ($groups.Count -eq 0 -or $f[10] -eq '1') { $groups.Add((New-Object System.Collections.Generic.List[object])) }
+        if ($settings.ContainsKey($n)) { $st = $settings[$n] } else { $st = @{} }
+        $groups[$groups.Count - 1].Add(@($f, $st))
     }
-    $first = New-Object System.Collections.Generic.List[object]; $rest = New-Object System.Collections.Generic.List[object]
-    $right = New-Object System.Collections.Generic.List[object]; $feed = New-Object System.Collections.Generic.List[object]
-    $combat = $false
+    $paneOf = @{}; $tabOf = @{}
+    foreach ($t in $TABS) { foreach ($alias in $t[1]) { $paneOf[$alias] = $t[2]; $tabOf[$alias] = $t[0] } }
+    $parts = @{ 'chat' = (New-Object System.Collections.Generic.List[object]); 'combat' = (New-Object System.Collections.Generic.List[object])
+                'deaths' = (New-Object System.Collections.Generic.List[object]); 'rest' = (New-Object System.Collections.Generic.List[object]) }
+    $seen = @{}
     for ($k = 0; $k -lt $groups.Count; $k++) {
         $members = $groups[$k]
-        $head = $members[0][1][0].Trim().ToLower()
-        if ($k -eq 0) { $target = $first; $rect = $spots['chat'] }
-        elseif ($head -eq 'combat') { $target = $right; $rect = $spots['combat']; $combat = $true }
-        elseif ($DEATHS -contains $head -and $feed.Count -eq 0) { $target = $feed; $rect = $spots['deaths'] }
-        else { $target = $rest; $rect = $null }
+        $head = $members[0][0][0].Trim().ToLower()
+        if ($k -eq 0) { $group = 'chat' } elseif ($head -eq 'combat') { $group = 'combat' } elseif ($DEATHS -contains $head) { $group = 'deaths' } else { $group = 'rest' }
         for ($j = 0; $j -lt $members.Count; $j++) {
-            $n = $members[$j][0]; $f = $members[$j][1]
-            if (($DEATHS -contains $f[0].Trim().ToLower()) -and -not [object]::ReferenceEquals($target, $feed) -and $feed.Count -eq 0) {
-                $feed.Add(@($n, $f, $spots['deaths'], $true))      # a deaths tab leaves its window for its own
+            $f = $members[$j][0]; $nm = $f[0].Trim().ToLower()
+            if ($k -eq 0 -and $j -eq 0) { $pane = 'chat' } elseif ($paneOf.ContainsKey($nm)) { $pane = $paneOf[$nm] } else { $pane = $null }
+            if ($tabOf.ContainsKey($nm)) { $tab = $tabOf[$nm] } else { $tab = $nm }
+            if ($null -ne $pane -and -not $seen.ContainsKey($tab)) {
+                $seen[$tab] = $true
+                $parts[$pane].Add(@($f, $members[$j][1]))
             } else {
-                $target.Add(@($n, $f, $rect, ([object]::ReferenceEquals($target, $feed) -and $j -eq 0)))
+                $parts[$group].Add(@($f, $members[$j][1]))
             }
         }
     }
-    $order = New-Object System.Collections.Generic.List[object]
-    foreach ($part in @($first, $rest, $right, $feed)) { foreach ($item in $part) { $order.Add($item) } }
-    $renumber = @{}
-    for ($new = 0; $new -lt $order.Count; $new++) {
-        $n = $order[$new][0]; $g = @($order[$new][1]); $rect = $order[$new][2]
-        if ($null -ne $rect) {
-            for ($k = 0; $k -lt 4; $k++) { $g[$k + 1] = "$($rect[$k])" }
-            if ($g.Count -ge 8 -and $g[7] -match '^\d+$' -and [int]$g[7] -lt $FONT_CLUSTER) { $g[7] = "$FONT_CLUSTER" }
-            if ($order[$new][3] -and $g.Count -ge 11) { $g[8] = '1'; $g[9] = '0'; $g[10] = '1' }
+    $have = @{}
+    foreach ($p in $parts.Values) { foreach ($e in $p) { $have[$e[0][0].Trim().ToLower()] = $true } }
+    $mainF = $parts['chat'][0][0]; $mainSt = $parts['chat'][0][1]
+    foreach ($t in $TABS) {
+        $there = $false
+        foreach ($alias in $t[1]) { if ($have.ContainsKey($alias)) { $there = $true } }
+        if ($there) { continue }
+        $f = @($t[0]) + @($mainF[1..7]) + @('0', '0', '0')
+        if ($mainF.Count -gt 11) { $f += @($mainF[11..($mainF.Count - 1)]) }
+        $st = @{}
+        if ($mainSt.ContainsKey('ChatColors')) { $st['ChatColors'] = $mainSt['ChatColors'] }
+        foreach ($pair in @(@('SystemMessages', $t[4], 16), @('ChatChannels', $t[3], 65))) {
+            if ($mainSt.ContainsKey($pair[0])) { $size = $mainSt[$pair[0]].Split(',').Count } else { $size = $pair[2] }
+            $on = @($pair[1])
+            $st[$pair[0]] = (@(0..($size - 1) | ForEach-Object { if ($on -contains $_) { '1' } else { '0' } }) -join ',')
         }
-        $renumber[$n] = $new
-        $lines[$rows[$numbers[$new]][0]] = "ChatWindow$new=" + ($g -join ',')   # the lines keep their places, in the new order
+        $st['IgnoreChatScrolling'] = "$($t[5])"
+        $parts[$t[2]].Add(@($f, $st))
+        $have[$t[0].ToLower()] = $true
     }
-    $moved = $false
-    foreach ($n in $renumber.Keys) { if ($renumber[$n] -ne $n) { $moved = $true } }
-    if ($moved) {
-        $slots = New-Object System.Collections.Generic.List[int]
-        $values = @{}
-        $pattern = '^\s*(' + ($CHAT_KEYS -join '|') + ')(\d+)=(.*)$'
-        for ($i = 0; $i -lt $lines.Count; $i++) {
-            if ($lines[$i] -match $pattern) {
-                $key = $Matches[1]; $n = [int]$Matches[2]; $v = $Matches[3]
-                if ($renumber.ContainsKey($n)) { $slots.Add($i); $values["$key|$($renumber[$n])"] = $v }
+    # Combat heads its pane (a stable sort: the rest keep their order)
+    $combatFirst = New-Object System.Collections.Generic.List[object]
+    foreach ($e in $parts['combat']) { if ($e[0][0].Trim().ToLower() -eq 'combat') { $combatFirst.Add($e) } }
+    foreach ($e in $parts['combat']) { if ($e[0][0].Trim().ToLower() -ne 'combat') { $combatFirst.Add($e) } }
+    $parts['combat'] = $combatFirst
+    foreach ($name in @('chat', 'combat', 'deaths')) {             # one head and one shown tab per window
+        $part = $parts[$name]
+        $shown = $false
+        for ($j = 0; $j -lt $part.Count; $j++) {
+            $g = @($part[$j][0]); $part[$j] = @($g, $part[$j][1])
+            if ($j -eq 0) { $g[10] = '1' } else { $g[10] = '0' }
+            if ($g[8] -eq '1') { if ($shown) { $g[8] = '0' } else { $shown = $true } }
+        }
+        if ($part.Count -gt 0) {
+            if (-not $shown) { $part[0][0][8] = '1' }
+            $part[0][0][9] = '0'
+        }
+    }
+    $windows = New-Object System.Collections.Generic.List[string]; $chat = New-Object System.Collections.Generic.List[string]
+    $n = 0
+    foreach ($name in @('chat', 'rest', 'combat', 'deaths')) {
+        foreach ($e in $parts[$name]) {
+            $g = @($e[0]); $st = $e[1]
+            if ($g[0].Trim().ToLower() -eq 'main') { $g[0] = 'Main' } else { $g[0] = $TAB_PAD + $g[0].Trim() + $TAB_PAD }
+            if ($name -ne 'rest') {
+                $rect = $spots[$name]
+                for ($k = 0; $k -lt 4; $k++) { $g[$k + 1] = "$($rect[$k])" }
+                if ($g[7] -match '^\d+$' -and [int]$g[7] -lt $FONT_CLUSTER) { $g[7] = "$FONT_CLUSTER" }
             }
-        }
-        $keys = @($values.Keys | Sort-Object { [int]($_.Split('|')[1]) }, { [array]::IndexOf($CHAT_KEYS, $_.Split('|')[0]) })
-        for ($k = 0; $k -lt $slots.Count; $k++) {
-            $parts = $keys[$k].Split('|')
-            $lines[$slots[$k]] = "$($parts[0])$($parts[1])=$($values[$keys[$k]])"
+            $windows.Add("ChatWindow$n=" + ($g -join ','))
+            foreach ($key in $CHAT_KEYS) { if ($st.ContainsKey($key)) { $chat.Add("$key$n=$($st[$key])") } }
+            $n++
         }
     }
-    return $combat
+    $drop = @{}
+    $atW = $lines.Count
+    foreach ($r in $rows.Values) { $drop[$r[0]] = $true; if ($r[0] -lt $atW) { $atW = $r[0] } }
+    foreach ($i in $keyLines) { $drop[$i] = $true }
+    if ($keyLines.Count -gt 0) { $atC = $keyLines[0] } else { $atC = -2 }
+    $out = New-Object System.Collections.Generic.List[string]
+    for ($i = 0; $i -lt $lines.Count; $i++) {
+        if ($i -eq $atW) { $out.AddRange($windows) }
+        if ($i -eq $atC) { $out.AddRange($chat) }
+        if (-not $drop.ContainsKey($i)) {
+            $out.Add($lines[$i])
+            if ($atC -eq -2 -and $lines[$i].Trim().ToLower() -eq '[chat]') { $out.AddRange($chat); $atC = -1 }
+        }
+    }
+    if ($atC -eq -2) { $out.Add('[Chat]'); $out.AddRange($chat) }
+    return ,$out.ToArray()
 }
 
 function Set-Layout($lines, [int]$sw, [int]$sh, [int]$bars) {
@@ -255,7 +316,9 @@ function Set-Layout($lines, [int]$sw, [int]$sh, [int]$bars) {
     [void](Set-Field $lines 'TimeDisplay' 2 '0')            # the time is on the compass
     $lines = Add-Custom $lines 'Custom3' $s['Custom3']
     $lines = Add-Custom $lines 'Custom4' $s['Custom4']
-    $combat = Set-Chat $lines $s
+    $lines = Set-Chat $lines $s
+    $combat = $false
+    foreach ($line in $lines) { if ($line -match '^\s*ChatWindow\d+=\s*combat\s*,') { $combat = $true } }
     return @($lines, $combat)
 }
 
