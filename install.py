@@ -85,7 +85,7 @@ def panel(lines, key):
     return None
 
 
-LAYOUT = 18                         # bump when window sizes change enough that saved positions no longer fit
+LAYOUT = 19                         # bump when window sizes change enough that saved positions no longer fit
 COLUMN, PANE, GAP = 375, 600, 2     # the centre column (as wide as the client's quickbar), a side pane, the space between
 BAR_W = COLUMN - 8
 VITALS, VITALS_BAR_X = (BAR_W + 24, 82), 12          # its plate starts 8px in and 12px down, and is 70px tall
@@ -229,7 +229,7 @@ def cluster(sw, sh, bars):
     spots.update({'NewSummary': (cx - 8, sy - VITALS[1]), 'FloatTarget': (cx, top), 'FloatRealmXP': (cx, fy),
                   'LagMeter': (cx + COLUMN - PING[0], fy), 'Custom3': (cx, sy),
                   'MiniGroup': (gx, gy), 'Custom4': (cx, sh - FOOT), 'Stats': (inv, sh - INVENTORY[1]), 'MapWindow': (cx - GAP - MAP[0], sh - MAP[1]),
-                  'MiniPet': (cx, top - PET[1]),
+                  'MiniPet': (cx, top - PET[1]), 'TradeTimer': (cx, fy),
                   'chat': (left, top, pane, sh - top), 'combat': (right, top, pane, ch),
                   'deaths': (right, top + ch + GAP, pane, sh - top - ch - GAP)})
     return spots
@@ -373,7 +373,7 @@ def place_cluster(lines, sw, sh, bars=None):
     changed = []
     for k, key in enumerate(('Quickbar', 'Quickbar2', 'Quickbar3')):
         changed += [move_panel(lines, key, *spots[key]), set_field(lines, key, 2, 1 if k < bars else 0)]
-    for key in ('NewSummary', 'FloatTarget', 'FloatRealmXP', 'LagMeter', 'MiniGroup'):
+    for key in ('NewSummary', 'FloatTarget', 'FloatRealmXP', 'LagMeter', 'MiniGroup', 'TradeTimer'):   # the countdown stands over the realm row
         changed.append(move_panel(lines, key, *spots[key]))
     changed += [move_panel(lines, 'MiniPet', *spots['MiniPet']), solid(lines, 'MiniPet')]
     # the level bar stands exactly where the realm bar does: switch one off and the other on and nothing moves.
@@ -585,6 +585,8 @@ def layout(settings_dirs, dry, have=0, bars=None):
             if have < 17 or bars:                   # the block under the character, cut to the quickbar (17: stats moved into the column, deaths feed)
                 changed.append(place_cluster(lines, sw, sh, bars))
             else:
+                if have < 19:                      # the countdown became a row of the centre column, over the realm row
+                    changed.append(move_panel(lines, 'TradeTimer', *cluster(sw, sh, max(1, open_bars(lines)))['TradeTimer']))
                 if have < 18:                      # the chat tabs: any missing are made, names padded
                     changed.append(place_chat(lines, cluster(sw, sh, max(1, open_bars(lines)))))
                 if have < 13:                      # the pet became a bar as wide as the column: it stands on top of it

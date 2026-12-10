@@ -221,7 +221,7 @@ PET_STANCE = [('funk_pet_aggro', 'AGGRO', CORAL), ('funk_pet_defend', 'DEFEND', 
 PET_MOVE = [('funk_pet_follow', 'FOLLOW', VIOLET), ('funk_pet_stay', 'STAY', VIOLET), ('funk_pet_goto', 'GO TO', VIOLET),
             ('funk_pet_here', 'HERE', VIOLET)]
 PET_ORDERS = [('funk_pet_attack', 'ATTACK', CORAL, '#ff8f8f'), ('funk_pet_release', 'RELEASE', '#e9e5dc', None)]
-TIMER = (300, 24)                                            # the countdown bar
+TIMER = (COLUMN, 24)                                         # the countdown: a row of the centre column, the realm row's size
 QUIVER_SLOT = (40, 54)                                        # a 32px arrow icon with its count under it
 LED = 8                                                      # the connection / frame-rate lights
 LED_W = 3 * (LED + 6) + 6                                     # the pill that holds the three lights
@@ -540,6 +540,8 @@ class Hud:
         # the chat windows' own glass: the tabs hang from its top edge, the entry field sits inside its foot.  Nearly
         # the centre column's plate: flat, no edge, so target, vitals and the client's quickbars tile into one panel
         self.nine('bars', 'funk_col_bg', 4, 8, lambda x, y, w, h: div(x, y, w, h, f'background:{PLATE}'))
+        # the same glass made solid, for a piece that stands over another piece of the column (the countdown)
+        self.nine('bars', 'funk_col_solid', 4, 8, lambda x, y, w, h: div(x, y, w, h, 'background:rgba(11,10,17,.97)'))
         self.nine('bars', 'funk_col_top', 4, 8, lambda x, y, w, h: div(x, y, w, h, f'background:{PLATE}')
                   + div(x, y, w, 1, 'background:rgba(176,124,255,.55)'))
         self.nine('bars', 'funk_col_foot', 3, 2, lambda x, y, w, h: div(x, y, w, h, f'background:{PLATE}')
@@ -583,7 +585,7 @@ class Hud:
 
         pad = pad_art
 
-        self.lean_bar('funk_timer', TIMER[1], END)          # casting, crafting, any countdown the client shows
+        self.lean_bar('funk_timer', TIMER[1] - 2 * ROW_Y, tone(TEAL))     # crafting, salvage, repair: any countdown the server opens
         self.lean_bar('funk_conc', 12, tone(VIOLET))
         # the pet widget: stance and movement switches, two commands
         self.lean_bar('funk_pet', PET_ROW, HP)
@@ -811,18 +813,25 @@ class Hud:
         return root
 
     def timer(self):
-        """The countdown the client shows while casting or crafting: one bar with what is being done written on it.
-        The bar fills from the client's `timer_time`, as in the stock window."""
+        """The countdown the server opens for crafting, salvage, repair and timed quest steps (spell casts never use it):
+        a row of the centre column, as wide as the column and as tall as the realm row it stands over, just above the
+        quickbar, on solid glass so the realm bar under it does not show through; it covers that bar only while
+        something is being done.  What is being done is written on the teal bar in the vitals' face.  The bar fills from
+        the client's `timer_time`, as in the stock window.  There is no time left to print: `timer_value` (in the
+        client, unused by stock files) gives nothing here, and `timer_time` as a number only counts 0, 1, ..."""
         W, H = TIMER
+        d15 = 'funk_d15'
+        bh = H - 2 * ROW_Y
         root, win = self.window('timer', 'Timer', W, H)
+        self.plate(win, 0, 0, W, H, 'funk_col_solid')
         d = el(win, 'StatusBarDef')
         el(d, 'ControlId', 1000)
-        xy(d, 'Position', 0, 0)
+        xy(d, 'Position', PAD, ROW_Y)
         el(el(d, 'Alignment'), 'TopLeft', 'true')
         el(d, 'TemplateName', 'funk_timer')
         el(d, 'AdapterName', 'timer_time')
-        el(d, 'Width', W)
-        self.label(win, 10, self.top_for_box('funk_m16', 0, H), W - 20, 'funk_m16', TEXT, '', 'timer_text', centred=True, chars=64)
+        el(d, 'Width', BAR_W)
+        self.label(win, PAD + 8, self.top_for_box(d15, ROW_Y, bh), BAR_W - 16, d15, TEXT, '', 'timer_text', chars=64)
         return root
 
     def quiver(self):

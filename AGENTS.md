@@ -63,6 +63,19 @@ rules the owner has set. Add new verified facts here when you learn them.
 - **Fonts:** every bitmap font is cut from the two open faces in `fonts/` (Inter for text, Barlow Condensed for
   numbers, captions and button labels). Never render from the client's own Myriad or Minion files: the repository
   is public and those are not openly licensed.
+- **The countdown window** (`timer_window.xml`, WindowId `Timer`) is saved as `TradeTimer` in `[Panels]`. The
+  server opens it only for crafting, salvage, repair and timed quest steps; spell casts never use it, and this client
+  draws no cast bar of its own. `/salvage 1` (salvage bag 1) opens it for testing. `timer_text` is the action,
+  `timer_time` fills the bar; `timer_value` (in the binary, unused by stock files) gives nothing, so there is no time
+  left to print.
+- **Target window adapters** are only `summary_target`, `summary_target_hits` and `summary_target_color`; the
+  client binary has no adapter for the target's level or class.
+- **Group range and zone:** the server's group update has no out-of-range state at all; "in another region" is a
+  status bit (0x20) sent with health, power and endurance 0. It could not be observed with bots, which teleport to
+  the leader on a region change (even after `/bot stay`), so its `group_status` value is unknown.
+- **World clicks:** synthetic mouse clicks reach the client's windows but do not select NPCs or players in the 3D
+  view, so windows that need an NPC (merchant, trainer, vault) cannot be opened by an agent. `F1`..`F8` target the
+  group by key.
 - The client never reloads the skin while you are in the world. Test a change by
   restarting the client (the loop below).
 
