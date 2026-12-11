@@ -329,7 +329,7 @@
       <ControlId>1000</ControlId>
       <Position>
         <X>11</X>
-        <Y>5</Y>
+        <Y>6</Y>
       </Position>
       <Alignment>
         <TopLeft>true</TopLeft>
@@ -417,7 +417,7 @@
       <ControlId>1001</ControlId>
       <Position>
         <X>313</X>
-        <Y>5</Y>
+        <Y>6</Y>
       </Position>
       <Alignment>
         <TopLeft>true</TopLeft>
@@ -505,7 +505,7 @@
       <ControlId>1002</ControlId>
       <Position>
         <X>11</X>
-        <Y>49</Y>
+        <Y>50</Y>
       </Position>
       <Alignment>
         <TopLeft>true</TopLeft>
@@ -593,7 +593,7 @@
       <ControlId>1003</ControlId>
       <Position>
         <X>313</X>
-        <Y>49</Y>
+        <Y>50</Y>
       </Position>
       <Alignment>
         <TopLeft>true</TopLeft>
@@ -681,7 +681,7 @@
       <ControlId>1004</ControlId>
       <Position>
         <X>11</X>
-        <Y>93</Y>
+        <Y>94</Y>
       </Position>
       <Alignment>
         <TopLeft>true</TopLeft>
@@ -769,7 +769,7 @@
       <ControlId>1005</ControlId>
       <Position>
         <X>313</X>
-        <Y>93</Y>
+        <Y>94</Y>
       </Position>
       <Alignment>
         <TopLeft>true</TopLeft>
@@ -857,7 +857,7 @@
       <ControlId>1006</ControlId>
       <Position>
         <X>11</X>
-        <Y>137</Y>
+        <Y>138</Y>
       </Position>
       <Alignment>
         <TopLeft>true</TopLeft>
@@ -945,7 +945,7 @@
       <ControlId>1007</ControlId>
       <Position>
         <X>313</X>
-        <Y>137</Y>
+        <Y>138</Y>
       </Position>
       <Alignment>
         <TopLeft>true</TopLeft>

@@ -69,6 +69,7 @@ function Get-Spots([int]$sw, [int]$sh, [int]$bars) {
     $s['Custom3'] = @($cx, $sy)
     $s['Custom4'] = @($cx, ($sh - $FOOT))
     $s['MiniPet'] = @($cx, ($top - $PET_H))
+    $s['TradeTimer'] = @($cx, $fy)
     $s['Stats'] = @($inv, ($sh - $INV_H))
     $s['MapWindow'] = @(($cx - $GAP - $MAP_W), ($sh - $MAP_H))
     # on the combat pane, its top level with the character window's
@@ -301,7 +302,7 @@ function Set-Layout($lines, [int]$sw, [int]$sh, [int]$bars) {
         if ($k -lt $bars) { $open = '1' } else { $open = '0' }
         [void](Set-Field $lines $names[$k] 2 $open)
     }
-    foreach ($key in @('NewSummary', 'FloatTarget', 'FloatRealmXP', 'LagMeter', 'MiniGroup', 'MiniPet', 'MapWindow')) { [void](Move-Panel $lines $key $s[$key]) }
+    foreach ($key in @('NewSummary', 'FloatTarget', 'FloatRealmXP', 'LagMeter', 'MiniGroup', 'MiniPet', 'MapWindow', 'TradeTimer')) { [void](Move-Panel $lines $key $s[$key]) }
     [void](Move-Panel $lines 'Stats' $s['Stats'])           # the character window, kept open: poisons are put on by hand
     [void](Set-Field $lines 'Stats' 2 '1')
     # the level bar stands exactly where the realm bar does; this server has no champion levels

@@ -24,7 +24,7 @@
         <X>0</X>
         <Y>0</Y>
       </Position>
-      <TemplateName>funk_stat_bg</TemplateName>
+      <TemplateName>funk_col_bg</TemplateName>
       <Alignment>
         <GrowWidth>true</GrowWidth>
         <GrowHeight>true</GrowHeight>

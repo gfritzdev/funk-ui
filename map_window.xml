@@ -335,7 +335,7 @@
       </Position>
       <Priority>4</Priority>
       <ControlId>1001</ControlId>
-      <Templatename>generic_combobox</Templatename>
+      <Templatename>funk_map_combo</Templatename>
     </ComboBoxDef>
     <LabelDef>
       <Color>

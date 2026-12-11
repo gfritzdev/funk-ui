@@ -12,7 +12,7 @@
     <ResizeButtonOffsetY>0</ResizeButtonOffsetY>
     <TitleWidth>0</TitleWidth>
     <TitleHeight>0</TitleHeight>
-    <Width>300</Width>
+    <Width>375</Width>
     <Height>24</Height>
     <ResizeableWidth>0</ResizeableWidth>
     <ResizeableHeight>0</ResizeableHeight>
@@ -21,8 +21,8 @@
     <MinWidth>0</MinWidth>
     <MinHeight>0</MinHeight>
     <ContextTemplateName></ContextTemplateName>
-    <StatusBarDef>
-      <ControlId>1000</ControlId>
+    <FullResizeImageDef>
+      <ControlId></ControlId>
       <Position>
         <X>0</X>
         <Y>0</Y>
@@ -30,15 +30,28 @@
       <Alignment>
         <TopLeft>true</TopLeft>
       </Alignment>
+      <TemplateName>funk_col_solid</TemplateName>
+      <Width>375</Width>
+      <Height>24</Height>
+    </FullResizeImageDef>
+    <StatusBarDef>
+      <ControlId>1000</ControlId>
+      <Position>
+        <X>4</X>
+        <Y>3</Y>
+      </Position>
+      <Alignment>
+        <TopLeft>true</TopLeft>
+      </Alignment>
       <TemplateName>funk_timer</TemplateName>
       <AdapterName>timer_time</AdapterName>
-      <Width>300</Width>
+      <Width>367</Width>
     </StatusBarDef>
     <LabelDef>
       <ControlId></ControlId>
       <Position>
-        <X>10</X>
-        <Y>0</Y>
+        <X>12</X>
+        <Y>2</Y>
       </Position>
       <Alignment>
         <TopLeft>true</TopLeft>
@@ -49,14 +62,14 @@
         <B>234</B>
         <A>255</A>
       </Color>
-      <FontName>funk_m16</FontName>
-      <Width>280</Width>
-      <Height>24</Height>
+      <FontName>funk_d15</FontName>
+      <Width>351</Width>
+      <Height>21</Height>
       <MaxCharacters>64</MaxCharacters>
       <Adapter>timer_text</Adapter>
       <Data></Data>
       <EndAligned>false</EndAligned>
-      <TextCentered>true</TextCentered>
+      <TextCentered>false</TextCentered>
     </LabelDef>
   </WindowTemplate>
 </Root_Element>
